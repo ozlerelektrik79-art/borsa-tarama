@@ -318,11 +318,12 @@ def degerlendirme_yap(d, baslik):
          f"Sonuç bekleyen: {bekleyen} · Gün içinde çıkıp kapanışta kaybolan: {iptal} (%{oran:.0f})", "",
          f"📊 Strateji karnesi (sinyalden {SONUC_BAR} işlem günü sonra, kapanışta teyitli olanlar)"]
     for isim in ind.STRATEJILER:
-        m.append(f"• {isim}: {karar(istatistik([k for k in tamam if k['strateji'] == isim]))}")
+        m.append(f"• {isim}")
         for yon in ("AL", "SAT"):
             s = istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == yon])
+            m.append(f"   {yon}: {karar(s)}")
             if s:
-                m.append(stat_satiri(s, f"{yon}: "))
+                m.append(stat_satiri(s, "   ").replace("\n   ", "\n      "))
     zayif = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "zayif"])
     guclu = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "guclu"])
     if zayif or guclu:
