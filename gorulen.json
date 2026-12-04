@@ -4723,7 +4723,78 @@
 }
 ],
 "son_ozet": "2026-H49",
-"kapanis": [],
+"kapanis": [
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-04",
+"fiyat_1747": 15.17,
+"puan": 4,
+"skor": 5.17,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ALARK",
+"yon": "AL",
+"tarih": "2026-12-04",
+"fiyat_1747": 109.4,
+"puan": 4,
+"skor": 5.05,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ZOREN",
+"yon": "SAT",
+"tarih": "2026-12-04",
+"fiyat_1747": 1.21,
+"puan": -4,
+"skor": 6.86,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "PASEU",
+"yon": "SAT",
+"tarih": "2026-12-04",
+"fiyat_1747": 26.48,
+"puan": -5,
+"skor": 6.71,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TSKB",
+"yon": "SAT",
+"tarih": "2026-12-04",
+"fiyat_1747": 8.89,
+"puan": -4,
+"skor": 5.66,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TTKOM",
+"yon": "SAT",
+"tarih": "2026-12-04",
+"fiyat_1747": 44.28,
+"puan": -4,
+"skor": 5.64,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KONTR",
+"yon": "SAT",
+"tarih": "2026-12-04",
+"fiyat_1747": 1.92,
+"puan": -4,
+"skor": 5.62,
+"piyasa": "zayif",
+"saat": "17:47"
+}
+],
 "son_teyit": "2026-12-03",
-"son_kapanis": ""
+"son_kapanis": "2026-12-04"
 }
