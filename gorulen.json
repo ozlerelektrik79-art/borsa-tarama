@@ -979,6 +979,12 @@
 "2026-12-01"
 ],
 [
+"TTRAK",
+"dip",
+"AL",
+"2026-12-04"
+],
+[
 "ULKER",
 "dip",
 "AL",
@@ -4704,6 +4710,15 @@
 "tarih": "2026-12-04",
 "fiyat": 219.3,
 "saat": "13:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TTRAK",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-04",
+"fiyat": 306.25,
+"saat": "15:31",
 "piyasa": "zayif"
 }
 ],
