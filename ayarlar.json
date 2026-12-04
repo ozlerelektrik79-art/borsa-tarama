@@ -1,0 +1,14 @@
+{
+  "ema_kisa": 20,
+  "ema_uzun": 50,
+  "adx_esik": 20,
+  "rsi_periyot": 14,
+  "rsi_alt": 32,
+  "rsi_ust": 68,
+  "bb_periyot": 20,
+  "bb_std": 2.0,
+  "karma_esik": 3,
+  "hacim_kat": 1.2,
+  "stop_atr": 2.0,
+  "komisyon": 0.002
+}

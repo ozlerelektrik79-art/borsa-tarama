@@ -1,0 +1,555 @@
+"""
+Bulut tarama — GitHub Actions üzerinde çalışır, bilgisayar açık olmak zorunda değil.
+
+Normal çalışma (seans boyunca):
+- BIST 100'ü tarar, YENİ çıkan AL/SAT sinyallerini Telegram'a "ön sinyal" olarak gönderir.
+- BIST 100 50 günlük ortalamasının altındaysa AL sinyallerine "piyasa zayıf" uyarısı ekler.
+- 18:15'ten sonra o günün sinyallerinden kapanışta TEYİT EDİLENLERİ ayrıca gönderir.
+- Her sinyali kaydeder; 5 işlem günü sonra sonucunu ve piyasaya göre farkını hesaplar.
+- Her Cuma 17:00'den sonra haftalık karne gönderir.
+
+Kapanış çalışması (MOD=kapanis, hafta içi ~17:47):
+- Kapanışa doğru güçlü görünen AL/SAT adaylarını puanlayıp en iyi 5'er tanesini gönderir.
+- Bunların ertesi gün ve 5 gün sonraki sonuçları ayrıca ölçülür.
+
+Kayıtlar gorulen.json dosyasında tutulur.
+Gerekli GitHub Secrets: TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+Bu bir eğitim aracıdır, yatırım tavsiyesi değildir.
+"""
+import json
+import os
+import statistics as st
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+
+import al_sat_indikatoru as ind
+
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+GORULEN_DOSYASI = os.path.join(KLASOR, "gorulen.json")
+TR = timezone(timedelta(hours=3))
+SONUC_BAR = 5            # sonucu kaç işlem günü sonra ölç
+MIN_ORNEK = 30           # karar için en az sonuç
+MIN_REJIM = 5            # hem yükselen hem düşen piyasadan en az bu kadar sonuç
+KAYIT_GUN = 180          # kayıtları kaç gün sakla
+KAPANIS_HEDEF = (17, 47)  # kapanış adaylarının gönderileceği saat
+KAPANIS_SON = (17, 57)    # bundan sonra kapanış mesajı gönderilmez (geç kalındı)
+TEYIT_SAAT = (18, 15)     # kapanış teyidi bu saatten sonra
+KAPANIS_ADET = 5          # yön başına en fazla aday
+
+
+def simdi():
+    return datetime.now(TR)
+
+
+def gonder(mesaj, token, chat_id, deneme=4):
+    """Telegram'a gönderir; bağlantı koparsa birkaç kez yeniden dener. Başarılıysa True."""
+    for i in range(deneme):
+        try:
+            ind.telegram_gonder(mesaj, token, chat_id, zaman_asimi=20)
+            return True
+        except Exception as e:
+            print(f"Telegram gönderilemedi ({i + 1}/{deneme}): {e}")
+            if i < deneme - 1:
+                time.sleep(5 * (i + 1))
+    return False
+
+
+# ------------------------------------------------------------- tarama
+def tara(kodlar, interval="1d"):
+    """Dönüş: (son barda sinyaller, {kod: (df, {strateji: sinyal dizisi})}, alınan hisse sayısı)"""
+    a = ind.AYARLAR
+    veri = ind.toplu_veri_yukle(kodlar, "1y", interval)
+    sinyaller, hesap = [], {}
+    for kod, ham in veri.items():
+        try:
+            df = ind.gostergeleri_ekle(ham, a)
+            diziler = {isim: np.asarray(fn(df, a)) for isim, fn in ind.STRATEJILER.items()}
+            k = kod.replace(".IS", "")
+            hesap[k] = (df, diziler)
+            for isim, s in diziler.items():
+                if s[-1] != 0:
+                    sinyaller.append({"kod": k, "strateji": isim,
+                                      "yon": "AL" if s[-1] == 1 else "SAT",
+                                      "tarih": str(df.index[-1].date()),
+                                      "fiyat": round(float(df["Close"].iloc[-1]), 2)})
+        except Exception:
+            pass
+    return sinyaller, hesap, len(veri)
+
+
+def endeks_yukle():
+    """BIST 100 endeksi kapanışları (tarih metni -> kapanış). Alınamazsa boş sözlük."""
+    try:
+        import pandas as pd
+        import yfinance as yf
+        df = yf.download("XU100.IS", period="1y", interval="1d", auto_adjust=True, progress=False)
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        c = df["Close"].dropna()
+        return {str(t.date()): float(v) for t, v in c.items()}
+    except Exception as e:
+        print("Endeks alınamadı:", e)
+        return {}
+
+
+def piyasa_durumu(endeks):
+    """'guclu' (BIST 100 50 günlük ortalamanın üstünde), 'zayif' ya da None (veri yok)."""
+    if len(endeks) < 60:
+        return None
+    degerler = [endeks[t] for t in sorted(endeks)]
+    ema = degerler[0]
+    alfa = 2 / (50 + 1)
+    for v in degerler[1:]:
+        ema = alfa * v + (1 - alfa) * ema
+    return "guclu" if degerler[-1] > ema else "zayif"
+
+
+def endeks_ekle(kayit, endeks, getiri="yonlu", t0="tarih", t1="sonuc_tarih", onek=""):
+    """Sonuçlanmış kayıtlara aynı dönemdeki BIST 100 değişimini ve piyasaya göre farkı yazar."""
+    for k in kayit:
+        if getiri not in k or (onek + "fark") in k:
+            continue
+        e0, e1 = endeks.get(k[t0]), endeks.get(k.get(t1, ""))
+        if not e0 or not e1:
+            continue
+        ed = 100 * (e1 / e0 - 1)
+        k[onek + "endeks"] = round(ed, 2)
+        k[onek + "fark"] = round(k[getiri] - (ed if k["yon"] == "AL" else -ed), 2)
+
+
+# ------------------------------------------------------------- kayıt dosyası
+def durum_yukle():
+    try:
+        with open(GORULEN_DOSYASI, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        d = {}
+    if isinstance(d, list):  # eski biçim: yalnızca görülen listesi
+        d = {"gorulen": d}
+    for alan, bos in (("gorulen", []), ("kayit", []), ("kapanis", []),
+                      ("son_ozet", ""), ("son_teyit", ""), ("son_kapanis", "")):
+        d.setdefault(alan, bos)
+    return d
+
+
+def durum_kaydet(d):
+    bugun = simdi().date()
+    g_sinir = str(bugun - timedelta(days=10))
+    d["gorulen"] = [list(x) for x in sorted({tuple(x) for x in d["gorulen"] if x[3] >= g_sinir})]
+    k_sinir = str(bugun - timedelta(days=KAYIT_GUN))
+    d["kayit"] = [k for k in d["kayit"] if k["tarih"] >= k_sinir]
+    d["kapanis"] = [k for k in d["kapanis"] if k["tarih"] >= k_sinir]
+    with open(GORULEN_DOSYASI, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=0)
+
+
+# ------------------------------------------------------------- sonuçları doldur
+def sonuclari_doldur(kayit, hesap):
+    """5 işlem günü dolan kayıtların sonucunu yazar."""
+    biten = []
+    for k in kayit:
+        if k.get("durum") or k["kod"] not in hesap:
+            continue
+        df, diziler = hesap[k["kod"]]
+        tarihler = [str(t.date()) for t in df.index]
+        if k["tarih"] not in tarihler:
+            continue
+        i = tarihler.index(k["tarih"])
+        if len(df) <= i + SONUC_BAR:
+            continue
+        beklenen = 1 if k["yon"] == "AL" else -1
+        if diziler[k["strateji"]][i] != beklenen:  # gün içinde çıkıp kapanışta kaybolmuş
+            k["durum"] = "iptal"
+            biten.append(k)
+            continue
+        p0, p5 = float(df["Close"].iloc[i]), float(df["Close"].iloc[i + SONUC_BAR])
+        degisim = 100 * (p5 / p0 - 1)
+        yonlu = degisim if k["yon"] == "AL" else -degisim
+        k.update({"durum": "tamam", "kapanis": round(p0, 2), "sonuc_tarih": tarihler[i + SONUC_BAR],
+                  "sonuc_fiyat": round(p5, 2), "degisim": round(degisim, 2),
+                  "yonlu": round(yonlu, 2), "dogru": yonlu > 0})
+        biten.append(k)
+    return biten
+
+
+def kapanis_sonuclari(kayit, hesap):
+    """Kapanış adaylarının ertesi gün (g1) ve 5 gün (g5) sonraki sonuçları; giriş = o günün kapanışı."""
+    for k in kayit:
+        if k.get("durum") or k["kod"] not in hesap:
+            continue
+        df, _ = hesap[k["kod"]]
+        tarihler = [str(t.date()) for t in df.index]
+        if k["tarih"] not in tarihler:
+            continue
+        i = tarihler.index(k["tarih"])
+        p0 = float(df["Close"].iloc[i])
+        isaret = 1 if k["yon"] == "AL" else -1
+        if "g1" not in k and len(df) > i + 1:
+            g1 = isaret * 100 * (float(df["Close"].iloc[i + 1]) / p0 - 1)
+            k.update({"kapanis": round(p0, 2), "g1_tarih": tarihler[i + 1], "g1": round(g1, 2)})
+        if len(df) > i + SONUC_BAR:
+            g5 = isaret * 100 * (float(df["Close"].iloc[i + SONUC_BAR]) / p0 - 1)
+            k.update({"durum": "tamam", "g5_tarih": tarihler[i + SONUC_BAR], "g5": round(g5, 2)})
+
+
+# ------------------------------------------------------------- kapanış adayları
+def kapanis_adaylari(hesap, sadece_bugun=True):
+    """Kapanışa doğru güçlü görünen AL ve SAT adayları, puana göre sıralı."""
+    bugun = str(simdi().date())
+    al, sat = [], []
+    for kod, (df, diziler) in hesap.items():
+        try:
+            if sadece_bugun and str(df.index[-1].date()) != bugun:
+                continue
+            r = df.iloc[-1]
+            p = int(r["Karma_puan"])
+            aralik = float(r["High"] - r["Low"])
+            guc = float(r["Close"] - r["Low"]) / aralik if aralik > 0 else 0.5  # gün içi konum
+            hacim = float(r["Volume"] / r["Hacim_ort"]) if r["Hacim_ort"] > 0 else 0.0
+            al_sig = [s for s, d in diziler.items() if d[-1] == 1]
+            sat_sig = [s for s, d in diziler.items() if d[-1] == -1]
+            ortak = {"kod": kod, "fiyat": round(float(r["Close"]), 2), "puan": p,
+                     "guc": round(guc, 2), "hacim": round(hacim, 2), "rsi": round(float(r["RSI"]), 1)}
+            if p >= 4 and r["RSI"] < 70 and guc >= 0.6 and r["Close"] > r["EMA_kisa"]:
+                skor = p + 3 * (guc - 0.5) + 0.5 * min(hacim, 3) + len(al_sig)
+                al.append({**ortak, "yon": "AL", "skor": round(skor, 2), "sinyal": al_sig})
+            elif p <= -4 and r["RSI"] > 30 and guc <= 0.4 and r["Close"] < r["EMA_kisa"]:
+                skor = -p + 3 * (0.5 - guc) + 0.5 * min(hacim, 3) + len(sat_sig)
+                sat.append({**ortak, "yon": "SAT", "skor": round(skor, 2), "sinyal": sat_sig})
+        except Exception:
+            pass
+    al.sort(key=lambda x: -x["skor"])
+    sat.sort(key=lambda x: -x["skor"])
+    return al[:KAPANIS_ADET], sat[:KAPANIS_ADET]
+
+
+def kapanis_mesaji(al, sat, piyasa, baslik):
+    m = [baslik, f"🕒 {simdi():%d.%m.%Y %H:%M} · fiyatlar ~15 dk gecikmeli",
+         "Kapanışa kadar değişebilir. Kapanış seansında (18:00-18:10) kapanış fiyatından işlem yapılabilir."]
+    if piyasa == "zayif":
+        m.append("⚠️ Piyasa zayıf: BIST 100, 50 günlük ortalamasının altında. AL adaylarında dikkat.")
+    satir = lambda x: (f"{x['kod']:7s} {x['fiyat']:>9.2f} · puan {x['puan']:+d} · hacim {x['hacim']:.1f}x"
+                       f" · gün içi konum %{x['guc'] * 100:.0f}"
+                       + (f" · sinyal: {', '.join(x['sinyal'])}" if x["sinyal"] else ""))
+    m += ["", "🟢 AL adayları"] + ([satir(x) for x in al] or ["(uygun aday yok)"])
+    m += ["", "🔴 SAT adayları"] + ([satir(x) for x in sat] or ["(uygun aday yok)"])
+    m += ["", "Puan: karma puan (-5..+5). Gün içi konum: fiyatın günün dibine (%0) ve tepesine (%100) göre yeri.",
+          "Sonuçları ertesi gün ve 5 gün sonra ölçülüp Cuma karnesinde gösterilir.",
+          "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
+    return "\n".join(m)[:4000]
+
+
+# ------------------------------------------------------------- kapanış teyidi
+def teyit_mesaji(kayit, hesap):
+    """Bugün gün içinde verilen sinyallerden kapanışta hâlâ geçerli olanlar."""
+    bugun = str(simdi().date())
+    teyitli, kaybolan = [], 0
+    for k in kayit:
+        if k["tarih"] != bugun or k["kod"] not in hesap or "teyit" in k:
+            continue
+        df, diziler = hesap[k["kod"]]
+        if str(df.index[-1].date()) != bugun:
+            continue
+        beklenen = 1 if k["yon"] == "AL" else -1
+        k["teyit"] = bool(diziler[k["strateji"]][-1] == beklenen)
+        if k["teyit"]:
+            teyitli.append({**k, "fiyat": round(float(df["Close"].iloc[-1]), 2)})
+        else:
+            kaybolan += 1
+    if not teyitli and not kaybolan:
+        return None
+    m = mesaj_yap(teyitli, f"✅ Kapanışta teyit edilen sinyaller ({len(teyitli)})") if teyitli \
+        else f"✅ Kapanış teyidi\n🕒 {simdi():%d.%m.%Y %H:%M}\n\nBugünkü sinyallerin hiçbiri kapanışta geçerli kalmadı."
+    return m + f"\n\nGün içinde çıkıp kapanışta kaybolan: {kaybolan}"
+
+
+# ------------------------------------------------------------- değerlendirme
+def istatistik(grup, getiri="yonlu", fark="fark", endeks="endeks"):
+    t = [k for k in grup if getiri in k]
+    if not t:
+        return None
+    y = [k[getiri] for k in t]
+    f = [k[fark] for k in t if fark in k]
+    e = [k[endeks] for k in t if endeks in k]
+    return {"n": len(t), "isabet": 100 * sum(v > 0 for v in y) / len(y), "ort": st.mean(y), "med": st.median(y),
+            "fmed": st.median(f) if f else None, "yenen": 100 * sum(v > 0 for v in f) / len(f) if f else None,
+            "yukselen": sum(v > 0 for v in e), "dusen": sum(v < 0 for v in e)}
+
+
+def karar(s):
+    if s is None or s["n"] < MIN_ORNEK:
+        return f"⏳ henüz az veri ({s['n'] if s else 0}/{MIN_ORNEK})"
+    iyi = s["isabet"] >= 55 and s["med"] > 0 and (s["fmed"] or 0) > 0 and (s["yenen"] or 0) >= 55
+    kotu = s["isabet"] < 45 or (s["fmed"] is not None and s["fmed"] < 0)
+    if iyi:
+        if s["yukselen"] < MIN_REJIM:
+            return "🟡 umut verici (henüz sadece düşen piyasada test edildi)"
+        if s["dusen"] < MIN_REJIM:
+            return "🟡 umut verici (henüz sadece yükselen piyasada test edildi)"
+        return "✅ işe yarıyor"
+    return "❌ şimdilik güvenme" if kotu else "➖ kararsız"
+
+
+def stat_satiri(s, etiket=""):
+    if not s:
+        return ""
+    m = f"   {etiket}{s['n']} sonuç · isabet %{s['isabet']:.0f} · ortanca {s['med']:+.1f}%"
+    if s["fmed"] is not None:
+        m += f"\n   piyasaya göre ortanca {s['fmed']:+.1f}% · piyasayı yenen %{s['yenen']:.0f}"
+    return m
+
+
+def degerlendirme_yap(d, baslik):
+    kayit = d["kayit"]
+    hafta_bas = str(simdi().date() - timedelta(days=simdi().weekday()))
+    tamam = [k for k in kayit if k.get("durum") == "tamam"]
+    bu_hafta_yeni = [k for k in kayit if k["tarih"] >= hafta_bas]
+    bu_hafta_biten = [k for k in tamam if k.get("sonuc_tarih", "") >= hafta_bas]
+    iptal = sum(k.get("durum") == "iptal" for k in kayit)
+    bekleyen = sum(not k.get("durum") for k in kayit)
+    oran = 100 * iptal / (iptal + len(tamam)) if (iptal + len(tamam)) else 0
+
+    m = [baslik, f"🕒 {simdi():%d.%m.%Y %H:%M}", "",
+         f"Bu hafta {len(bu_hafta_yeni)} yeni sinyal, {len(bu_hafta_biten)} sinyalin sonucu belli oldu.",
+         f"Sonuç bekleyen: {bekleyen} · Gün içinde çıkıp kapanışta kaybolan: {iptal} (%{oran:.0f})", "",
+         f"📊 Strateji karnesi (sinyalden {SONUC_BAR} işlem günü sonra, kapanışta teyitli olanlar)"]
+    for isim in ind.STRATEJILER:
+        m.append(f"• {isim}: {karar(istatistik([k for k in tamam if k['strateji'] == isim]))}")
+        for yon in ("AL", "SAT"):
+            s = istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == yon])
+            if s:
+                m.append(stat_satiri(s, f"{yon}: "))
+    zayif = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "zayif"])
+    guclu = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "guclu"])
+    if zayif or guclu:
+        m += ["", "🧭 AL sinyalleri piyasa durumuna göre"]
+        if guclu:
+            m.append(stat_satiri(guclu, "piyasa güçlüyken: "))
+        if zayif:
+            m.append(stat_satiri(zayif, "piyasa zayıfken: "))
+    endeksli = [k["endeks"] for k in tamam if "endeks" in k]
+    if endeksli:
+        m.append(f"• BIST 100 aynı dönemlerde ortanca {st.median(endeksli):+.1f}% "
+                 f"({sum(v > 0 for v in endeksli)} yükselen, {sum(v < 0 for v in endeksli)} düşen dönem)")
+
+    # Kapanış adayları
+    kp = d["kapanis"]
+    if kp:
+        m += ["", "⏰ Kapanış adayları (kapanışta girilseydi)"]
+        for yon in ("AL", "SAT"):
+            g = [k for k in kp if k["yon"] == yon]
+            s1, s5 = istatistik(g, "g1", "_yok", "_yok"), istatistik(g, "g5", "g5_fark", "g5_endeks")
+            if not s1 and not s5:
+                m.append(f"• {yon}: {len(g)} aday, sonuç bekleniyor")
+                continue
+            m.append(f"• {yon}: {karar(s5)}")
+            if s1:
+                m.append(f"   ertesi gün: {s1['n']} sonuç · isabet %{s1['isabet']:.0f} · ortanca {s1['med']:+.1f}%")
+            if s5:
+                m.append(stat_satiri(s5, "5 gün: "))
+
+    if bu_hafta_biten:
+        s = sorted(bu_hafta_biten, key=lambda k: k["yonlu"], reverse=True)
+        m += ["", "🏆 Bu haftanın en iyileri"]
+        m += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[:3]]
+        if len(s) > 3:
+            m += ["", "⚠️ En kötüleri"]
+            m += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[-3:][::-1]]
+
+    m += ["", f"Karar için en az {MIN_ORNEK} sonuç ve hem yükselen hem düşen piyasadan en az {MIN_REJIM}'er dönem gerekir.",
+          "Ortanca: tipik sinyalin sonucu (uç örneklerden etkilenmez). Piyasaya göre: sinyal getirisi eksi aynı dönemde BIST 100.",
+          "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
+    return "\n".join(m)[:4000]
+
+
+# ------------------------------------------------------------- mesaj
+def mesaj_yap(sinyaller, baslik, piyasa=None):
+    al = sorted((s for s in sinyaller if s["yon"] == "AL"), key=lambda s: s["kod"])
+    sat = sorted((s for s in sinyaller if s["yon"] == "SAT"), key=lambda s: s["kod"])
+    m = f"{baslik}\n🕒 {simdi():%d.%m.%Y %H:%M}\n"
+    if al:
+        m += "\n🟢 AL\n"
+        if piyasa == "zayif":
+            m += "⚠️ Piyasa zayıf (BIST 100, 50 günlük ortalamanın altında). AL sinyallerinde dikkat.\n"
+        m += "\n".join(f"{s['kod']:7s} {s['fiyat']:>9.2f}  ({s['strateji']})" for s in al)
+    if sat:
+        m += "\n\n🔴 SAT\n" + "\n".join(f"{s['kod']:7s} {s['fiyat']:>9.2f}  ({s['strateji']})" for s in sat)
+    return m[:4000]
+
+
+def seans_icinde():
+    s = simdi()
+    return s.weekday() < 5 and (10, 0) <= (s.hour, s.minute) < (18, 0)
+
+
+# ------------------------------------------------------------- çalışma biçimleri
+def kapanis_calis(d, token, chat_id, test):
+    bugun = str(simdi().date())
+    if not test:
+        if simdi().weekday() >= 5 or d["son_kapanis"] == bugun:
+            print("Kapanış: bugün gerekmiyor.")
+            return
+        hedef = simdi().replace(hour=KAPANIS_HEDEF[0], minute=KAPANIS_HEDEF[1], second=0, microsecond=0)
+        bekle = (hedef - simdi()).total_seconds()
+        if bekle > 0:
+            print(f"Kapanış: {bekle / 60:.0f} dk bekleniyor...")
+            time.sleep(bekle)
+        if (simdi().hour, simdi().minute) > KAPANIS_SON:
+            print("Kapanış: geç kalındı, mesaj gönderilmedi.")
+            return
+    endeks = endeks_yukle()
+    piyasa = piyasa_durumu(endeks)
+    _, hesap, alinan = tara(ind.bist_listesi())
+    al, sat = kapanis_adaylari(hesap, sadece_bugun=not test)
+    baslik = "⏰ Kapanış öncesi adaylar" + (" (test)" if test else "")
+    gitti = gonder(kapanis_mesaji(al, sat, piyasa, baslik), token, chat_id)
+    if gitti and not test:
+        saat = f"{simdi():%H:%M}"
+        for x in al + sat:
+            d["kapanis"].append({"kod": x["kod"], "yon": x["yon"], "tarih": bugun, "fiyat_1747": x["fiyat"],
+                                 "puan": x["puan"], "skor": x["skor"], "piyasa": piyasa, "saat": saat})
+        d["son_kapanis"] = bugun
+    print(f"Kapanış: {alinan} hisse, {len(al)} AL ve {len(sat)} SAT adayı.")
+
+
+def normal_calis(d, token, chat_id, test):
+    endeks = endeks_yukle()
+    piyasa = piyasa_durumu(endeks)
+    kodlar = ind.bist_listesi()
+    sinyaller, hesap, alinan = tara(kodlar)
+    print(f"{alinan}/{len(kodlar)} hisse verisi alındı, son barda {len(sinyaller)} sinyal var. Piyasa: {piyasa}")
+
+    gorulen_set = {tuple(x) for x in d["gorulen"]}
+    yeni = [s for s in sinyaller if (s["kod"], s["strateji"], s["yon"], s["tarih"]) not in gorulen_set]
+    print(f"Yeni sinyal: {len(yeni)}")
+
+    if yeni:
+        ek = " · gün içi ön sinyal, kapanışta değişebilir" if seans_icinde() else ""
+        if not gonder(mesaj_yap(yeni, f"📊 {len(yeni)} yeni sinyal{ek}", piyasa), token, chat_id):
+            print("Yeni sinyaller gönderilemedi; bir sonraki çalışmada tekrar denenecek.")
+            yeni = []
+    elif test:
+        ozet = mesaj_yap(sinyaller, "✅ Bulut tarama çalışıyor. Yeni sinyal yok.\nBugünkü sinyaller:", piyasa) \
+            if sinyaller else "✅ Bulut tarama çalışıyor. Şu an sinyal yok."
+        gonder(ozet + f"\n\n{alinan}/{len(kodlar)} hisse tarandı.", token, chat_id)
+
+    d["gorulen"] += [[s["kod"], s["strateji"], s["yon"], s["tarih"]] for s in yeni]
+    kayitli = {(k["kod"], k["strateji"], k["yon"], k["tarih"]) for k in d["kayit"]}
+    for s in yeni:
+        if (s["kod"], s["strateji"], s["yon"], s["tarih"]) not in kayitli:
+            d["kayit"].append({**s, "saat": f"{simdi():%H:%M}", "piyasa": piyasa})
+
+    # Kapanış teyidi: hafta içi 18:15'ten sonra, günde bir kez
+    s = simdi()
+    bugun = str(s.date())
+    if s.weekday() < 5 and (s.hour, s.minute) >= TEYIT_SAAT and d["son_teyit"] != bugun:
+        msj = teyit_mesaji(d["kayit"], hesap)
+        if not msj or gonder(msj, token, chat_id):
+            d["son_teyit"] = bugun
+        else:
+            for k in d["kayit"]:  # bir sonraki çalışmada yeniden değerlendirilsin
+                if k["tarih"] == bugun:
+                    k.pop("teyit", None)
+
+    biten = sonuclari_doldur(d["kayit"], hesap)
+    endeks_ekle(d["kayit"], endeks)
+    kapanis_sonuclari(d["kapanis"], hesap)
+    endeks_ekle(d["kapanis"], endeks, getiri="g5", t1="g5_tarih", onek="g5_")
+    print(f"Sonuçlanan kayıt: {len(biten)} · toplam kayıt: {len(d['kayit'])} · kapanış kaydı: {len(d['kapanis'])}")
+
+    hafta = f"{s.isocalendar()[0]}-H{s.isocalendar()[1]}"
+    if s.weekday() == 4 and s.hour >= 17 and d["son_ozet"] != hafta:
+        if gonder(degerlendirme_yap(d, f"📈 Haftalık değerlendirme ({hafta})"), token, chat_id):
+            d["son_ozet"] = hafta
+    elif test:
+        gonder(degerlendirme_yap(d, "📈 Değerlendirme (test)"), token, chat_id)
+
+
+# ------------------------------------------------------------- gün boyu döngü
+SEANS_BAS = (10, 1)   # ilk tarama
+TARAMA_DK = 15        # taramalar arası dakika
+
+
+def git_kaydet():
+    """gorulen.json'u depoya yazar ki telefon uygulaması ve sonraki çalışmalar güncel kalsın."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=KLASOR, capture_output=True, text=True)
+    git("add", "gorulen.json")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("-c", "user.name=tarama-bot", "-c", "user.email=tarama-bot@users.noreply.github.com",
+        "commit", "-q", "-m", "Tarama durumu güncellendi")
+    for _ in range(3):
+        git("pull", "--rebase", "-q")
+        if git("push", "-q").returncode == 0:
+            return
+        time.sleep(5)
+    print("Uyarı: kayıt depoya yazılamadı, bir sonraki turda tekrar denenecek.")
+
+
+def sonraki_zaman(an):
+    """Bir sonraki çalışma anı: 15 dakikalık dilimler (xx:01, :16, :31, :46) ya da 17:47 kapanış."""
+    bas = an.replace(hour=SEANS_BAS[0], minute=SEANS_BAS[1], second=0, microsecond=0)
+    if an < bas:
+        return bas
+    gecen = int((an - bas).total_seconds() // 60) // TARAMA_DK + 1
+    aday = bas + timedelta(minutes=gecen * TARAMA_DK)
+    kapanis = an.replace(hour=KAPANIS_HEDEF[0], minute=KAPANIS_HEDEF[1], second=0, microsecond=0)
+    if an < kapanis < aday:
+        return kapanis
+    return aday
+
+
+def dongu_calis(token, chat_id, bitis):
+    """Bitiş saatine kadar düzenli tarar; 17:47'de kapanış adaylarını, 18:15'ten sonra teyidi gönderir."""
+    print(f"Döngü başladı: {simdi():%H:%M}, bitiş {bitis[0]:02d}:{bitis[1]:02d}")
+    while True:
+        an = simdi()
+        if an.weekday() >= 5 or (an.hour, an.minute) >= bitis:
+            break
+        hedef = sonraki_zaman(an)
+        if (hedef.hour, hedef.minute) >= bitis:
+            break
+        bekle = (hedef - simdi()).total_seconds()
+        if bekle > 0:
+            time.sleep(bekle)
+        d = durum_yukle()
+        an = simdi()
+        try:
+            if (an.hour, an.minute) >= KAPANIS_HEDEF and (an.hour, an.minute) <= KAPANIS_SON \
+                    and d["son_kapanis"] != str(an.date()):
+                kapanis_calis(d, token, chat_id, test=False)
+            else:
+                normal_calis(d, token, chat_id, test=False)
+        except Exception as e:  # tek bir turdaki hata tüm günü durdurmasın
+            print(f"Tur hatası ({an:%H:%M}): {e}")
+        durum_kaydet(d)
+        git_kaydet()
+    print(f"Döngü bitti: {simdi():%H:%M}")
+
+
+def main():
+    token = os.environ.get("TELEGRAM_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    test = os.environ.get("TEST_MODU", "").lower() == "true"
+    mod = os.environ.get("MOD", "normal").strip() or "normal"
+    if not token or not chat_id:
+        sys.exit("TELEGRAM_TOKEN ve TELEGRAM_CHAT_ID secret'ları eksik.")
+    if mod == "dongu":
+        bitis = tuple(int(x) for x in os.environ.get("BITIS", "18:40").split(":"))
+        dongu_calis(token, chat_id, bitis)
+        return
+    d = durum_yukle()
+    if mod == "kapanis":
+        kapanis_calis(d, token, chat_id, test)
+    else:
+        normal_calis(d, token, chat_id, test)
+    durum_kaydet(d)
+
+
+if __name__ == "__main__":
+    main()
