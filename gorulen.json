@@ -302,6 +302,12 @@
 ],
 [
 "GSRAY",
+"dip",
+"AL",
+"2026-12-07"
+],
+[
+"GSRAY",
 "karma",
 "SAT",
 "2026-11-27"
@@ -443,6 +449,12 @@
 "karma",
 "SAT",
 "2026-12-03"
+],
+[
+"SASA",
+"karma",
+"SAT",
+"2026-12-07"
 ],
 [
 "SISE",
@@ -4358,6 +4370,24 @@
 "tarih": "2026-12-07",
 "fiyat": 2.94,
 "saat": "14:46",
+"piyasa": "zayif"
+},
+{
+"kod": "GSRAY",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-07",
+"fiyat": 0.67,
+"saat": "15:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SASA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat": 1.32,
+"saat": "15:16",
 "piyasa": "zayif"
 }
 ],
