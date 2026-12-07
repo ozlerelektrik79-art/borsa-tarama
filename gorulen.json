@@ -4301,7 +4301,8 @@
 "tarih": "2026-12-07",
 "fiyat": 23.06,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "AKSA",
@@ -4310,7 +4311,8 @@
 "tarih": "2026-12-07",
 "fiyat": 10.11,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "AKSA",
@@ -4319,7 +4321,8 @@
 "tarih": "2026-12-07",
 "fiyat": 10.11,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BIMAS",
@@ -4328,7 +4331,8 @@
 "tarih": "2026-12-07",
 "fiyat": 364.75,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BSOKE",
@@ -4337,7 +4341,8 @@
 "tarih": "2026-12-07",
 "fiyat": 5.54,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "DOHOL",
@@ -4346,7 +4351,8 @@
 "tarih": "2026-12-07",
 "fiyat": 14.73,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SAHOL",
@@ -4355,7 +4361,8 @@
 "tarih": "2026-12-07",
 "fiyat": 75.5,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SISE",
@@ -4364,7 +4371,8 @@
 "tarih": "2026-12-07",
 "fiyat": 30.76,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GLRMK",
@@ -4373,7 +4381,8 @@
 "tarih": "2026-12-07",
 "fiyat": 107.8,
 "saat": "13:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SKBNK",
@@ -4382,7 +4391,8 @@
 "tarih": "2026-12-07",
 "fiyat": 2.94,
 "saat": "14:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GSRAY",
@@ -4391,7 +4401,8 @@
 "tarih": "2026-12-07",
 "fiyat": 0.67,
 "saat": "15:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -4400,7 +4411,8 @@
 "tarih": "2026-12-07",
 "fiyat": 1.32,
 "saat": "15:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GESAN",
@@ -4409,7 +4421,8 @@
 "tarih": "2026-12-07",
 "fiyat": 28.26,
 "saat": "16:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ENJSA",
@@ -4418,7 +4431,8 @@
 "tarih": "2026-12-07",
 "fiyat": 108.0,
 "saat": "17:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H49",
@@ -4595,6 +4609,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-03",
+"son_teyit": "2026-12-07",
 "son_kapanis": "2026-12-07"
 }
