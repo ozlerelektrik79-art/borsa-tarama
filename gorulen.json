@@ -236,6 +236,12 @@
 ],
 [
 "ENJSA",
+"karma",
+"SAT",
+"2026-12-07"
+],
+[
+"ENJSA",
 "trend",
 "SAT",
 "2026-11-27"
@@ -4403,6 +4409,15 @@
 "tarih": "2026-12-07",
 "fiyat": 28.26,
 "saat": "16:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ENJSA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat": 108.0,
+"saat": "17:01",
 "piyasa": "zayif"
 }
 ],
