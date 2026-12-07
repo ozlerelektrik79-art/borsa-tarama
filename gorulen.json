@@ -277,6 +277,12 @@
 "2026-12-04"
 ],
 [
+"GESAN",
+"karma",
+"SAT",
+"2026-12-07"
+],
+[
 "GLRMK",
 "karma",
 "SAT",
@@ -4388,6 +4394,15 @@
 "tarih": "2026-12-07",
 "fiyat": 1.32,
 "saat": "15:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GESAN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat": 28.26,
+"saat": "16:01",
 "piyasa": "zayif"
 }
 ],
