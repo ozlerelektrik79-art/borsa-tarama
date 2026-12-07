@@ -457,6 +457,12 @@
 "2026-12-07"
 ],
 [
+"SKBNK",
+"karma",
+"SAT",
+"2026-12-07"
+],
+[
 "TABGD",
 "dip",
 "AL",
@@ -4343,6 +4349,15 @@
 "tarih": "2026-12-07",
 "fiyat": 107.8,
 "saat": "13:46",
+"piyasa": "zayif"
+},
+{
+"kod": "SKBNK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat": 2.94,
+"saat": "14:46",
 "piyasa": "zayif"
 }
 ],
