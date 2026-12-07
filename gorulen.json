@@ -4513,8 +4513,88 @@
 "kapanis": 1.88,
 "g1_tarih": "2026-12-07",
 "g1": 6.38
+},
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-07",
+"fiyat_1747": 15.24,
+"puan": 4,
+"skor": 4.87,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ALARK",
+"yon": "AL",
+"tarih": "2026-12-07",
+"fiyat_1747": 107.9,
+"puan": 4,
+"skor": 4.79,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CCOLA",
+"yon": "AL",
+"tarih": "2026-12-07",
+"fiyat_1747": 81.2,
+"puan": 4,
+"skor": 4.72,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "AKSA",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat_1747": 9.91,
+"puan": -4,
+"skor": 7.88,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CLEBI",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat_1747": 1145.0,
+"puan": -5,
+"skor": 7.06,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "SISE",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat_1747": 30.48,
+"puan": -4,
+"skor": 6.8,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "DOHOL",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat_1747": 14.65,
+"puan": -4,
+"skor": 6.77,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "SAHOL",
+"yon": "SAT",
+"tarih": "2026-12-07",
+"fiyat_1747": 74.0,
+"puan": -4,
+"skor": 6.75,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-03",
-"son_kapanis": "2026-12-04"
+"son_kapanis": "2026-12-07"
 }
