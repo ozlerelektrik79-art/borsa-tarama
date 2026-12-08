@@ -4853,8 +4853,68 @@
 "kapanis": 73.95,
 "g1_tarih": "2026-12-08",
 "g1": -0.14
+},
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-08",
+"fiyat_1747": 15.35,
+"puan": 4,
+"skor": 4.96,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KRDMD",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat_1747": 34.0,
+"puan": -4,
+"skor": 6.54,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ENJSA",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat_1747": 102.8,
+"puan": -4,
+"skor": 5.94,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BALSU",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat_1747": 5.7,
+"puan": -4,
+"skor": 5.54,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "EGEEN",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat_1747": 3917.5,
+"puan": -4,
+"skor": 5.53,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "AEFES",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat_1747": 14.82,
+"puan": -4,
+"skor": 5.43,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-07",
-"son_kapanis": "2026-12-07"
+"son_kapanis": "2026-12-08"
 }
