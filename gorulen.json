@@ -7,16 +7,16 @@
 "2026-12-07"
 ],
 [
+"AGHOL",
+"karma",
+"SAT",
+"2026-12-08"
+],
+[
 "AKBNK",
 "dip",
 "AL",
 "2026-12-02"
-],
-[
-"AKSA",
-"karma",
-"AL",
-"2026-11-27"
 ],
 [
 "AKSA",
@@ -32,15 +32,21 @@
 ],
 [
 "AKSA",
+"karma",
+"SAT",
+"2026-12-08"
+],
+[
+"AKSA",
 "trend",
 "SAT",
 "2026-12-07"
 ],
 [
-"AKSEN",
-"dip",
-"AL",
-"2026-11-27"
+"AKSA",
+"trend",
+"SAT",
+"2026-12-08"
 ],
 [
 "ALARK",
@@ -68,9 +74,9 @@
 ],
 [
 "ARCLK",
-"dip",
-"AL",
-"2026-11-27"
+"karma",
+"SAT",
+"2026-12-08"
 ],
 [
 "ASTOR",
@@ -127,6 +133,12 @@
 "2026-12-07"
 ],
 [
+"BSOKE",
+"karma",
+"SAT",
+"2026-12-08"
+],
+[
 "BTCIM",
 "karma",
 "SAT",
@@ -157,18 +169,6 @@
 "2026-12-04"
 ],
 [
-"CCOLA",
-"karma",
-"SAT",
-"2026-11-27"
-],
-[
-"CIMSA",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
 "CLEBI",
 "karma",
 "SAT",
@@ -191,6 +191,12 @@
 "karma",
 "SAT",
 "2026-12-07"
+],
+[
+"DOHOL",
+"karma",
+"SAT",
+"2026-12-08"
 ],
 [
 "ECILC",
@@ -226,12 +232,6 @@
 "ENJSA",
 "karma",
 "SAT",
-"2026-11-27"
-],
-[
-"ENJSA",
-"karma",
-"SAT",
 "2026-11-30"
 ],
 [
@@ -242,33 +242,15 @@
 ],
 [
 "ENJSA",
-"trend",
+"karma",
 "SAT",
-"2026-11-27"
-],
-[
-"EREGL",
-"dip",
-"AL",
-"2026-11-27"
+"2026-12-08"
 ],
 [
 "EREGL",
 "karma",
 "SAT",
 "2026-12-01"
-],
-[
-"EUPWR",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
-"FENER",
-"karma",
-"SAT",
-"2026-11-27"
 ],
 [
 "FROTO",
@@ -295,16 +277,16 @@
 "2026-12-07"
 ],
 [
+"GLRMK",
+"karma",
+"SAT",
+"2026-12-08"
+],
+[
 "GRSEL",
 "dip",
 "AL",
 "2026-12-04"
-],
-[
-"GRTHO",
-"dip",
-"AL",
-"2026-11-27"
 ],
 [
 "GRTHO",
@@ -322,25 +304,7 @@
 "GSRAY",
 "karma",
 "SAT",
-"2026-11-27"
-],
-[
-"GSRAY",
-"karma",
-"SAT",
 "2026-12-04"
-],
-[
-"HEKTS",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
-"HEKTS",
-"karma",
-"SAT",
-"2026-11-27"
 ],
 [
 "HEKTS",
@@ -376,12 +340,6 @@
 "MAVI",
 "dip",
 "AL",
-"2026-11-27"
-],
-[
-"MAVI",
-"dip",
-"AL",
 "2026-12-01"
 ],
 [
@@ -409,28 +367,10 @@
 "2026-12-04"
 ],
 [
-"PETKM",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
 "REEDR",
 "dip",
 "AL",
 "2026-12-01"
-],
-[
-"REEDR",
-"karma",
-"SAT",
-"2026-11-27"
-],
-[
-"SAHOL",
-"dip",
-"AL",
-"2026-11-27"
 ],
 [
 "SAHOL",
@@ -443,6 +383,12 @@
 "karma",
 "SAT",
 "2026-12-07"
+],
+[
+"SAHOL",
+"karma",
+"SAT",
+"2026-12-08"
 ],
 [
 "SASA",
@@ -469,16 +415,22 @@
 "2026-12-07"
 ],
 [
-"SISE",
-"dip",
-"AL",
-"2026-11-27"
+"SASA",
+"karma",
+"SAT",
+"2026-12-08"
 ],
 [
 "SISE",
 "karma",
 "SAT",
 "2026-12-07"
+],
+[
+"SISE",
+"karma",
+"SAT",
+"2026-12-08"
 ],
 [
 "SKBNK",
@@ -487,22 +439,10 @@
 "2026-12-07"
 ],
 [
-"TABGD",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
 "TAVHL",
 "karma",
 "AL",
 "2026-12-03"
-],
-[
-"TRENJ",
-"dip",
-"AL",
-"2026-11-27"
 ],
 [
 "TSPOR",
@@ -523,24 +463,6 @@
 "2026-12-04"
 ],
 [
-"ULKER",
-"dip",
-"AL",
-"2026-11-27"
-],
-[
-"VESTL",
-"karma",
-"SAT",
-"2026-11-27"
-],
-[
-"YEOTK",
-"karma",
-"SAT",
-"2026-11-27"
-],
-[
 "YEOTK",
 "karma",
 "SAT",
@@ -557,18 +479,6 @@
 "karma",
 "SAT",
 "2026-12-04"
-],
-[
-"YKBNK",
-"karma",
-"SAT",
-"2026-11-27"
-],
-[
-"YKBNK",
-"trend",
-"SAT",
-"2026-11-27"
 ],
 [
 "ZOREN",
@@ -4433,6 +4343,105 @@
 "saat": "17:01",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "AGHOL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 22.84,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "AKSA",
+"strateji": "trend",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 9.94,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "AKSA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 9.94,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ARCLK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 58.25,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "BSOKE",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 5.38,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "DOHOL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 14.64,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ENJSA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 106.9,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GLRMK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 107.1,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SAHOL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 74.05,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SASA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 1.29,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SISE",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-08",
+"fiyat": 30.46,
+"saat": "11:16",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H49",
