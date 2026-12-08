@@ -373,6 +373,12 @@
 "2026-12-01"
 ],
 [
+"MIATK",
+"dip",
+"AL",
+"2026-12-08"
+],
+[
 "OBAMS",
 "dip",
 "AL",
@@ -4624,6 +4630,15 @@
 "tarih": "2026-12-08",
 "fiyat": 34.86,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "MIATK",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-08",
+"fiyat": 20.32,
+"saat": "12:01",
 "piyasa": "zayif"
 }
 ],
