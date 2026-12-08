@@ -4501,7 +4501,8 @@
 "tarih": "2026-12-08",
 "fiyat": 22.84,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "AKSA",
@@ -4510,7 +4511,8 @@
 "tarih": "2026-12-08",
 "fiyat": 9.94,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "AKSA",
@@ -4519,7 +4521,8 @@
 "tarih": "2026-12-08",
 "fiyat": 9.94,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ARCLK",
@@ -4528,7 +4531,8 @@
 "tarih": "2026-12-08",
 "fiyat": 58.25,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BSOKE",
@@ -4537,7 +4541,8 @@
 "tarih": "2026-12-08",
 "fiyat": 5.38,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "DOHOL",
@@ -4546,7 +4551,8 @@
 "tarih": "2026-12-08",
 "fiyat": 14.64,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ENJSA",
@@ -4555,7 +4561,8 @@
 "tarih": "2026-12-08",
 "fiyat": 106.9,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GLRMK",
@@ -4564,7 +4571,8 @@
 "tarih": "2026-12-08",
 "fiyat": 107.1,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SAHOL",
@@ -4573,7 +4581,8 @@
 "tarih": "2026-12-08",
 "fiyat": 74.05,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -4582,7 +4591,8 @@
 "tarih": "2026-12-08",
 "fiyat": 1.29,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SISE",
@@ -4591,7 +4601,8 @@
 "tarih": "2026-12-08",
 "fiyat": 30.46,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "CWENE",
@@ -4600,7 +4611,8 @@
 "tarih": "2026-12-08",
 "fiyat": 17.23,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ENKAI",
@@ -4609,7 +4621,8 @@
 "tarih": "2026-12-08",
 "fiyat": 76.9,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GENIL",
@@ -4618,7 +4631,8 @@
 "tarih": "2026-12-08",
 "fiyat": 3.98,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "KCAER",
@@ -4627,7 +4641,8 @@
 "tarih": "2026-12-08",
 "fiyat": 9.78,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KRDMD",
@@ -4636,7 +4651,8 @@
 "tarih": "2026-12-08",
 "fiyat": 34.86,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "MIATK",
@@ -4645,7 +4661,8 @@
 "tarih": "2026-12-08",
 "fiyat": 20.32,
 "saat": "12:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GSRAY",
@@ -4654,7 +4671,8 @@
 "tarih": "2026-12-08",
 "fiyat": 0.67,
 "saat": "15:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 }
 ],
 "son_ozet": "2026-H49",
@@ -4915,6 +4933,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-07",
+"son_teyit": "2026-12-08",
 "son_kapanis": "2026-12-08"
 }
