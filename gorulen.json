@@ -67,6 +67,12 @@
 "2026-12-04"
 ],
 [
+"ALFAS",
+"karma",
+"SAT",
+"2026-12-10"
+],
+[
 "ALTNY",
 "karma",
 "SAT",
@@ -4726,6 +4732,15 @@
 "tarih": "2026-12-10",
 "fiyat": 27.94,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-10",
+"fiyat": 20.48,
+"saat": "10:31",
 "piyasa": "zayif"
 }
 ],
