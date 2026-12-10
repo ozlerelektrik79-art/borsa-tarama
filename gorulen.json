@@ -338,6 +338,12 @@
 ],
 [
 "GSRAY",
+"dip",
+"AL",
+"2026-12-10"
+],
+[
+"GSRAY",
 "karma",
 "SAT",
 "2026-12-04"
@@ -4865,6 +4871,15 @@
 "tarih": "2026-12-10",
 "fiyat": 77.75,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "GSRAY",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-10",
+"fiyat": 0.66,
+"saat": "12:16",
 "piyasa": "zayif"
 }
 ],
