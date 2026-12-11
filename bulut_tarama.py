@@ -123,11 +123,13 @@ def endeks_ekle(kayit, endeks, getiri="yonlu", t0="tarih", t1="sonuc_tarih", one
 
 # ------------------------------------------------------------- kayıt dosyası
 def durum_yukle():
-    try:
-        with open(GORULEN_DOSYASI, encoding="utf-8") as f:
-            d = json.load(f)
-    except Exception:
+    """Kayıt dosyasını okur. Dosya yoksa boş başlar; VAR ama okunamıyorsa durur
+    (boş kayıtla devam edip karneyi ve sinyal geçmişini bozmamak için)."""
+    if not os.path.exists(GORULEN_DOSYASI):
         d = {}
+    else:
+        with open(GORULEN_DOSYASI, encoding="utf-8") as f:
+            d = json.load(f)  # bozuksa hata verir; çağıran taraf turu atlar
     if isinstance(d, list):  # eski biçim: yalnızca görülen listesi
         d = {"gorulen": d}
     for alan, bos in (("gorulen", []), ("kayit", []), ("kapanis", []),
@@ -475,21 +477,62 @@ SEANS_BAS = (10, 1)   # ilk tarama
 TARAMA_DK = 15        # taramalar arası dakika
 
 
-def git_kaydet():
-    """gorulen.json'u depoya yazar ki telefon uygulaması ve sonraki çalışmalar güncel kalsın."""
-    def git(*a):
-        return subprocess.run(["git", *a], cwd=KLASOR, capture_output=True, text=True)
-    git("add", "gorulen.json")
-    if git("diff", "--cached", "--quiet").returncode == 0:
+def _git(*a):
+    return subprocess.run(["git", *a], cwd=KLASOR, capture_output=True, text=True)
+
+
+def git_aktif():
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def git_senkron():
+    """Depodaki en güncel kaydı alır. Yereldeki her şey depodakiyle değiştirilir;
+    böylece eski bir kopyayla çalışmak ve birleştirme çakışması imkânsız olur."""
+    if not git_aktif():
         return
-    git("-c", "user.name=tarama-bot", "-c", "user.email=tarama-bot@users.noreply.github.com",
-        "commit", "-q", "-m", "Tarama durumu güncellendi")
     for _ in range(3):
-        git("pull", "--rebase", "-q")
-        if git("push", "-q").returncode == 0:
+        if _git("fetch", "-q", "origin", "main").returncode == 0:
+            _git("reset", "-q", "--hard", "origin/main")
             return
         time.sleep(5)
-    print("Uyarı: kayıt depoya yazılamadı, bir sonraki turda tekrar denenecek.")
+    print("Uyarı: depodan güncel kayıt alınamadı.")
+
+
+def git_kaydet():
+    """gorulen.json'u depoya yazar. Gönderilemezse kayıt bir sonraki turda
+    depodaki sürümden yeniden kurulur (en kötü ihtimalle bir tur tekrar edilir)."""
+    if not git_aktif():
+        return
+    _git("add", "gorulen.json")
+    if _git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    _git("-c", "user.name=tarama-bot", "-c", "user.email=tarama-bot@users.noreply.github.com",
+         "commit", "-q", "-m", "Tarama durumu güncellendi")
+    for _ in range(3):
+        if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return
+        time.sleep(5)
+    print("Uyarı: kayıt depoya yazılamadı.")
+
+
+def sonraki_calismayi_baslat():
+    """Bu iş GitHub'ın 6 saatlik sınırına yaklaşınca devamı için yeni bir çalışma başlatır."""
+    depo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not depo or not tok:
+        print("Devam çalışması başlatılamadı: GitHub bilgisi yok.")
+        return False
+    import urllib.request
+    istek = urllib.request.Request(
+        f"https://api.github.com/repos/{depo}/actions/workflows/tarama.yml/dispatches",
+        data=json.dumps({"ref": "main", "inputs": {"mod": "dongu", "test": "false"}}).encode(),
+        headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, method="POST")
+    try:
+        urllib.request.urlopen(istek, timeout=20)
+        print("Devam çalışması başlatıldı.")
+        return True
+    except Exception as e:
+        print("Devam çalışması başlatılamadı:", e)
+        return False
 
 
 def sonraki_zaman(an):
@@ -505,9 +548,19 @@ def sonraki_zaman(an):
     return aday
 
 
+PENCERE_BAS = (9, 0)    # bundan önce başlayan çalışma beklemez, hemen kapanır
+IS_SURESI_DK = 330      # GitHub 6 saat sınırına takılmadan devri başlat
+
+
 def dongu_calis(token, chat_id, bitis):
-    """Bitiş saatine kadar düzenli tarar; 17:47'de kapanış adaylarını, 18:15'ten sonra teyidi gönderir."""
-    print(f"Döngü başladı: {simdi():%H:%M}, bitiş {bitis[0]:02d}:{bitis[1]:02d}")
+    """Bitiş saatine kadar düzenli tarar; 17:47'de kapanış adaylarını, 18:15'ten sonra teyidi gönderir.
+    Gece/hafta sonu başlatılırsa beklemeden çıkar; uzun sürerse devamını yeni bir çalışmaya devreder."""
+    basla = simdi()
+    if basla.weekday() >= 5 or not (PENCERE_BAS <= (basla.hour, basla.minute) < bitis):
+        print(f"Döngü: {basla:%a %H:%M} çalışma saatleri dışında, beklemeden çıkılıyor.")
+        return
+    son_an = basla + timedelta(minutes=IS_SURESI_DK)
+    print(f"Döngü başladı: {basla:%H:%M}, bitiş {bitis[0]:02d}:{bitis[1]:02d}, devir en geç {son_an:%H:%M}")
     while True:
         an = simdi()
         if an.weekday() >= 5 or (an.hour, an.minute) >= bitis:
@@ -515,14 +568,21 @@ def dongu_calis(token, chat_id, bitis):
         hedef = sonraki_zaman(an)
         if (hedef.hour, hedef.minute) >= bitis:
             break
+        if hedef > son_an:
+            sonraki_calismayi_baslat()
+            break
         bekle = (hedef - simdi()).total_seconds()
         if bekle > 0:
             time.sleep(bekle)
-        d = durum_yukle()
+        git_senkron()
         an = simdi()
         try:
-            if (an.hour, an.minute) >= KAPANIS_HEDEF and (an.hour, an.minute) <= KAPANIS_SON \
-                    and d["son_kapanis"] != str(an.date()):
+            d = durum_yukle()
+        except Exception as e:
+            print(f"Tur atlandı ({an:%H:%M}): kayıt dosyası okunamadı: {e}")
+            continue
+        try:
+            if KAPANIS_HEDEF <= (an.hour, an.minute) <= KAPANIS_SON and d["son_kapanis"] != str(an.date()):
                 kapanis_calis(d, token, chat_id, test=False)
             else:
                 normal_calis(d, token, chat_id, test=False)
@@ -544,12 +604,14 @@ def main():
         bitis = tuple(int(x) for x in os.environ.get("BITIS", "18:40").split(":"))
         dongu_calis(token, chat_id, bitis)
         return
+    git_senkron()
     d = durum_yukle()
     if mod == "kapanis":
         kapanis_calis(d, token, chat_id, test)
     else:
         normal_calis(d, token, chat_id, test)
     durum_kaydet(d)
+    git_kaydet()
 
 
 if __name__ == "__main__":

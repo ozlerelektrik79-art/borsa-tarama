@@ -1,21 +1,21 @@
 name: BIST Tarama
 
-# GitHub'ın zamanlayıcısı işleri geç başlatabildiği ya da hiç başlatmayabildiği için
-# gün iki uzun parçada çalışır; her parça kendi içinde 15 dakikada bir tarar.
-#   Sabah parçası:  ~09:45 başlar, 14:00'te biter
-#   Akşam parçası:  ~13:30 başlar (sabah bitince sıradan devralır), 18:40'ta biter
-#                   17:47 kapanış adayları, 18:15 sonrası kapanış teyidi bu parçada
-# Aynı parça için birkaç yedek saat var: hangisi önce başlarsa o çalışır,
-# sonradan gelen saati geçtiğini görüp hemen kapanır.
+# Gün boyu çalışan tarama (Türkiye saatiyle 10:01-18:40):
+# 15 dakikada bir tarar, 17:47'de kapanış adaylarını, 18:15'ten sonra teyidi gönderir.
+#
+# GitHub zamanlanmış işleri saatlerce geç başlatabildiği ya da hiç başlatmayabildiği için
+# gün içine dağılmış birkaç yedek başlatma saati var. Hangisi önce gelirse o çalışır;
+# gece ya da hafta sonu gelenler beklemeden kapanır. Bir çalışma ~5,5 saat dolunca
+# kendi devamını kendisi başlatır (GitHub'ın 6 saat sınırı yüzünden).
 # Saatler UTC'dir: Türkiye = UTC+3
 
 on:
   schedule:
-    - cron: "45 6 * * 1-5"    # sabah
-    - cron: "20 7 * * 1-5"    # sabah (yedek)
-    - cron: "30 10 * * 1-5"   # akşam
-    - cron: "15 11 * * 1-5"   # akşam (yedek)
-    - cron: "0 12 * * 1-5"    # akşam (yedek)
+    - cron: "35 6 * * 1-5"    # 09:35
+    - cron: "5 7 * * 1-5"     # 10:05 (yedek)
+    - cron: "35 8 * * 1-5"    # 11:35 (yedek)
+    - cron: "35 10 * * 1-5"   # 13:35 (yedek)
+    - cron: "5 13 * * 1-5"    # 16:05 (yedek)
   workflow_dispatch:
     inputs:
       test:
@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: tarama
@@ -56,17 +57,5 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_MODU: ${{ github.event.inputs.test }}
           MOD: ${{ github.event.inputs.mod || 'dongu' }}
-          BITIS: ${{ contains(fromJSON('["45 6 * * 1-5", "20 7 * * 1-5"]'), github.event.schedule) && '14:00' || '18:40' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python bulut_tarama.py
-
-      - name: Görülen sinyalleri kaydet
-        if: always()
-        run: |
-          git config user.name "tarama-bot"
-          git config user.email "tarama-bot@users.noreply.github.com"
-          git add gorulen.json bist100.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Tarama durumu güncellendi"
-            git pull --rebase --quiet || true
-            git push
-          fi
