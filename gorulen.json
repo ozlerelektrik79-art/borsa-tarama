@@ -325,6 +325,12 @@
 "2026-12-08"
 ],
 [
+"GLRMK",
+"karma",
+"SAT",
+"2026-12-11"
+],
+[
 "GRSEL",
 "dip",
 "AL",
@@ -5061,6 +5067,15 @@
 "tarih": "2026-12-11",
 "fiyat": 1130.0,
 "saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "GLRMK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 109.8,
+"saat": "12:16",
 "piyasa": "zayif"
 }
 ],
