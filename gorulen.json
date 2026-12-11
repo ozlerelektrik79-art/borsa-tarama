@@ -4416,7 +4416,8 @@
 "tarih": "2026-12-04",
 "fiyat": 108.3,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "BIMAS",
@@ -4425,7 +4426,8 @@
 "tarih": "2026-12-04",
 "fiyat": 369.5,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "BTCIM",
@@ -4434,7 +4436,8 @@
 "tarih": "2026-12-04",
 "fiyat": 1.6,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "CCOLA",
@@ -4443,7 +4446,8 @@
 "tarih": "2026-12-04",
 "fiyat": 82.6,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "CLEBI",
@@ -4452,7 +4456,8 @@
 "tarih": "2026-12-04",
 "fiyat": 1227.0,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "EGEEN",
@@ -4461,7 +4466,8 @@
 "tarih": "2026-12-04",
 "fiyat": 4202.5,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "ENERY",
@@ -4470,7 +4476,8 @@
 "tarih": "2026-12-04",
 "fiyat": 15.14,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "IZENR",
@@ -4479,7 +4486,8 @@
 "tarih": "2026-12-04",
 "fiyat": 3.48,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "OYAKC",
@@ -4488,7 +4496,8 @@
 "tarih": "2026-12-04",
 "fiyat": 17.71,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "YEOTK",
@@ -4497,7 +4506,8 @@
 "tarih": "2026-12-04",
 "fiyat": 24.42,
 "saat": "11:27",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "iptal"
 },
 {
 "kod": "FROTO",
@@ -4506,7 +4516,16 @@
 "tarih": "2026-12-04",
 "fiyat": 66.6,
 "saat": "12:43",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 66.8,
+"sonuc_tarih": "2026-12-11",
+"sonuc_fiyat": 61.15,
+"degisim": -8.46,
+"yonlu": 8.46,
+"dogru": true,
+"endeks": -1.49,
+"fark": 6.97
 },
 {
 "kod": "GSRAY",
@@ -4515,7 +4534,16 @@
 "tarih": "2026-12-04",
 "fiyat": 0.66,
 "saat": "12:43",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 0.66,
+"sonuc_tarih": "2026-12-11",
+"sonuc_fiyat": 0.65,
+"degisim": -1.52,
+"yonlu": 1.52,
+"dogru": true,
+"endeks": -1.49,
+"fark": 0.03
 },
 {
 "kod": "ZOREN",
@@ -4524,7 +4552,16 @@
 "tarih": "2026-12-04",
 "fiyat": 1.22,
 "saat": "12:43",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 1.21,
+"sonuc_tarih": "2026-12-11",
+"sonuc_fiyat": 1.12,
+"degisim": -7.44,
+"yonlu": 7.44,
+"dogru": true,
+"endeks": -1.49,
+"fark": 5.95
 },
 {
 "kod": "GRSEL",
@@ -4533,7 +4570,16 @@
 "tarih": "2026-12-04",
 "fiyat": 219.3,
 "saat": "13:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 219.2,
+"sonuc_tarih": "2026-12-11",
+"sonuc_fiyat": 207.9,
+"degisim": -5.16,
+"yonlu": -5.16,
+"dogru": false,
+"endeks": -1.49,
+"fark": -3.67
 },
 {
 "kod": "TTRAK",
@@ -4542,7 +4588,16 @@
 "tarih": "2026-12-04",
 "fiyat": 306.25,
 "saat": "15:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 312.0,
+"sonuc_tarih": "2026-12-11",
+"sonuc_fiyat": 302.75,
+"degisim": -2.96,
+"yonlu": -2.96,
+"dogru": false,
+"endeks": -1.49,
+"fark": -1.47
 },
 {
 "kod": "AGHOL",
@@ -5022,7 +5077,12 @@
 "saat": "17:47",
 "kapanis": 15.18,
 "g1_tarih": "2026-12-07",
-"g1": 0.07
+"g1": 0.07,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 3.56,
+"g5_endeks": -1.49,
+"g5_fark": 5.05
 },
 {
 "kod": "ALARK",
@@ -5035,7 +5095,12 @@
 "saat": "17:47",
 "kapanis": 109.4,
 "g1_tarih": "2026-12-07",
-"g1": -1.55
+"g1": -1.55,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": -7.77,
+"g5_endeks": -1.49,
+"g5_fark": -6.28
 },
 {
 "kod": "ZOREN",
@@ -5048,7 +5113,12 @@
 "saat": "17:47",
 "kapanis": 1.21,
 "g1_tarih": "2026-12-07",
-"g1": 1.65
+"g1": 1.65,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 7.44,
+"g5_endeks": -1.49,
+"g5_fark": 5.95
 },
 {
 "kod": "PASEU",
@@ -5061,7 +5131,12 @@
 "saat": "17:47",
 "kapanis": 25.44,
 "g1_tarih": "2026-12-07",
-"g1": -1.26
+"g1": -1.26,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 4.64,
+"g5_endeks": -1.49,
+"g5_fark": 3.15
 },
 {
 "kod": "TSKB",
@@ -5074,7 +5149,12 @@
 "saat": "17:47",
 "kapanis": 8.94,
 "g1_tarih": "2026-12-07",
-"g1": 1.9
+"g1": 1.9,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 7.27,
+"g5_endeks": -1.49,
+"g5_fark": 5.78
 },
 {
 "kod": "TTKOM",
@@ -5087,7 +5167,12 @@
 "saat": "17:47",
 "kapanis": 44.2,
 "g1_tarih": "2026-12-07",
-"g1": 2.53
+"g1": 2.53,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 7.15,
+"g5_endeks": -1.49,
+"g5_fark": 5.66
 },
 {
 "kod": "KONTR",
@@ -5100,7 +5185,12 @@
 "saat": "17:47",
 "kapanis": 1.88,
 "g1_tarih": "2026-12-07",
-"g1": 6.38
+"g1": 6.38,
+"durum": "tamam",
+"g5_tarih": "2026-12-11",
+"g5": 10.64,
+"g5_endeks": -1.49,
+"g5_fark": 9.15
 },
 {
 "kod": "ENERY",
