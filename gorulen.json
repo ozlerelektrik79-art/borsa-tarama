@@ -67,6 +67,18 @@
 "2026-12-04"
 ],
 [
+"ALARK",
+"karma",
+"AL",
+"2026-12-09"
+],
+[
+"ALFAS",
+"karma",
+"SAT",
+"2026-12-09"
+],
+[
 "ALFAS",
 "karma",
 "SAT",
@@ -85,16 +97,22 @@
 "2026-12-08"
 ],
 [
-"ASTOR",
+"ASELS",
 "karma",
-"SAT",
-"2026-11-30"
+"AL",
+"2026-12-09"
 ],
 [
 "BALSU",
 "karma",
 "SAT",
 "2026-12-02"
+],
+[
+"BIMAS",
+"karma",
+"AL",
+"2026-12-09"
 ],
 [
 "BIMAS",
@@ -127,6 +145,12 @@
 "2026-12-01"
 ],
 [
+"BRSAN",
+"karma",
+"AL",
+"2026-12-09"
+],
+[
 "BSOKE",
 "karma",
 "SAT",
@@ -143,12 +167,6 @@
 "karma",
 "SAT",
 "2026-12-08"
-],
-[
-"BTCIM",
-"karma",
-"SAT",
-"2026-11-30"
 ],
 [
 "BTCIM",
@@ -211,12 +229,6 @@
 "2026-12-08"
 ],
 [
-"ECILC",
-"karma",
-"SAT",
-"2026-11-30"
-],
-[
 "EGEEN",
 "karma",
 "SAT",
@@ -239,12 +251,6 @@
 "karma",
 "AL",
 "2026-12-04"
-],
-[
-"ENJSA",
-"karma",
-"SAT",
-"2026-11-30"
 ],
 [
 "ENJSA",
@@ -274,12 +280,6 @@
 "FROTO",
 "karma",
 "SAT",
-"2026-11-30"
-],
-[
-"FROTO",
-"karma",
-"SAT",
 "2026-12-04"
 ],
 [
@@ -293,6 +293,12 @@
 "karma",
 "SAT",
 "2026-12-07"
+],
+[
+"GESAN",
+"karma",
+"SAT",
+"2026-12-09"
 ],
 [
 "GESAN",
@@ -379,18 +385,6 @@
 "2026-12-08"
 ],
 [
-"KTLEV",
-"karma",
-"SAT",
-"2026-11-30"
-],
-[
-"MAGEN",
-"karma",
-"SAT",
-"2026-11-30"
-],
-[
 "MAVI",
 "dip",
 "AL",
@@ -427,6 +421,12 @@
 "2026-12-04"
 ],
 [
+"QUAGR",
+"karma",
+"SAT",
+"2026-12-09"
+],
+[
 "REEDR",
 "dip",
 "AL",
@@ -449,12 +449,6 @@
 "karma",
 "SAT",
 "2026-12-08"
-],
-[
-"SASA",
-"karma",
-"SAT",
-"2026-11-30"
 ],
 [
 "SASA",
@@ -499,6 +493,12 @@
 "2026-12-07"
 ],
 [
+"TABGD",
+"karma",
+"SAT",
+"2026-12-09"
+],
+[
 "TAVHL",
 "karma",
 "AL",
@@ -527,12 +527,6 @@
 "dip",
 "AL",
 "2026-12-04"
-],
-[
-"YEOTK",
-"karma",
-"SAT",
-"2026-11-30"
 ],
 [
 "YEOTK",
@@ -4880,6 +4874,78 @@
 "tarih": "2026-12-10",
 "fiyat": 0.66,
 "saat": "12:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ALARK",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-09",
+"fiyat": 103.8,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-09",
+"fiyat": 20.48,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ASELS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-09",
+"fiyat": 350.0,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "BIMAS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-09",
+"fiyat": 377.25,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "BRSAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-09",
+"fiyat": 662.0,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "GESAN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-09",
+"fiyat": 28.14,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "QUAGR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-09",
+"fiyat": 1.55,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TABGD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-09",
+"fiyat": 172.0,
+"saat": "10:01",
 "piyasa": "zayif"
 }
 ],
