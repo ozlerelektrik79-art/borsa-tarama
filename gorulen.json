@@ -385,6 +385,12 @@
 "2026-12-08"
 ],
 [
+"KTLEV",
+"dip",
+"SAT",
+"2026-12-11"
+],
+[
 "MAVI",
 "dip",
 "AL",
@@ -395,6 +401,12 @@
 "dip",
 "AL",
 "2026-12-08"
+],
+[
+"MPARK",
+"karma",
+"AL",
+"2026-12-11"
 ],
 [
 "OBAMS",
@@ -509,6 +521,12 @@
 "dip",
 "AL",
 "2026-12-10"
+],
+[
+"TCELL",
+"dip",
+"AL",
+"2026-12-11"
 ],
 [
 "TSPOR",
@@ -4946,6 +4964,33 @@
 "tarih": "2026-12-09",
 "fiyat": 172.0,
 "saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "KTLEV",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 11.19,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "MPARK",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-11",
+"fiyat": 438.75,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TCELL",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-11",
+"fiyat": 78.4,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
