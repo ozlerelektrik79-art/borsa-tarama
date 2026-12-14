@@ -37,6 +37,12 @@
 "2026-12-08"
 ],
 [
+"AKSEN",
+"karma",
+"SAT",
+"2026-12-14"
+],
+[
 "ALARK",
 "karma",
 "AL",
@@ -5137,6 +5143,15 @@
 "tarih": "2026-12-14",
 "fiyat": 333.5,
 "saat": "13:01",
+"piyasa": "zayif"
+},
+{
+"kod": "AKSEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-14",
+"fiyat": 62.0,
+"saat": "15:46",
 "piyasa": "zayif"
 }
 ],
