@@ -5089,7 +5089,8 @@
 "tarih": "2026-12-14",
 "fiyat": 102.1,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ALARK",
@@ -5098,7 +5099,8 @@
 "tarih": "2026-12-14",
 "fiyat": 102.1,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "BALSU",
@@ -5107,7 +5109,8 @@
 "tarih": "2026-12-14",
 "fiyat": 5.6,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GRSEL",
@@ -5116,7 +5119,8 @@
 "tarih": "2026-12-14",
 "fiyat": 215.5,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -5125,7 +5129,8 @@
 "tarih": "2026-12-14",
 "fiyat": 1.33,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TTKOM",
@@ -5134,7 +5139,8 @@
 "tarih": "2026-12-14",
 "fiyat": 41.54,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BRSAN",
@@ -5143,7 +5149,8 @@
 "tarih": "2026-12-14",
 "fiyat": 666.5,
 "saat": "11:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "PGSUS",
@@ -5152,7 +5159,8 @@
 "tarih": "2026-12-14",
 "fiyat": 161.4,
 "saat": "11:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "THYAO",
@@ -5161,7 +5169,8 @@
 "tarih": "2026-12-14",
 "fiyat": 333.5,
 "saat": "13:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "AKSEN",
@@ -5170,7 +5179,8 @@
 "tarih": "2026-12-14",
 "fiyat": 62.0,
 "saat": "15:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CCOLA",
@@ -5179,7 +5189,8 @@
 "tarih": "2026-12-14",
 "fiyat": 79.5,
 "saat": "16:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BIMAS",
@@ -5188,7 +5199,8 @@
 "tarih": "2026-12-14",
 "fiyat": 387.25,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GUBRF",
@@ -5197,7 +5209,8 @@
 "tarih": "2026-12-14",
 "fiyat": 271.0,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H49",
@@ -5621,6 +5634,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-08",
+"son_teyit": "2026-12-14",
 "son_kapanis": "2026-12-14"
 }
