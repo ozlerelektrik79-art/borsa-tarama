@@ -115,6 +115,12 @@
 "2026-12-09"
 ],
 [
+"BRSAN",
+"karma",
+"AL",
+"2026-12-14"
+],
+[
 "BSOKE",
 "karma",
 "SAT",
@@ -323,6 +329,12 @@
 "karma",
 "SAT",
 "2026-12-04"
+],
+[
+"PGSUS",
+"karma",
+"AL",
+"2026-12-14"
 ],
 [
 "QUAGR",
@@ -5092,6 +5104,24 @@
 "tarih": "2026-12-14",
 "fiyat": 41.54,
 "saat": "10:46",
+"piyasa": "zayif"
+},
+{
+"kod": "BRSAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-14",
+"fiyat": 666.5,
+"saat": "11:01",
+"piyasa": "zayif"
+},
+{
+"kod": "PGSUS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-14",
+"fiyat": 161.4,
+"saat": "11:01",
 "piyasa": "zayif"
 }
 ],
