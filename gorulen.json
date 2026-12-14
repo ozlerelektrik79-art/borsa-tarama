@@ -105,6 +105,12 @@
 [
 "BIMAS",
 "karma",
+"AL",
+"2026-12-14"
+],
+[
+"BIMAS",
+"karma",
 "SAT",
 "2026-12-04"
 ],
@@ -299,6 +305,12 @@
 "karma",
 "SAT",
 "2026-12-04"
+],
+[
+"GUBRF",
+"karma",
+"SAT",
+"2026-12-14"
 ],
 [
 "IZENR",
@@ -5167,6 +5179,24 @@
 "tarih": "2026-12-14",
 "fiyat": 79.5,
 "saat": "16:31",
+"piyasa": "zayif"
+},
+{
+"kod": "BIMAS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-14",
+"fiyat": 387.25,
+"saat": "18:01",
+"piyasa": "zayif"
+},
+{
+"kod": "GUBRF",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-14",
+"fiyat": 271.0,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
