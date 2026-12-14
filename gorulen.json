@@ -151,6 +151,12 @@
 "2026-12-04"
 ],
 [
+"CCOLA",
+"karma",
+"AL",
+"2026-12-14"
+],
+[
 "CLEBI",
 "dip",
 "AL",
@@ -5152,6 +5158,15 @@
 "tarih": "2026-12-14",
 "fiyat": 62.0,
 "saat": "15:46",
+"piyasa": "zayif"
+},
+{
+"kod": "CCOLA",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-14",
+"fiyat": 79.5,
+"saat": "16:31",
 "piyasa": "zayif"
 }
 ],
