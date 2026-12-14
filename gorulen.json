@@ -409,6 +409,12 @@
 "2026-12-11"
 ],
 [
+"THYAO",
+"dip",
+"SAT",
+"2026-12-14"
+],
+[
 "TTKOM",
 "dip",
 "AL",
@@ -5122,6 +5128,15 @@
 "tarih": "2026-12-14",
 "fiyat": 161.4,
 "saat": "11:01",
+"piyasa": "zayif"
+},
+{
+"kod": "THYAO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-14",
+"fiyat": 333.5,
+"saat": "13:01",
 "piyasa": "zayif"
 }
 ],
