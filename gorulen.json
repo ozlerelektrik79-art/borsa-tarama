@@ -307,6 +307,12 @@
 "2026-12-09"
 ],
 [
+"QUAGR",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "SAHOL",
 "karma",
 "SAT",
@@ -5300,6 +5306,15 @@
 "tarih": "2026-12-15",
 "fiyat": 2.66,
 "saat": "11:01",
+"piyasa": "zayif"
+},
+{
+"kod": "QUAGR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 1.48,
+"saat": "11:31",
 "piyasa": "zayif"
 }
 ],
