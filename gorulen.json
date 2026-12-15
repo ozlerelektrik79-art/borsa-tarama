@@ -271,6 +271,12 @@
 "2026-12-14"
 ],
 [
+"HALKB",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "KCAER",
 "karma",
 "SAT",
@@ -437,6 +443,12 @@
 "karma",
 "AL",
 "2026-12-11"
+],
+[
+"TRALT",
+"karma",
+"SAT",
+"2026-12-15"
 ],
 [
 "TRMET",
@@ -5471,6 +5483,24 @@
 "tarih": "2026-12-15",
 "fiyat": 1.8,
 "saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "HALKB",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 35.9,
+"saat": "17:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TRALT",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 34.18,
+"saat": "17:31",
 "piyasa": "zayif"
 }
 ],
