@@ -91,6 +91,12 @@
 "2026-12-14"
 ],
 [
+"BALSU",
+"dip",
+"AL",
+"2026-12-15"
+],
+[
 "BIMAS",
 "karma",
 "AL",
@@ -119,6 +125,12 @@
 "karma",
 "AL",
 "2026-12-14"
+],
+[
+"BRSAN",
+"karma",
+"AL",
+"2026-12-15"
 ],
 [
 "BSOKE",
@@ -374,6 +386,12 @@
 ],
 [
 "THYAO",
+"dip",
+"SAT",
+"2026-12-15"
+],
+[
+"THYAO",
 "karma",
 "AL",
 "2026-12-11"
@@ -395,6 +413,12 @@
 "dip",
 "AL",
 "2026-12-14"
+],
+[
+"TTKOM",
+"dip",
+"AL",
+"2026-12-15"
 ],
 [
 "TUKAS",
@@ -5210,6 +5234,42 @@
 "tarih": "2026-12-11",
 "fiyat": 58.25,
 "saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "BALSU",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat": 5.83,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "BRSAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat": 669.5,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "THYAO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 329.5,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TTKOM",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat": 41.36,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
