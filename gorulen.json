@@ -5974,8 +5974,98 @@
 "kapanis": 16.86,
 "g1_tarih": "2026-12-15",
 "g1": 3.14
+},
+{
+"kod": "THYAO",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat_1747": 337.75,
+"puan": 5,
+"skor": 6.59,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "MPARK",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat_1747": 451.25,
+"puan": 5,
+"skor": 5.96,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TOASO",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat_1747": 279.0,
+"puan": 4,
+"skor": 5.53,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BRSAN",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat_1747": 686.0,
+"puan": 4,
+"skor": 5.5,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "QUAGR",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat_1747": 1.46,
+"puan": -4,
+"skor": 6.85,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TSKB",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat_1747": 8.65,
+"puan": -5,
+"skor": 6.47,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TSPOR",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat_1747": 0.69,
+"puan": -4,
+"skor": 5.78,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CWENE",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat_1747": 16.27,
+"puan": -4,
+"skor": 5.55,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "EKGYO",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat_1747": 15.18,
+"puan": -4,
+"skor": 5.51,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-14",
-"son_kapanis": "2026-12-14"
+"son_kapanis": "2026-12-15"
 }
