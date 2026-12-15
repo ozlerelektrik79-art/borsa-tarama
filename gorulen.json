@@ -289,6 +289,12 @@
 "2026-12-15"
 ],
 [
+"KUYAS",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "MIATK",
 "dip",
 "AL",
@@ -5411,6 +5417,15 @@
 "tarih": "2026-12-15",
 "fiyat": 1.27,
 "saat": "12:01",
+"piyasa": "zayif"
+},
+{
+"kod": "KUYAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 10.19,
+"saat": "15:31",
 "piyasa": "zayif"
 }
 ],
