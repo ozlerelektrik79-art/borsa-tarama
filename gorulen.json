@@ -433,6 +433,12 @@
 "2026-12-11"
 ],
 [
+"TURSG",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "ULKER",
 "karma",
 "SAT",
@@ -5285,6 +5291,15 @@
 "tarih": "2026-12-15",
 "fiyat": 1.31,
 "saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TURSG",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 2.66,
+"saat": "11:01",
 "piyasa": "zayif"
 }
 ],
