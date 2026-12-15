@@ -415,6 +415,12 @@
 "2026-12-11"
 ],
 [
+"TAVHL",
+"karma",
+"AL",
+"2026-12-15"
+],
+[
 "TCELL",
 "dip",
 "AL",
@@ -5501,6 +5507,15 @@
 "tarih": "2026-12-15",
 "fiyat": 34.18,
 "saat": "17:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TAVHL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat": 289.5,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
