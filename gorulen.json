@@ -5381,7 +5381,8 @@
 "tarih": "2026-12-15",
 "fiyat": 5.83,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "BRSAN",
@@ -5390,7 +5391,8 @@
 "tarih": "2026-12-15",
 "fiyat": 669.5,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "THYAO",
@@ -5399,7 +5401,8 @@
 "tarih": "2026-12-15",
 "fiyat": 329.5,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TTKOM",
@@ -5408,7 +5411,8 @@
 "tarih": "2026-12-15",
 "fiyat": 41.36,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -5417,7 +5421,8 @@
 "tarih": "2026-12-15",
 "fiyat": 1.31,
 "saat": "10:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TURSG",
@@ -5426,7 +5431,8 @@
 "tarih": "2026-12-15",
 "fiyat": 2.66,
 "saat": "11:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "QUAGR",
@@ -5435,7 +5441,8 @@
 "tarih": "2026-12-15",
 "fiyat": 1.48,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KTLEV",
@@ -5444,7 +5451,8 @@
 "tarih": "2026-12-15",
 "fiyat": 13.85,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SASA",
@@ -5453,7 +5461,8 @@
 "tarih": "2026-12-15",
 "fiyat": 1.27,
 "saat": "12:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KUYAS",
@@ -5462,7 +5471,8 @@
 "tarih": "2026-12-15",
 "fiyat": 10.19,
 "saat": "15:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "AGHOL",
@@ -5471,7 +5481,8 @@
 "tarih": "2026-12-15",
 "fiyat": 24.14,
 "saat": "16:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "MAGEN",
@@ -5480,7 +5491,8 @@
 "tarih": "2026-12-15",
 "fiyat": 2.68,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TUKAS",
@@ -5489,7 +5501,8 @@
 "tarih": "2026-12-15",
 "fiyat": 1.8,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "HALKB",
@@ -5498,7 +5511,8 @@
 "tarih": "2026-12-15",
 "fiyat": 35.9,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TRALT",
@@ -5507,7 +5521,8 @@
 "tarih": "2026-12-15",
 "fiyat": 34.18,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TAVHL",
@@ -5516,7 +5531,8 @@
 "tarih": "2026-12-15",
 "fiyat": 289.5,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H49",
@@ -6081,6 +6097,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-14",
+"son_teyit": "2026-12-15",
 "son_kapanis": "2026-12-15"
 }
