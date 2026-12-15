@@ -301,6 +301,12 @@
 "2026-12-15"
 ],
 [
+"MAGEN",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "MIATK",
 "dip",
 "AL",
@@ -461,6 +467,12 @@
 "karma",
 "SAT",
 "2026-12-11"
+],
+[
+"TUKAS",
+"karma",
+"SAT",
+"2026-12-15"
 ],
 [
 "TURSG",
@@ -5441,6 +5453,24 @@
 "tarih": "2026-12-15",
 "fiyat": 24.14,
 "saat": "16:16",
+"piyasa": "zayif"
+},
+{
+"kod": "MAGEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 2.68,
+"saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TUKAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 1.8,
+"saat": "17:16",
 "piyasa": "zayif"
 }
 ],
