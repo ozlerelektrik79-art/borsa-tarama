@@ -46,12 +46,6 @@
 "ALARK",
 "karma",
 "AL",
-"2026-12-04"
-],
-[
-"ALARK",
-"karma",
-"AL",
 "2026-12-09"
 ],
 [
@@ -112,12 +106,6 @@
 "BIMAS",
 "karma",
 "SAT",
-"2026-12-04"
-],
-[
-"BIMAS",
-"karma",
-"SAT",
 "2026-12-07"
 ],
 [
@@ -145,18 +133,6 @@
 "2026-12-08"
 ],
 [
-"BTCIM",
-"karma",
-"SAT",
-"2026-12-04"
-],
-[
-"CCOLA",
-"karma",
-"AL",
-"2026-12-04"
-],
-[
 "CCOLA",
 "karma",
 "AL",
@@ -167,12 +143,6 @@
 "dip",
 "AL",
 "2026-12-11"
-],
-[
-"CLEBI",
-"karma",
-"SAT",
-"2026-12-04"
 ],
 [
 "CWENE",
@@ -193,18 +163,6 @@
 "2026-12-08"
 ],
 [
-"EGEEN",
-"karma",
-"SAT",
-"2026-12-04"
-],
-[
-"ENERY",
-"karma",
-"AL",
-"2026-12-04"
-],
-[
 "ENJSA",
 "karma",
 "SAT",
@@ -221,12 +179,6 @@
 "karma",
 "SAT",
 "2026-12-08"
-],
-[
-"FROTO",
-"karma",
-"SAT",
-"2026-12-04"
 ],
 [
 "GENIL",
@@ -274,12 +226,6 @@
 "GRSEL",
 "dip",
 "AL",
-"2026-12-04"
-],
-[
-"GRSEL",
-"dip",
-"AL",
 "2026-12-14"
 ],
 [
@@ -301,22 +247,10 @@
 "2026-12-10"
 ],
 [
-"GSRAY",
-"karma",
-"SAT",
-"2026-12-04"
-],
-[
 "GUBRF",
 "karma",
 "SAT",
 "2026-12-14"
-],
-[
-"IZENR",
-"karma",
-"SAT",
-"2026-12-04"
 ],
 [
 "KCAER",
@@ -347,12 +281,6 @@
 "karma",
 "AL",
 "2026-12-11"
-],
-[
-"OYAKC",
-"karma",
-"SAT",
-"2026-12-04"
 ],
 [
 "PGSUS",
@@ -421,6 +349,12 @@
 "2026-12-09"
 ],
 [
+"TAVHL",
+"karma",
+"AL",
+"2026-12-11"
+],
+[
 "TCELL",
 "dip",
 "AL",
@@ -439,28 +373,40 @@
 "2026-12-14"
 ],
 [
+"THYAO",
+"karma",
+"AL",
+"2026-12-11"
+],
+[
+"TRMET",
+"karma",
+"SAT",
+"2026-12-11"
+],
+[
+"TSPOR",
+"karma",
+"SAT",
+"2026-12-11"
+],
+[
 "TTKOM",
 "dip",
 "AL",
 "2026-12-14"
 ],
 [
-"TTRAK",
-"dip",
-"AL",
-"2026-12-04"
-],
-[
-"YEOTK",
+"TUKAS",
 "karma",
 "SAT",
-"2026-12-04"
+"2026-12-11"
 ],
 [
-"ZOREN",
+"ULKER",
 "karma",
 "SAT",
-"2026-12-04"
+"2026-12-11"
 ]
 ],
 "kayit": [
@@ -5211,6 +5157,60 @@
 "saat": "18:01",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "TAVHL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-11",
+"fiyat": 291.25,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "THYAO",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-11",
+"fiyat": 334.0,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TRMET",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 104.5,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TSPOR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 0.73,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TUKAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 1.79,
+"saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ULKER",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-11",
+"fiyat": 58.25,
+"saat": "10:01",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H49",
