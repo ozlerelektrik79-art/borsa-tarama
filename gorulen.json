@@ -13,6 +13,12 @@
 "2026-12-08"
 ],
 [
+"AGHOL",
+"karma",
+"SAT",
+"2026-12-15"
+],
+[
 "AKSA",
 "karma",
 "SAT",
@@ -5426,6 +5432,15 @@
 "tarih": "2026-12-15",
 "fiyat": 10.19,
 "saat": "15:31",
+"piyasa": "zayif"
+},
+{
+"kod": "AGHOL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-15",
+"fiyat": 24.14,
+"saat": "16:16",
 "piyasa": "zayif"
 }
 ],
