@@ -326,6 +326,12 @@
 ],
 [
 "SASA",
+"dip",
+"AL",
+"2026-12-15"
+],
+[
+"SASA",
 "karma",
 "SAT",
 "2026-12-07"
@@ -5270,6 +5276,15 @@
 "tarih": "2026-12-15",
 "fiyat": 41.36,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SASA",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-15",
+"fiyat": 1.31,
+"saat": "10:31",
 "piyasa": "zayif"
 }
 ],
