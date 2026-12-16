@@ -277,6 +277,12 @@
 "2026-12-10"
 ],
 [
+"GSRAY",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "GUBRF",
 "karma",
 "SAT",
@@ -563,6 +569,12 @@
 "karma",
 "SAT",
 "2026-12-15"
+],
+[
+"TURSG",
+"karma",
+"SAT",
+"2026-12-16"
 ],
 [
 "ULKER",
@@ -5769,6 +5781,24 @@
 "tarih": "2026-12-16",
 "fiyat": 29.5,
 "saat": "17:46",
+"piyasa": "zayif"
+},
+{
+"kod": "GSRAY",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 0.65,
+"saat": "18:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TURSG",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 2.6,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
