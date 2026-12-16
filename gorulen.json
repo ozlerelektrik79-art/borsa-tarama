@@ -49,6 +49,12 @@
 "2026-12-14"
 ],
 [
+"AKSEN",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "ALARK",
 "karma",
 "AL",
@@ -191,6 +197,12 @@
 "karma",
 "SAT",
 "2026-12-08"
+],
+[
+"ECILC",
+"karma",
+"SAT",
+"2026-12-16"
 ],
 [
 "ENJSA",
@@ -347,6 +359,12 @@
 "karma",
 "AL",
 "2026-12-11"
+],
+[
+"PATEK",
+"karma",
+"SAT",
+"2026-12-16"
 ],
 [
 "PGSUS",
@@ -5829,6 +5847,33 @@
 "saat": "18:16",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "AKSEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 60.65,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 44.4,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "PATEK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 8.54,
+"saat": "18:31",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H49",
