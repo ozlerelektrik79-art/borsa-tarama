@@ -511,6 +511,12 @@
 "2026-12-15"
 ],
 [
+"TUKAS",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "TURSG",
 "karma",
 "SAT",
@@ -5577,6 +5583,15 @@
 "tarih": "2026-12-16",
 "fiyat": 1.27,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TUKAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 1.8,
+"saat": "10:46",
 "piyasa": "zayif"
 }
 ],
