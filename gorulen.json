@@ -391,6 +391,12 @@
 "2026-12-08"
 ],
 [
+"SAHOL",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "SASA",
 "dip",
 "AL",
@@ -5691,7 +5697,8 @@
 "tarih": "2026-12-16",
 "fiyat": 13.11,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "QUAGR",
@@ -5700,7 +5707,8 @@
 "tarih": "2026-12-16",
 "fiyat": 1.44,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -5709,7 +5717,8 @@
 "tarih": "2026-12-16",
 "fiyat": 1.27,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TUKAS",
@@ -5718,7 +5727,8 @@
 "tarih": "2026-12-16",
 "fiyat": 1.8,
 "saat": "10:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "THYAO",
@@ -5727,7 +5737,8 @@
 "tarih": "2026-12-16",
 "fiyat": 336.0,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TRMET",
@@ -5736,7 +5747,8 @@
 "tarih": "2026-12-16",
 "fiyat": 100.3,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TSPOR",
@@ -5745,7 +5757,8 @@
 "tarih": "2026-12-16",
 "fiyat": 0.68,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ALARK",
@@ -5754,7 +5767,8 @@
 "tarih": "2026-12-16",
 "fiyat": 103.7,
 "saat": "14:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "PGSUS",
@@ -5763,7 +5777,8 @@
 "tarih": "2026-12-16",
 "fiyat": 163.8,
 "saat": "16:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BRYAT",
@@ -5772,7 +5787,8 @@
 "tarih": "2026-12-16",
 "fiyat": 1181.0,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SISE",
@@ -5781,7 +5797,8 @@
 "tarih": "2026-12-16",
 "fiyat": 29.5,
 "saat": "17:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GSRAY",
@@ -5790,7 +5807,8 @@
 "tarih": "2026-12-16",
 "fiyat": 0.65,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TURSG",
@@ -5799,7 +5817,18 @@
 "tarih": "2026-12-16",
 "fiyat": 2.6,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "SAHOL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 72.25,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H49",
@@ -6441,6 +6470,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-15",
+"son_teyit": "2026-12-16",
 "son_kapanis": "2026-12-16"
 }
