@@ -145,6 +145,12 @@
 "2026-12-15"
 ],
 [
+"BRYAT",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "BSOKE",
 "karma",
 "SAT",
@@ -5739,6 +5745,15 @@
 "tarih": "2026-12-16",
 "fiyat": 163.8,
 "saat": "16:31",
+"piyasa": "zayif"
+},
+{
+"kod": "BRYAT",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 1181.0,
+"saat": "17:31",
 "piyasa": "zayif"
 }
 ],
