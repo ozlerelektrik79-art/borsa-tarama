@@ -464,6 +464,12 @@
 ],
 [
 "THYAO",
+"dip",
+"SAT",
+"2026-12-16"
+],
+[
+"THYAO",
 "karma",
 "AL",
 "2026-12-11"
@@ -481,10 +487,22 @@
 "2026-12-11"
 ],
 [
+"TRMET",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "TSPOR",
 "karma",
 "SAT",
 "2026-12-11"
+],
+[
+"TSPOR",
+"karma",
+"SAT",
+"2026-12-16"
 ],
 [
 "TTKOM",
@@ -5104,7 +5122,16 @@
 "tarih": "2026-12-09",
 "fiyat": 103.8,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 103.8,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 104.6,
+"degisim": 0.77,
+"yonlu": 0.77,
+"dogru": true,
+"endeks": 0.43,
+"fark": 0.34
 },
 {
 "kod": "ALFAS",
@@ -5113,7 +5140,16 @@
 "tarih": "2026-12-09",
 "fiyat": 20.48,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 20.48,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 20.44,
+"degisim": -0.2,
+"yonlu": 0.2,
+"dogru": true,
+"endeks": 0.43,
+"fark": 0.63
 },
 {
 "kod": "ASELS",
@@ -5122,7 +5158,16 @@
 "tarih": "2026-12-09",
 "fiyat": 350.0,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 350.0,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 349.75,
+"degisim": -0.07,
+"yonlu": -0.07,
+"dogru": false,
+"endeks": 0.43,
+"fark": -0.5
 },
 {
 "kod": "BIMAS",
@@ -5131,7 +5176,16 @@
 "tarih": "2026-12-09",
 "fiyat": 377.25,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 374.87,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 384.75,
+"degisim": 2.64,
+"yonlu": 2.64,
+"dogru": true,
+"endeks": 0.43,
+"fark": 2.21
 },
 {
 "kod": "BRSAN",
@@ -5140,7 +5194,16 @@
 "tarih": "2026-12-09",
 "fiyat": 662.0,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 662.0,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 693.0,
+"degisim": 4.68,
+"yonlu": 4.68,
+"dogru": true,
+"endeks": 0.43,
+"fark": 4.25
 },
 {
 "kod": "GESAN",
@@ -5149,7 +5212,16 @@
 "tarih": "2026-12-09",
 "fiyat": 28.14,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 28.14,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 26.24,
+"degisim": -6.75,
+"yonlu": 6.75,
+"dogru": true,
+"endeks": 0.43,
+"fark": 7.18
 },
 {
 "kod": "QUAGR",
@@ -5158,7 +5230,16 @@
 "tarih": "2026-12-09",
 "fiyat": 1.55,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 1.55,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 1.4,
+"degisim": -9.68,
+"yonlu": 9.68,
+"dogru": true,
+"endeks": 0.43,
+"fark": 10.11
 },
 {
 "kod": "TABGD",
@@ -5167,7 +5248,16 @@
 "tarih": "2026-12-09",
 "fiyat": 172.0,
 "saat": "10:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 172.0,
+"sonuc_tarih": "2026-12-16",
+"sonuc_fiyat": 170.5,
+"degisim": -0.87,
+"yonlu": 0.87,
+"dogru": true,
+"endeks": 0.43,
+"fark": 1.3
 },
 {
 "kod": "KTLEV",
@@ -5592,6 +5682,33 @@
 "tarih": "2026-12-16",
 "fiyat": 1.8,
 "saat": "10:46",
+"piyasa": "zayif"
+},
+{
+"kod": "THYAO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 336.0,
+"saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "TRMET",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 100.3,
+"saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "TSPOR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 0.68,
+"saat": "11:46",
 "piyasa": "zayif"
 }
 ],
@@ -6074,7 +6191,10 @@
 "puan": 5,
 "skor": 6.59,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 337.5,
+"g1_tarih": "2026-12-16",
+"g1": -0.44
 },
 {
 "kod": "MPARK",
@@ -6084,7 +6204,10 @@
 "puan": 5,
 "skor": 5.96,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 451.0,
+"g1_tarih": "2026-12-16",
+"g1": -0.67
 },
 {
 "kod": "TOASO",
@@ -6094,7 +6217,10 @@
 "puan": 4,
 "skor": 5.53,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 278.5,
+"g1_tarih": "2026-12-16",
+"g1": 2.51
 },
 {
 "kod": "BRSAN",
@@ -6104,7 +6230,10 @@
 "puan": 4,
 "skor": 5.5,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 683.0,
+"g1_tarih": "2026-12-16",
+"g1": 1.46
 },
 {
 "kod": "QUAGR",
@@ -6114,7 +6243,10 @@
 "puan": -4,
 "skor": 6.85,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 1.46,
+"g1_tarih": "2026-12-16",
+"g1": 4.11
 },
 {
 "kod": "TSKB",
@@ -6124,7 +6256,10 @@
 "puan": -5,
 "skor": 6.47,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 8.67,
+"g1_tarih": "2026-12-16",
+"g1": 0.23
 },
 {
 "kod": "TSPOR",
@@ -6134,7 +6269,10 @@
 "puan": -4,
 "skor": 5.78,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 0.7,
+"g1_tarih": "2026-12-16",
+"g1": 2.86
 },
 {
 "kod": "CWENE",
@@ -6144,7 +6282,10 @@
 "puan": -4,
 "skor": 5.55,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 16.22,
+"g1_tarih": "2026-12-16",
+"g1": 3.95
 },
 {
 "kod": "EKGYO",
@@ -6154,7 +6295,10 @@
 "puan": -4,
 "skor": 5.51,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 15.23,
+"g1_tarih": "2026-12-16",
+"g1": 0.72
 }
 ],
 "son_teyit": "2026-12-15",
