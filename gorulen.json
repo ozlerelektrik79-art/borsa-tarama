@@ -6359,8 +6359,58 @@
 "kapanis": 15.23,
 "g1_tarih": "2026-12-16",
 "g1": 0.72
+},
+{
+"kod": "CWENE",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat_1747": 15.7,
+"puan": -5,
+"skor": 7.21,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "SISE",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat_1747": 29.48,
+"puan": -4,
+"skor": 6.76,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TRMET",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat_1747": 99.05,
+"puan": -4,
+"skor": 6.0,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "YEOTK",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat_1747": 21.98,
+"puan": -4,
+"skor": 5.9,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "GESAN",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat_1747": 25.88,
+"puan": -4,
+"skor": 5.86,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-15",
-"son_kapanis": "2026-12-15"
+"son_kapanis": "2026-12-16"
 }
