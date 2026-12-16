@@ -301,6 +301,12 @@
 "2026-12-15"
 ],
 [
+"KTLEV",
+"dip",
+"SAT",
+"2026-12-16"
+],
+[
 "KUYAS",
 "karma",
 "SAT",
@@ -343,6 +349,12 @@
 "2026-12-15"
 ],
 [
+"QUAGR",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "SAHOL",
 "karma",
 "SAT",
@@ -383,6 +395,12 @@
 "karma",
 "SAT",
 "2026-12-15"
+],
+[
+"SASA",
+"karma",
+"SAT",
+"2026-12-16"
 ],
 [
 "SISE",
@@ -5533,6 +5551,33 @@
 "saat": "18:01",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "KTLEV",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 13.11,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "QUAGR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 1.44,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SASA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 1.27,
+"saat": "10:16",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H49",
