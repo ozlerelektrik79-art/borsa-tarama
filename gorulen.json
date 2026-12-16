@@ -338,6 +338,12 @@
 ],
 [
 "PGSUS",
+"dip",
+"SAT",
+"2026-12-16"
+],
+[
+"PGSUS",
 "karma",
 "AL",
 "2026-12-14"
@@ -5724,6 +5730,15 @@
 "tarih": "2026-12-16",
 "fiyat": 103.7,
 "saat": "14:01",
+"piyasa": "zayif"
+},
+{
+"kod": "PGSUS",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 163.8,
+"saat": "16:31",
 "piyasa": "zayif"
 }
 ],
