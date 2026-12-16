@@ -433,6 +433,12 @@
 "2026-12-08"
 ],
 [
+"SISE",
+"karma",
+"SAT",
+"2026-12-16"
+],
+[
 "SKBNK",
 "karma",
 "SAT",
@@ -5754,6 +5760,15 @@
 "tarih": "2026-12-16",
 "fiyat": 1181.0,
 "saat": "17:31",
+"piyasa": "zayif"
+},
+{
+"kod": "SISE",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-16",
+"fiyat": 29.5,
+"saat": "17:46",
 "piyasa": "zayif"
 }
 ],
