@@ -121,6 +121,12 @@
 "2026-12-15"
 ],
 [
+"BALSU",
+"karma",
+"SAT",
+"2026-12-17"
+],
+[
 "BIMAS",
 "karma",
 "AL",
@@ -6095,6 +6101,15 @@
 "tarih": "2026-12-17",
 "fiyat": 35.44,
 "saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "BALSU",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 6.33,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
