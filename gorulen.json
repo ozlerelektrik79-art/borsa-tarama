@@ -337,6 +337,12 @@
 "2026-12-15"
 ],
 [
+"HALKB",
+"karma",
+"SAT",
+"2026-12-17"
+],
+[
 "KCAER",
 "karma",
 "SAT",
@@ -6080,6 +6086,15 @@
 "tarih": "2026-12-17",
 "fiyat": 3.42,
 "saat": "17:01",
+"piyasa": "zayif"
+},
+{
+"kod": "HALKB",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 35.44,
+"saat": "17:16",
 "piyasa": "zayif"
 }
 ],
