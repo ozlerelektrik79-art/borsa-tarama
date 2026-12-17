@@ -194,6 +194,12 @@
 ],
 [
 "DOHOL",
+"dip",
+"SAT",
+"2026-12-17"
+],
+[
+"DOHOL",
 "karma",
 "SAT",
 "2026-12-07"
@@ -6020,6 +6026,15 @@
 "tarih": "2026-12-17",
 "fiyat": 26.18,
 "saat": "12:46",
+"piyasa": "zayif"
+},
+{
+"kod": "DOHOL",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 17.89,
+"saat": "14:01",
 "piyasa": "zayif"
 }
 ],
