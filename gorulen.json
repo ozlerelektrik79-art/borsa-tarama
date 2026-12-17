@@ -236,6 +236,12 @@
 ],
 [
 "GESAN",
+"dip",
+"AL",
+"2026-12-17"
+],
+[
+"GESAN",
 "karma",
 "SAT",
 "2026-12-07"
@@ -6005,6 +6011,15 @@
 "tarih": "2026-12-17",
 "fiyat": 33.48,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "GESAN",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-17",
+"fiyat": 26.18,
+"saat": "12:46",
 "piyasa": "zayif"
 }
 ],
