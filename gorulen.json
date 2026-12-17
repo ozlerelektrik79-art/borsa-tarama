@@ -6750,8 +6750,78 @@
 "kapanis": 25.66,
 "g1_tarih": "2026-12-17",
 "g1": -0.86
+},
+{
+"kod": "BRSAN",
+"yon": "AL",
+"tarih": "2026-12-17",
+"fiyat_1747": 696.5,
+"puan": 4,
+"skor": 5.09,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TOASO",
+"yon": "AL",
+"tarih": "2026-12-17",
+"fiyat_1747": 286.25,
+"puan": 4,
+"skor": 4.86,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CWENE",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat_1747": 14.88,
+"puan": -5,
+"skor": 7.0,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "YEOTK",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat_1747": 21.48,
+"puan": -5,
+"skor": 6.65,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KCAER",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat_1747": 9.16,
+"puan": -4,
+"skor": 5.27,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BSOKE",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat_1747": 5.11,
+"puan": -4,
+"skor": 4.58,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "QUAGR",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat_1747": 1.4,
+"puan": -4,
+"skor": 4.51,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-16",
-"son_kapanis": "2026-12-16"
+"son_kapanis": "2026-12-17"
 }
