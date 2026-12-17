@@ -79,6 +79,12 @@
 "2026-12-16"
 ],
 [
+"ALARK",
+"trend",
+"SAT",
+"2026-12-17"
+],
+[
 "ALFAS",
 "karma",
 "SAT",
@@ -374,6 +380,12 @@
 ],
 [
 "PGSUS",
+"dip",
+"SAT",
+"2026-12-17"
+],
+[
+"PGSUS",
 "karma",
 "AL",
 "2026-12-14"
@@ -524,6 +536,12 @@
 ],
 [
 "THYAO",
+"dip",
+"SAT",
+"2026-12-17"
+],
+[
+"THYAO",
 "karma",
 "AL",
 "2026-12-11"
@@ -547,6 +565,12 @@
 "2026-12-16"
 ],
 [
+"TRMET",
+"karma",
+"SAT",
+"2026-12-17"
+],
+[
 "TSPOR",
 "karma",
 "SAT",
@@ -557,6 +581,12 @@
 "karma",
 "SAT",
 "2026-12-16"
+],
+[
+"TSPOR",
+"karma",
+"SAT",
+"2026-12-17"
 ],
 [
 "TTKOM",
@@ -587,6 +617,12 @@
 "karma",
 "SAT",
 "2026-12-16"
+],
+[
+"TUKAS",
+"karma",
+"SAT",
+"2026-12-17"
 ],
 [
 "TURSG",
@@ -5873,6 +5909,60 @@
 "tarih": "2026-12-16",
 "fiyat": 8.54,
 "saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ALARK",
+"strateji": "trend",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 103.1,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "PGSUS",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 161.0,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "THYAO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 327.25,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TRMET",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 100.1,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TSPOR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 0.69,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TUKAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 1.79,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
