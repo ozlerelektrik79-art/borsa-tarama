@@ -373,6 +373,12 @@
 "2026-12-15"
 ],
 [
+"MAVI",
+"dip",
+"AL",
+"2026-12-17"
+],
+[
 "MIATK",
 "dip",
 "AL",
@@ -6035,6 +6041,15 @@
 "tarih": "2026-12-17",
 "fiyat": 17.89,
 "saat": "14:01",
+"piyasa": "zayif"
+},
+{
+"kod": "MAVI",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-17",
+"fiyat": 27.2,
+"saat": "15:01",
 "piyasa": "zayif"
 }
 ],
