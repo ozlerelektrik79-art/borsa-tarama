@@ -695,6 +695,12 @@
 "karma",
 "SAT",
 "2026-12-11"
+],
+[
+"ULKER",
+"karma",
+"SAT",
+"2026-12-17"
 ]
 ],
 "kayit": [
@@ -5984,7 +5990,8 @@
 "tarih": "2026-12-17",
 "fiyat": 103.1,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "PGSUS",
@@ -5993,7 +6000,8 @@
 "tarih": "2026-12-17",
 "fiyat": 161.0,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "THYAO",
@@ -6002,7 +6010,8 @@
 "tarih": "2026-12-17",
 "fiyat": 327.25,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TRMET",
@@ -6011,7 +6020,8 @@
 "tarih": "2026-12-17",
 "fiyat": 100.1,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TSPOR",
@@ -6020,7 +6030,8 @@
 "tarih": "2026-12-17",
 "fiyat": 0.69,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TUKAS",
@@ -6029,7 +6040,8 @@
 "tarih": "2026-12-17",
 "fiyat": 1.79,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GUBRF",
@@ -6038,7 +6050,8 @@
 "tarih": "2026-12-17",
 "fiyat": 262.0,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TRALT",
@@ -6047,7 +6060,8 @@
 "tarih": "2026-12-17",
 "fiyat": 33.48,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GESAN",
@@ -6056,7 +6070,8 @@
 "tarih": "2026-12-17",
 "fiyat": 26.18,
 "saat": "12:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "DOHOL",
@@ -6065,7 +6080,8 @@
 "tarih": "2026-12-17",
 "fiyat": 17.89,
 "saat": "14:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "MAVI",
@@ -6074,7 +6090,8 @@
 "tarih": "2026-12-17",
 "fiyat": 27.2,
 "saat": "15:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "CCOLA",
@@ -6083,7 +6100,8 @@
 "tarih": "2026-12-17",
 "fiyat": 80.8,
 "saat": "15:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ODAS",
@@ -6092,7 +6110,8 @@
 "tarih": "2026-12-17",
 "fiyat": 3.42,
 "saat": "17:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "HALKB",
@@ -6101,7 +6120,8 @@
 "tarih": "2026-12-17",
 "fiyat": 35.44,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BALSU",
@@ -6110,7 +6130,18 @@
 "tarih": "2026-12-17",
 "fiyat": 6.33,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "ULKER",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-17",
+"fiyat": 58.3,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H49",
@@ -6837,6 +6868,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-16",
+"son_teyit": "2026-12-17",
 "son_kapanis": "2026-12-17"
 }
