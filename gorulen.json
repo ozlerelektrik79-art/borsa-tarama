@@ -45,6 +45,12 @@
 [
 "ALARK",
 "karma",
+"AL",
+"2026-12-18"
+],
+[
+"ALARK",
+"karma",
 "SAT",
 "2026-12-14"
 ],
@@ -6199,6 +6205,15 @@
 "tarih": "2026-12-18",
 "fiyat": 262.0,
 "saat": "12:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ALARK",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-18",
+"fiyat": 106.7,
+"saat": "14:01",
 "piyasa": "zayif"
 }
 ],
