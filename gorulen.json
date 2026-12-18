@@ -307,6 +307,12 @@
 "2026-12-17"
 ],
 [
+"IZENR",
+"karma",
+"SAT",
+"2026-12-18"
+],
+[
 "KCAER",
 "karma",
 "SAT",
@@ -6214,6 +6220,15 @@
 "tarih": "2026-12-18",
 "fiyat": 106.7,
 "saat": "14:01",
+"piyasa": "zayif"
+},
+{
+"kod": "IZENR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat": 3.39,
+"saat": "17:31",
 "piyasa": "zayif"
 }
 ],
