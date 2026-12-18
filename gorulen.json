@@ -6175,7 +6175,8 @@
 "tarih": "2026-12-18",
 "fiyat": 33.92,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "DOHOL",
@@ -6184,7 +6185,8 @@
 "tarih": "2026-12-18",
 "fiyat": 17.86,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "MAGEN",
@@ -6193,7 +6195,8 @@
 "tarih": "2026-12-18",
 "fiyat": 2.06,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "PGSUS",
@@ -6202,7 +6205,8 @@
 "tarih": "2026-12-18",
 "fiyat": 165.3,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GUBRF",
@@ -6211,7 +6215,8 @@
 "tarih": "2026-12-18",
 "fiyat": 262.0,
 "saat": "12:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ALARK",
@@ -6220,7 +6225,8 @@
 "tarih": "2026-12-18",
 "fiyat": 106.7,
 "saat": "14:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "IZENR",
@@ -6229,7 +6235,8 @@
 "tarih": "2026-12-18",
 "fiyat": 3.39,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H51",
@@ -7037,6 +7044,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-17",
+"son_teyit": "2026-12-18",
 "son_kapanis": "2026-12-18"
 }
