@@ -6975,8 +6975,68 @@
 "kapanis": 1.4,
 "g1_tarih": "2026-12-18",
 "g1": -3.57
+},
+{
+"kod": "THYAO",
+"yon": "AL",
+"tarih": "2026-12-18",
+"fiyat_1747": 335.75,
+"puan": 4,
+"skor": 4.85,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TRALT",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat_1747": 33.22,
+"puan": -4,
+"skor": 6.65,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KONTR",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat_1747": 1.8,
+"puan": -4,
+"skor": 5.68,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "YKBNK",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat_1747": 30.88,
+"puan": -4,
+"skor": 5.57,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TRMET",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat_1747": 99.9,
+"puan": -4,
+"skor": 5.53,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BSOKE",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat_1747": 4.92,
+"puan": -4,
+"skor": 5.49,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-17",
-"son_kapanis": "2026-12-17"
+"son_kapanis": "2026-12-18"
 }
