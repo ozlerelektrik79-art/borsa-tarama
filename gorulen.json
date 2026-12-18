@@ -523,6 +523,12 @@
 "2026-12-17"
 ],
 [
+"TRALT",
+"karma",
+"SAT",
+"2026-12-18"
+],
+[
 "TRMET",
 "karma",
 "SAT",
@@ -6058,6 +6064,15 @@
 "saat": "18:16",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "TRALT",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat": 33.92,
+"saat": "10:16",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H49",
