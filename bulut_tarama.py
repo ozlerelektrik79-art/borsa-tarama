@@ -33,7 +33,7 @@ GORULEN_DOSYASI = os.path.join(KLASOR, "gorulen.json")
 TR = timezone(timedelta(hours=3))
 SONUC_BAR = 5            # sonucu kaç işlem günü sonra ölç
 MIN_ORNEK = 30           # karar için en az sonuç
-MIN_REJIM = 5            # hem yükselen hem düşen piyasadan en az bu kadar sonuç
+MIN_REJIM = 5            # hem yükselen hem düşen piyasadan en az bu kadar farklı sinyal günü
 KAYIT_GUN = 180          # kayıtları kaç gün sakla
 KAPANIS_HEDEF = (17, 47)  # kapanış adaylarının gönderileceği saat
 KAPANIS_SON = (17, 57)    # bundan sonra kapanış mesajı gönderilmez (geç kalındı)
@@ -96,16 +96,32 @@ def endeks_yukle():
         return {}
 
 
-def piyasa_durumu(endeks):
-    """'guclu' (BIST 100 50 günlük ortalamanın üstünde), 'zayif' ya da None (veri yok)."""
-    if len(endeks) < 60:
+def piyasa_durumu(endeks, tarih=None):
+    """'guclu' (BIST 100 50 günlük ortalamanın üstünde), 'zayif' ya da None (veri yok).
+    tarih verilirse yalnızca o güne kadarki veriye bakar."""
+    if tarih is not None and tarih not in endeks:
         return None
-    degerler = [endeks[t] for t in sorted(endeks)]
+    degerler = [endeks[t] for t in sorted(endeks) if tarih is None or t <= tarih]
+    if len(degerler) < 60:
+        return None
     ema = degerler[0]
     alfa = 2 / (50 + 1)
     for v in degerler[1:]:
         ema = alfa * v + (1 - alfa) * ema
     return "guclu" if degerler[-1] > ema else "zayif"
+
+
+def piyasa_doldur(kayit, endeks):
+    """Piyasa durumu yazılmamış eski kayıtları, sinyal gününün endeks kapanışına göre tamamlar."""
+    bugun, bulunan = str(simdi().date()), {}
+    for k in kayit:
+        t = k["tarih"]
+        if k.get("piyasa") or t >= bugun:
+            continue
+        if t not in bulunan:
+            bulunan[t] = piyasa_durumu(endeks, t)
+        if bulunan[t]:
+            k["piyasa"] = bulunan[t]
 
 
 def endeks_ekle(kayit, endeks, getiri="yonlu", t0="tarih", t1="sonuc_tarih", onek=""):
@@ -276,10 +292,13 @@ def istatistik(grup, getiri="yonlu", fark="fark", endeks="endeks"):
         return None
     y = [k[getiri] for k in t]
     f = [k[fark] for k in t if fark in k]
-    e = [k[endeks] for k in t if endeks in k]
+    yuk = [k for k in t if k.get(endeks, 0) > 0]
+    dus = [k for k in t if k.get(endeks, 0) < 0]
     return {"n": len(t), "isabet": 100 * sum(v > 0 for v in y) / len(y), "ort": st.mean(y), "med": st.median(y),
             "fmed": st.median(f) if f else None, "yenen": 100 * sum(v > 0 for v in f) / len(f) if f else None,
-            "yukselen": sum(v > 0 for v in e), "dusen": sum(v < 0 for v in e)}
+            "yuk_gun": len({k["tarih"] for k in yuk}), "dus_gun": len({k["tarih"] for k in dus}),
+            "yuk_med": st.median(k[getiri] for k in yuk) if yuk else None,
+            "dus_med": st.median(k[getiri] for k in dus) if dus else None}
 
 
 def karar(s):
@@ -288,10 +307,14 @@ def karar(s):
     iyi = s["isabet"] >= 55 and s["med"] > 0 and (s["fmed"] or 0) > 0 and (s["yenen"] or 0) >= 55
     kotu = s["isabet"] < 45 or (s["fmed"] is not None and s["fmed"] < 0)
     if iyi:
-        if s["yukselen"] < MIN_REJIM:
-            return "🟡 umut verici (henüz sadece düşen piyasada test edildi)"
-        if s["dusen"] < MIN_REJIM:
-            return "🟡 umut verici (henüz sadece yükselen piyasada test edildi)"
+        if s["yuk_gun"] < MIN_REJIM:
+            return f"🟡 umut verici (yükselen piyasada az veri: {s['yuk_gun']}/{MIN_REJIM} gün)"
+        if s["dus_gun"] < MIN_REJIM:
+            return f"🟡 umut verici (düşen piyasada az veri: {s['dus_gun']}/{MIN_REJIM} gün)"
+        if s["yuk_med"] <= 0:
+            return "🟡 yalnızca düşen piyasada çalışıyor"
+        if s["dus_med"] <= 0:
+            return "🟡 yalnızca yükselen piyasada çalışıyor"
         return "✅ işe yarıyor"
     return "❌ şimdilik güvenme" if kotu else "➖ kararsız"
 
@@ -317,23 +340,35 @@ def degerlendirme_yap(d, baslik):
 
     m = [baslik, f"🕒 {simdi():%d.%m.%Y %H:%M}", "",
          f"Bu hafta {len(bu_hafta_yeni)} yeni sinyal, {len(bu_hafta_biten)} sinyalin sonucu belli oldu.",
-         f"Sonuç bekleyen: {bekleyen} · Gün içinde çıkıp kapanışta kaybolan: {iptal} (%{oran:.0f})", "",
+         f"Sonuç bekleyen: {bekleyen}",
+         f"Baştan beri: {len(tamam)} sonuç · gün içinde çıkıp kapanışta kaybolan {iptal} (%{oran:.0f})", "",
          f"📊 Strateji karnesi (sinyalden {SONUC_BAR} işlem günü sonra, kapanışta teyitli olanlar)"]
     for isim in ind.STRATEJILER:
         m.append(f"• {isim}")
         for yon in ("AL", "SAT"):
-            s = istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == yon])
+            grup = [k for k in tamam if k["strateji"] == isim and k["yon"] == yon]
+            s = istatistik(grup)
             m.append(f"   {yon}: {karar(s)}")
             if s:
                 m.append(stat_satiri(s, "   ").replace("\n   ", "\n      "))
+            if s and s["n"] >= MIN_ORNEK:  # yeterli veri varsa yükselen/düşen dönem ayrımı
+                for etiket, alt in (("BIST yükselirken", [k for k in grup if k.get("endeks", 0) > 0]),
+                                    ("BIST düşerken", [k for k in grup if k.get("endeks", 0) < 0])):
+                    if alt:
+                        gun = len({k["tarih"] for k in alt})
+                        m.append(stat_satiri(istatistik(alt), f"   {etiket} ({gun} sinyal günü): ")
+                                 .replace("\n   ", "\n      "))
     zayif = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "zayif"])
     guclu = istatistik([k for k in tamam if k["yon"] == "AL" and k.get("piyasa") == "guclu"])
-    if zayif or guclu:
+    belirsiz = istatistik([k for k in tamam if k["yon"] == "AL" and not k.get("piyasa")])
+    if zayif or guclu or belirsiz:
         m += ["", "🧭 AL sinyalleri piyasa durumuna göre"]
         if guclu:
             m.append(stat_satiri(guclu, "piyasa güçlüyken: "))
         if zayif:
             m.append(stat_satiri(zayif, "piyasa zayıfken: "))
+        if belirsiz:
+            m.append(stat_satiri(belirsiz, "piyasa durumu bilinmeyen: "))
     endeksli = [k["endeks"] for k in tamam if "endeks" in k]
     if endeksli:
         m.append(f"• BIST 100 aynı dönemlerde ortanca {st.median(endeksli):+.1f}% "
@@ -363,7 +398,8 @@ def degerlendirme_yap(d, baslik):
             m += ["", "⚠️ En kötüleri"]
             m += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[-3:][::-1]]
 
-    m += ["", f"Karar için en az {MIN_ORNEK} sonuç ve hem yükselen hem düşen piyasadan en az {MIN_REJIM}'er dönem gerekir.",
+    m += ["", f"Karar için en az {MIN_ORNEK} sonuç ve hem yükselen hem düşen piyasadan en az {MIN_REJIM}'er farklı sinyal günü gerekir.",
+          "✅ için ortanca iki piyasada da pozitif olmalı.",
           "Ortanca: tipik sinyalin sonucu (uç örneklerden etkilenmez). Piyasaya göre: sinyal getirisi eksi aynı dönemde BIST 100.",
           "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
     return "\n".join(m)[:4000]
@@ -459,6 +495,7 @@ def normal_calis(d, token, chat_id, test):
                     k.pop("teyit", None)
 
     biten = sonuclari_doldur(d["kayit"], hesap)
+    piyasa_doldur(d["kayit"], endeks)
     endeks_ekle(d["kayit"], endeks)
     kapanis_sonuclari(d["kapanis"], hesap)
     endeks_ekle(d["kapanis"], endeks, getiri="g5", t1="g5_tarih", onek="g5_")
