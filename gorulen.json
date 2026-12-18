@@ -91,6 +91,12 @@
 "2026-12-08"
 ],
 [
+"ARCLK",
+"karma",
+"SAT",
+"2026-12-18"
+],
+[
 "ASELS",
 "karma",
 "AL",
@@ -151,6 +157,12 @@
 "2026-12-16"
 ],
 [
+"BRYAT",
+"karma",
+"SAT",
+"2026-12-18"
+],
+[
 "BSOKE",
 "karma",
 "SAT",
@@ -167,6 +179,12 @@
 "karma",
 "AL",
 "2026-12-17"
+],
+[
+"CCOLA",
+"karma",
+"AL",
+"2026-12-18"
 ],
 [
 "CLEBI",
@@ -637,6 +655,12 @@
 "2026-12-17"
 ],
 [
+"TUPRS",
+"karma",
+"AL",
+"2026-12-18"
+],
+[
 "TURSG",
 "karma",
 "SAT",
@@ -659,6 +683,12 @@
 "karma",
 "SAT",
 "2026-12-17"
+],
+[
+"ULKER",
+"karma",
+"SAT",
+"2026-12-18"
 ]
 ],
 "kayit": [
@@ -6237,6 +6267,51 @@
 "saat": "17:31",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "ARCLK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat": 57.25,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "BRYAT",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat": 1184.0,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "CCOLA",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-18",
+"fiyat": 80.3,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TUPRS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-18",
+"fiyat": 347.5,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ULKER",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-18",
+"fiyat": 57.5,
+"saat": "18:31",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
