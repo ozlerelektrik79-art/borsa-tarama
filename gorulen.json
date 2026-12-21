@@ -175,6 +175,12 @@
 "2026-12-17"
 ],
 [
+"GESAN",
+"dip",
+"AL",
+"2026-12-21"
+],
+[
 "GLRMK",
 "karma",
 "SAT",
@@ -293,6 +299,12 @@
 "karma",
 "SAT",
 "2026-12-17"
+],
+[
+"OTKAR",
+"karma",
+"SAT",
+"2026-12-21"
 ],
 [
 "PATEK",
@@ -6548,6 +6560,24 @@
 "tarih": "2026-12-21",
 "fiyat": 2.05,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "GESAN",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat": 26.0,
+"saat": "12:46",
+"piyasa": "zayif"
+},
+{
+"kod": "OTKAR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 299.5,
+"saat": "12:46",
 "piyasa": "zayif"
 }
 ],
