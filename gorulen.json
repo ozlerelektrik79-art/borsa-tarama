@@ -145,6 +145,12 @@
 "2026-12-16"
 ],
 [
+"ECILC",
+"karma",
+"SAT",
+"2026-12-21"
+],
+[
 "EGEEN",
 "karma",
 "SAT",
@@ -6503,6 +6509,15 @@
 "tarih": "2026-12-21",
 "fiyat": 8.97,
 "saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 42.96,
+"saat": "11:16",
 "piyasa": "zayif"
 }
 ],
