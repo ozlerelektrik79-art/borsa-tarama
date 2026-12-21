@@ -103,6 +103,12 @@
 "2026-12-18"
 ],
 [
+"CANTE",
+"dip",
+"AL",
+"2026-12-21"
+],
+[
 "CCOLA",
 "karma",
 "AL",
@@ -6578,6 +6584,15 @@
 "tarih": "2026-12-21",
 "fiyat": 299.5,
 "saat": "12:46",
+"piyasa": "zayif"
+},
+{
+"kod": "CANTE",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat": 0.8,
+"saat": "14:01",
 "piyasa": "zayif"
 }
 ],
