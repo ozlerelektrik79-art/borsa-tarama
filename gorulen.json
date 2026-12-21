@@ -7527,8 +7527,78 @@
 "kapanis": 4.92,
 "g1_tarih": "2026-12-21",
 "g1": -0.2
+},
+{
+"kod": "MPARK",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat_1747": 448.25,
+"puan": 4,
+"skor": 5.36,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TOASO",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat_1747": 291.5,
+"puan": 4,
+"skor": 5.35,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ECILC",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat_1747": 42.78,
+"puan": -5,
+"skor": 8.07,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TSKB",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat_1747": 8.48,
+"puan": -5,
+"skor": 7.86,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TRALT",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat_1747": 32.86,
+"puan": -4,
+"skor": 5.81,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "FROTO",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat_1747": 62.8,
+"puan": -4,
+"skor": 5.8,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KONTR",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat_1747": 1.77,
+"puan": -4,
+"skor": 5.66,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-18",
-"son_kapanis": "2026-12-18"
+"son_kapanis": "2026-12-21"
 }
