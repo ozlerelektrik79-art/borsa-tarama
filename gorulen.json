@@ -169,6 +169,12 @@
 "2026-12-21"
 ],
 [
+"ENERY",
+"karma",
+"AL",
+"2026-12-21"
+],
+[
 "GARAN",
 "karma",
 "AL",
@@ -6593,6 +6599,15 @@
 "tarih": "2026-12-21",
 "fiyat": 0.8,
 "saat": "14:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ENERY",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat": 15.71,
+"saat": "14:16",
 "piyasa": "zayif"
 }
 ],
