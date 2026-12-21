@@ -127,6 +127,12 @@
 "2026-12-11"
 ],
 [
+"CWENE",
+"dip",
+"AL",
+"2026-12-21"
+],
+[
 "DOHOL",
 "dip",
 "SAT",
@@ -6518,6 +6524,15 @@
 "tarih": "2026-12-21",
 "fiyat": 42.96,
 "saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CWENE",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-21",
+"fiyat": 14.49,
+"saat": "11:31",
 "piyasa": "zayif"
 }
 ],
