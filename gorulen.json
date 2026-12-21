@@ -229,6 +229,12 @@
 "2026-12-16"
 ],
 [
+"GSRAY",
+"karma",
+"SAT",
+"2026-12-21"
+],
+[
 "GUBRF",
 "karma",
 "SAT",
@@ -6668,6 +6674,15 @@
 "tarih": "2026-12-21",
 "fiyat": 103.3,
 "saat": "17:31",
+"piyasa": "zayif"
+},
+{
+"kod": "GSRAY",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 0.65,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
