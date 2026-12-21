@@ -313,6 +313,12 @@
 "2026-12-17"
 ],
 [
+"ODAS",
+"karma",
+"SAT",
+"2026-12-21"
+],
+[
 "OTKAR",
 "karma",
 "SAT",
@@ -6608,6 +6614,15 @@
 "tarih": "2026-12-21",
 "fiyat": 15.71,
 "saat": "14:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ODAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 3.4,
+"saat": "15:31",
 "piyasa": "zayif"
 }
 ],
