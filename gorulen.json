@@ -289,6 +289,12 @@
 "2026-12-16"
 ],
 [
+"KTLEV",
+"karma",
+"SAT",
+"2026-12-21"
+],
+[
 "KUYAS",
 "dip",
 "AL",
@@ -6557,7 +6563,8 @@
 "tarih": "2026-12-21",
 "fiyat": 3975.0,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GARAN",
@@ -6566,7 +6573,8 @@
 "tarih": "2026-12-21",
 "fiyat": 141.3,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KUYAS",
@@ -6575,7 +6583,8 @@
 "tarih": "2026-12-21",
 "fiyat": 8.97,
 "saat": "10:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ECILC",
@@ -6584,7 +6593,8 @@
 "tarih": "2026-12-21",
 "fiyat": 42.96,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CWENE",
@@ -6593,7 +6603,8 @@
 "tarih": "2026-12-21",
 "fiyat": 14.49,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "MAGEN",
@@ -6602,7 +6613,8 @@
 "tarih": "2026-12-21",
 "fiyat": 2.05,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GESAN",
@@ -6611,7 +6623,8 @@
 "tarih": "2026-12-21",
 "fiyat": 26.0,
 "saat": "12:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "OTKAR",
@@ -6620,7 +6633,8 @@
 "tarih": "2026-12-21",
 "fiyat": 299.5,
 "saat": "12:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CANTE",
@@ -6629,7 +6643,8 @@
 "tarih": "2026-12-21",
 "fiyat": 0.8,
 "saat": "14:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ENERY",
@@ -6638,7 +6653,8 @@
 "tarih": "2026-12-21",
 "fiyat": 15.71,
 "saat": "14:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ODAS",
@@ -6647,7 +6663,8 @@
 "tarih": "2026-12-21",
 "fiyat": 3.4,
 "saat": "15:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "AGHOL",
@@ -6656,7 +6673,8 @@
 "tarih": "2026-12-21",
 "fiyat": 24.0,
 "saat": "15:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GENIL",
@@ -6665,7 +6683,8 @@
 "tarih": "2026-12-21",
 "fiyat": 4.14,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "DOAS",
@@ -6674,7 +6693,8 @@
 "tarih": "2026-12-21",
 "fiyat": 103.3,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GSRAY",
@@ -6683,7 +6703,18 @@
 "tarih": "2026-12-21",
 "fiyat": 0.65,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
+},
+{
+"kod": "KTLEV",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 10.28,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H51",
@@ -7614,6 +7645,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-18",
+"son_teyit": "2026-12-21",
 "son_kapanis": "2026-12-21"
 }
