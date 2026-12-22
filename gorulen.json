@@ -223,6 +223,12 @@
 "2026-12-21"
 ],
 [
+"GARAN",
+"karma",
+"AL",
+"2026-12-22"
+],
+[
 "GENIL",
 "karma",
 "SAT",
@@ -6768,6 +6774,15 @@
 "tarih": "2026-12-22",
 "fiyat": 287.0,
 "saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GARAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat": 141.3,
+"saat": "11:31",
 "piyasa": "zayif"
 }
 ],
