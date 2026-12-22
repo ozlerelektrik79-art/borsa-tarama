@@ -481,6 +481,12 @@
 "2026-12-17"
 ],
 [
+"TOASO",
+"dip",
+"SAT",
+"2026-12-22"
+],
+[
 "TRALT",
 "karma",
 "SAT",
@@ -6753,6 +6759,15 @@
 "tarih": "2026-12-22",
 "fiyat": 16.08,
 "saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TOASO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 287.0,
+"saat": "11:16",
 "piyasa": "zayif"
 }
 ],
