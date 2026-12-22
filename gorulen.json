@@ -475,6 +475,12 @@
 "2026-12-16"
 ],
 [
+"TABGD",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "TAVHL",
 "karma",
 "AL",
@@ -6908,6 +6914,15 @@
 "tarih": "2026-12-22",
 "fiyat": 3.28,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "TABGD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 161.0,
+"saat": "12:46",
 "piyasa": "zayif"
 }
 ],
