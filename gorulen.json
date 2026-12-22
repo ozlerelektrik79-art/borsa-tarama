@@ -6875,7 +6875,8 @@
 "tarih": "2026-12-22",
 "fiyat": 137.1,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CWENE",
@@ -6884,7 +6885,8 @@
 "tarih": "2026-12-22",
 "fiyat": 14.71,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ECILC",
@@ -6893,7 +6895,8 @@
 "tarih": "2026-12-22",
 "fiyat": 42.48,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "EGEEN",
@@ -6902,7 +6905,8 @@
 "tarih": "2026-12-22",
 "fiyat": 3970.0,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GESAN",
@@ -6911,7 +6915,8 @@
 "tarih": "2026-12-22",
 "fiyat": 26.0,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ALFAS",
@@ -6920,7 +6925,8 @@
 "tarih": "2026-12-22",
 "fiyat": 19.16,
 "saat": "10:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ENERY",
@@ -6929,7 +6935,8 @@
 "tarih": "2026-12-22",
 "fiyat": 16.08,
 "saat": "10:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "TOASO",
@@ -6938,7 +6945,8 @@
 "tarih": "2026-12-22",
 "fiyat": 287.0,
 "saat": "11:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GARAN",
@@ -6947,7 +6955,8 @@
 "tarih": "2026-12-22",
 "fiyat": 141.3,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "BIMAS",
@@ -6956,7 +6965,8 @@
 "tarih": "2026-12-22",
 "fiyat": 392.75,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BTCIM",
@@ -6965,7 +6975,8 @@
 "tarih": "2026-12-22",
 "fiyat": 1.49,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "IZENR",
@@ -6974,7 +6985,8 @@
 "tarih": "2026-12-22",
 "fiyat": 3.28,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TABGD",
@@ -6983,7 +6995,8 @@
 "tarih": "2026-12-22",
 "fiyat": 161.0,
 "saat": "12:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "LMKDC",
@@ -6992,7 +7005,8 @@
 "tarih": "2026-12-22",
 "fiyat": 19.29,
 "saat": "13:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TRENJ",
@@ -7001,7 +7015,8 @@
 "tarih": "2026-12-22",
 "fiyat": 66.8,
 "saat": "13:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ASELS",
@@ -7010,7 +7025,8 @@
 "tarih": "2026-12-22",
 "fiyat": 365.0,
 "saat": "14:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "PGSUS",
@@ -7019,7 +7035,8 @@
 "tarih": "2026-12-22",
 "fiyat": 168.0,
 "saat": "14:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KUYAS",
@@ -7028,7 +7045,8 @@
 "tarih": "2026-12-22",
 "fiyat": 8.79,
 "saat": "15:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "AEFES",
@@ -7037,7 +7055,8 @@
 "tarih": "2026-12-22",
 "fiyat": 14.25,
 "saat": "16:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SKBNK",
@@ -7046,7 +7065,8 @@
 "tarih": "2026-12-22",
 "fiyat": 2.99,
 "saat": "16:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "AKSEN",
@@ -7055,7 +7075,8 @@
 "tarih": "2026-12-22",
 "fiyat": 62.75,
 "saat": "16:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CCOLA",
@@ -7064,7 +7085,8 @@
 "tarih": "2026-12-22",
 "fiyat": 75.3,
 "saat": "16:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SASA",
@@ -7073,7 +7095,8 @@
 "tarih": "2026-12-22",
 "fiyat": 1.26,
 "saat": "17:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H51",
@@ -8140,6 +8163,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-21",
+"son_teyit": "2026-12-22",
 "son_kapanis": "2026-12-22"
 }
