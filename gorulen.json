@@ -31,6 +31,12 @@
 "2026-12-16"
 ],
 [
+"AKSEN",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "ALARK",
 "karma",
 "AL",
@@ -167,6 +173,12 @@
 "karma",
 "AL",
 "2026-12-18"
+],
+[
+"CCOLA",
+"karma",
+"SAT",
+"2026-12-22"
 ],
 [
 "CWENE",
@@ -7028,6 +7040,24 @@
 "tarih": "2026-12-22",
 "fiyat": 2.99,
 "saat": "16:16",
+"piyasa": "zayif"
+},
+{
+"kod": "AKSEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 62.75,
+"saat": "16:31",
+"piyasa": "zayif"
+},
+{
+"kod": "CCOLA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 75.3,
+"saat": "16:31",
 "piyasa": "zayif"
 }
 ],
