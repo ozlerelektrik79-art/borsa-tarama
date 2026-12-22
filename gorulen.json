@@ -8068,8 +8068,78 @@
 "kapanis": 1.76,
 "g1_tarih": "2026-12-22",
 "g1": -0.0
+},
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat_1747": 16.23,
+"puan": 4,
+"skor": 5.85,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TOASO",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat_1747": 290.5,
+"puan": 4,
+"skor": 5.16,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ASTOR",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat_1747": 131.4,
+"puan": -5,
+"skor": 8.1,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "AEFES",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat_1747": 14.17,
+"puan": -5,
+"skor": 8.03,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BTCIM",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat_1747": 1.49,
+"puan": -5,
+"skor": 7.74,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "YEOTK",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat_1747": 22.7,
+"puan": -5,
+"skor": 7.41,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KTLEV",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat_1747": 9.89,
+"puan": -5,
+"skor": 7.27,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-21",
-"son_kapanis": "2026-12-21"
+"son_kapanis": "2026-12-22"
 }
