@@ -55,6 +55,12 @@
 "2026-12-17"
 ],
 [
+"ALFAS",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "ARCLK",
 "karma",
 "SAT",
@@ -203,6 +209,12 @@
 "karma",
 "AL",
 "2026-12-21"
+],
+[
+"ENERY",
+"karma",
+"AL",
+"2026-12-22"
 ],
 [
 "GARAN",
@@ -6723,6 +6735,24 @@
 "tarih": "2026-12-22",
 "fiyat": 26.0,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 19.16,
+"saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ENERY",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat": 16.08,
+"saat": "10:31",
 "piyasa": "zayif"
 }
 ],
