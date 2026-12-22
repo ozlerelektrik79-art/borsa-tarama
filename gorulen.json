@@ -541,6 +541,12 @@
 "2026-12-18"
 ],
 [
+"TRENJ",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "TRMET",
 "karma",
 "SAT",
@@ -6938,6 +6944,15 @@
 "tarih": "2026-12-22",
 "fiyat": 19.29,
 "saat": "13:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TRENJ",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 66.8,
+"saat": "13:46",
 "piyasa": "zayif"
 }
 ],
