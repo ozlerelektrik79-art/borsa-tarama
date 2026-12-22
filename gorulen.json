@@ -61,6 +61,12 @@
 "2026-12-18"
 ],
 [
+"ASTOR",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "BALSU",
 "dip",
 "AL",
@@ -139,6 +145,12 @@
 "2026-12-21"
 ],
 [
+"CWENE",
+"dip",
+"AL",
+"2026-12-22"
+],
+[
 "DOAS",
 "karma",
 "SAT",
@@ -169,10 +181,22 @@
 "2026-12-21"
 ],
 [
+"ECILC",
+"karma",
+"SAT",
+"2026-12-22"
+],
+[
 "EGEEN",
 "karma",
 "SAT",
 "2026-12-21"
+],
+[
+"EGEEN",
+"karma",
+"SAT",
+"2026-12-22"
 ],
 [
 "ENERY",
@@ -203,6 +227,12 @@
 "dip",
 "AL",
 "2026-12-21"
+],
+[
+"GESAN",
+"dip",
+"AL",
+"2026-12-22"
 ],
 [
 "GRSEL",
@@ -6649,6 +6679,51 @@
 "saat": "18:16",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "ASTOR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 137.1,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CWENE",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat": 14.71,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 42.48,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "EGEEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 3970.0,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GESAN",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat": 26.0,
+"saat": "10:16",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
