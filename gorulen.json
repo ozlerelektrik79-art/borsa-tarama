@@ -67,6 +67,12 @@
 "2026-12-18"
 ],
 [
+"ASELS",
+"karma",
+"AL",
+"2026-12-22"
+],
+[
 "ASTOR",
 "karma",
 "SAT",
@@ -425,6 +431,12 @@
 "dip",
 "SAT",
 "2026-12-18"
+],
+[
+"PGSUS",
+"dip",
+"SAT",
+"2026-12-22"
 ],
 [
 "PGSUS",
@@ -6953,6 +6965,24 @@
 "tarih": "2026-12-22",
 "fiyat": 66.8,
 "saat": "13:46",
+"piyasa": "zayif"
+},
+{
+"kod": "ASELS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-22",
+"fiyat": 365.0,
+"saat": "14:46",
+"piyasa": "zayif"
+},
+{
+"kod": "PGSUS",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-22",
+"fiyat": 168.0,
+"saat": "14:46",
 "piyasa": "zayif"
 }
 ],
