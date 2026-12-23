@@ -631,6 +631,12 @@
 "2026-12-15"
 ],
 [
+"TTKOM",
+"karma",
+"SAT",
+"2026-12-21"
+],
+[
 "TUKAS",
 "karma",
 "SAT",
@@ -7097,6 +7103,15 @@
 "saat": "17:01",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "TTKOM",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-21",
+"fiyat": 41.68,
+"saat": "10:01",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
