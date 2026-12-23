@@ -8636,8 +8636,68 @@
 "kapanis": 10.2,
 "g1_tarih": "2026-12-23",
 "g1": 2.94
+},
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-23",
+"fiyat_1747": 16.48,
+"puan": 4,
+"skor": 5.88,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "VESTL",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat_1747": 10.35,
+"puan": -5,
+"skor": 8.06,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TRENJ",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat_1747": 66.25,
+"puan": -4,
+"skor": 6.77,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "TKFEN",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat_1747": 169.4,
+"puan": -4,
+"skor": 6.76,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "GUBRF",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat_1747": 256.0,
+"puan": -4,
+"skor": 6.21,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "YEOTK",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat_1747": 22.2,
+"puan": -4,
+"skor": 5.93,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-22",
-"son_kapanis": "2026-12-22"
+"son_kapanis": "2026-12-23"
 }
