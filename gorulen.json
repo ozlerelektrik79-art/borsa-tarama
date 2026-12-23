@@ -73,6 +73,12 @@
 "2026-12-22"
 ],
 [
+"ALFAS",
+"karma",
+"SAT",
+"2026-12-23"
+],
+[
 "ARCLK",
 "karma",
 "SAT",
@@ -89,6 +95,12 @@
 "karma",
 "SAT",
 "2026-12-22"
+],
+[
+"ASTOR",
+"karma",
+"SAT",
+"2026-12-23"
 ],
 [
 "BALSU",
@@ -121,6 +133,12 @@
 "2026-12-22"
 ],
 [
+"BIMAS",
+"karma",
+"AL",
+"2026-12-23"
+],
+[
 "BRSAN",
 "karma",
 "AL",
@@ -149,6 +167,12 @@
 "karma",
 "SAT",
 "2026-12-22"
+],
+[
+"BTCIM",
+"karma",
+"SAT",
+"2026-12-23"
 ],
 [
 "CANTE",
@@ -349,6 +373,12 @@
 "2026-12-22"
 ],
 [
+"IZENR",
+"karma",
+"SAT",
+"2026-12-23"
+],
+[
 "KTLEV",
 "dip",
 "SAT",
@@ -389,6 +419,12 @@
 "karma",
 "SAT",
 "2026-12-22"
+],
+[
+"LMKDC",
+"karma",
+"SAT",
+"2026-12-23"
 ],
 [
 "MAGEN",
@@ -461,6 +497,12 @@
 "dip",
 "SAT",
 "2026-12-22"
+],
+[
+"PGSUS",
+"dip",
+"SAT",
+"2026-12-23"
 ],
 [
 "PGSUS",
@@ -7111,6 +7153,69 @@
 "tarih": "2026-12-21",
 "fiyat": 41.68,
 "saat": "10:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 18.58,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ASTOR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 119.6,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "BIMAS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-23",
+"fiyat": 392.0,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "BTCIM",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 1.46,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "IZENR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 3.21,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "LMKDC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 19.1,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "PGSUS",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 167.3,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
