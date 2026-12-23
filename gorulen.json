@@ -307,6 +307,12 @@
 "2026-12-21"
 ],
 [
+"GENIL",
+"karma",
+"SAT",
+"2026-12-23"
+],
+[
 "GESAN",
 "dip",
 "AL",
@@ -557,6 +563,12 @@
 "karma",
 "SAT",
 "2026-12-16"
+],
+[
+"RALYH",
+"karma",
+"SAT",
+"2026-12-23"
 ],
 [
 "REEDR",
@@ -7545,6 +7557,24 @@
 "saat": "17:16",
 "piyasa": "zayif",
 "teyit": false
+},
+{
+"kod": "GENIL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 3.95,
+"saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "RALYH",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 3.5,
+"saat": "18:31",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
