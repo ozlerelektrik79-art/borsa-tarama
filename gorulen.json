@@ -7,6 +7,12 @@
 "2026-12-22"
 ],
 [
+"AEFES",
+"karma",
+"SAT",
+"2026-12-23"
+],
+[
 "AGHOL",
 "karma",
 "SAT",
@@ -611,6 +617,12 @@
 "dip",
 "SAT",
 "2026-12-22"
+],
+[
+"TOASO",
+"dip",
+"SAT",
+"2026-12-23"
 ],
 [
 "TRALT",
@@ -7216,6 +7228,24 @@
 "tarih": "2026-12-23",
 "fiyat": 167.3,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "AEFES",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 14.22,
+"saat": "10:31",
+"piyasa": "zayif"
+},
+{
+"kod": "TOASO",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 288.5,
+"saat": "10:31",
 "piyasa": "zayif"
 }
 ],
