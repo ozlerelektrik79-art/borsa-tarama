@@ -373,6 +373,12 @@
 "2026-12-17"
 ],
 [
+"HALKB",
+"karma",
+"SAT",
+"2026-12-23"
+],
+[
 "IZENR",
 "karma",
 "SAT",
@@ -7495,6 +7501,15 @@
 "tarih": "2026-12-23",
 "fiyat": 67.05,
 "saat": "15:31",
+"piyasa": "zayif"
+},
+{
+"kod": "HALKB",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-23",
+"fiyat": 37.18,
+"saat": "16:16",
 "piyasa": "zayif"
 }
 ],
