@@ -451,6 +451,12 @@
 "2026-12-23"
 ],
 [
+"KRDMD",
+"karma",
+"SAT",
+"2026-12-24"
+],
+[
 "KTLEV",
 "dip",
 "SAT",
@@ -7832,6 +7838,15 @@
 "tarih": "2026-12-24",
 "fiyat": 56.5,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "KRDMD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat": 34.0,
+"saat": "14:46",
 "piyasa": "zayif"
 }
 ],
