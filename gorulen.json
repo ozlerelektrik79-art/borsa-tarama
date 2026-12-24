@@ -445,6 +445,12 @@
 "2026-12-23"
 ],
 [
+"ISCTR",
+"karma",
+"AL",
+"2026-12-24"
+],
+[
 "IZENR",
 "karma",
 "SAT",
@@ -7927,6 +7933,15 @@
 "saat": "18:01",
 "piyasa": "zayif",
 "teyit": true
+},
+{
+"kod": "ISCTR",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat": 12.98,
+"saat": "18:31",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
