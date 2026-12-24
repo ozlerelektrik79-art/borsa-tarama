@@ -74,6 +74,12 @@
 ],
 [
 "ALFAS",
+"dip",
+"AL",
+"2026-12-24"
+],
+[
+"ALFAS",
 "karma",
 "SAT",
 "2026-12-22"
@@ -707,6 +713,12 @@
 "karma",
 "SAT",
 "2026-12-22"
+],
+[
+"TABGD",
+"karma",
+"SAT",
+"2026-12-24"
 ],
 [
 "TAVHL",
@@ -7877,6 +7889,24 @@
 "tarih": "2026-12-24",
 "fiyat": 26.32,
 "saat": "17:01",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat": 19.23,
+"saat": "18:01",
+"piyasa": "zayif"
+},
+{
+"kod": "TABGD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat": 166.2,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
