@@ -103,6 +103,12 @@
 "2026-12-23"
 ],
 [
+"ASELS",
+"karma",
+"AL",
+"2026-12-24"
+],
+[
 "ASTOR",
 "karma",
 "SAT",
@@ -245,6 +251,12 @@
 "dip",
 "SAT",
 "2026-12-18"
+],
+[
+"ECILC",
+"dip",
+"AL",
+"2026-12-24"
 ],
 [
 "ECILC",
@@ -449,6 +461,12 @@
 "karma",
 "SAT",
 "2026-12-23"
+],
+[
+"KUYAS",
+"karma",
+"SAT",
+"2026-12-24"
 ],
 [
 "LMKDC",
@@ -727,6 +745,12 @@
 "2026-12-23"
 ],
 [
+"TSKB",
+"dip",
+"AL",
+"2026-12-24"
+],
+[
 "TSPOR",
 "karma",
 "SAT",
@@ -809,6 +833,12 @@
 "karma",
 "SAT",
 "2026-12-23"
+],
+[
+"VESTL",
+"karma",
+"SAT",
+"2026-12-24"
 ]
 ],
 "kayit": [
@@ -7574,6 +7604,51 @@
 "tarih": "2026-12-23",
 "fiyat": 3.5,
 "saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ASELS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat": 360.25,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat": 42.4,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "KUYAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat": 7.62,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TSKB",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat": 8.58,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "VESTL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat": 10.51,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
