@@ -9101,8 +9101,78 @@
 "kapanis": 22.28,
 "g1_tarih": "2026-12-24",
 "g1": -1.89
+},
+{
+"kod": "ENERY",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat_1747": 16.69,
+"puan": 4,
+"skor": 5.59,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "ASELS",
+"yon": "AL",
+"tarih": "2026-12-24",
+"fiyat_1747": 365.5,
+"puan": 4,
+"skor": 5.16,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CIMSA",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat_1747": 37.76,
+"puan": -5,
+"skor": 8.14,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "OYAKC",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat_1747": 16.22,
+"puan": -5,
+"skor": 8.02,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CCOLA",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat_1747": 76.5,
+"puan": -4,
+"skor": 7.24,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "FROTO",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat_1747": 60.75,
+"puan": -4,
+"skor": 5.36,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "AKSA",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat_1747": 9.43,
+"puan": -4,
+"skor": 5.33,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-23",
-"son_kapanis": "2026-12-23"
+"son_kapanis": "2026-12-24"
 }
