@@ -325,6 +325,12 @@
 "2026-12-22"
 ],
 [
+"EUPWR",
+"karma",
+"SAT",
+"2026-12-24"
+],
+[
 "GARAN",
 "karma",
 "AL",
@@ -7862,6 +7868,15 @@
 "tarih": "2026-12-24",
 "fiyat": 7.12,
 "saat": "16:31",
+"piyasa": "zayif"
+},
+{
+"kod": "EUPWR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-24",
+"fiyat": 26.32,
+"saat": "17:01",
 "piyasa": "zayif"
 }
 ],
