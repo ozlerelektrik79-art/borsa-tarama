@@ -631,6 +631,12 @@
 "2026-12-25"
 ],
 [
+"PETKM",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
 "PGSUS",
 "dip",
 "SAT",
@@ -8179,6 +8185,15 @@
 "tarih": "2026-12-25",
 "fiyat": 1.66,
 "saat": "13:16",
+"piyasa": "zayif"
+},
+{
+"kod": "PETKM",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 14.75,
+"saat": "15:01",
 "piyasa": "zayif"
 }
 ],
