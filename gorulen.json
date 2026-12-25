@@ -601,6 +601,12 @@
 "2026-12-24"
 ],
 [
+"PATEK",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
 "PGSUS",
 "dip",
 "SAT",
@@ -8013,6 +8019,15 @@
 "tarih": "2026-12-25",
 "fiyat": 56.55,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "PATEK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 7.1,
+"saat": "11:01",
 "piyasa": "zayif"
 }
 ],
