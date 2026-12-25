@@ -463,6 +463,12 @@
 "2026-12-24"
 ],
 [
+"KRDMD",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
 "KTLEV",
 "dip",
 "SAT",
@@ -587,6 +593,12 @@
 "karma",
 "SAT",
 "2026-12-24"
+],
+[
+"PASEU",
+"karma",
+"SAT",
+"2026-12-25"
 ],
 [
 "PATEK",
@@ -8028,6 +8040,24 @@
 "tarih": "2026-12-25",
 "fiyat": 7.1,
 "saat": "11:01",
+"piyasa": "zayif"
+},
+{
+"kod": "KRDMD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 33.46,
+"saat": "11:16",
+"piyasa": "zayif"
+},
+{
+"kod": "PASEU",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 20.6,
+"saat": "11:16",
 "piyasa": "zayif"
 }
 ],
