@@ -280,7 +280,8 @@ def teyit_mesaji(kayit, hesap):
             kaybolan += 1
     if not teyitli and not kaybolan:
         return None
-    m = mesaj_yap(teyitli, f"✅ Kapanışta teyit edilen sinyaller ({len(teyitli)})") if teyitli \
+    m = mesaj_yap(teyitli, f"✅ Kapanışta teyit edilen sinyaller ({len(teyitli)})",
+                                kotu=basarisizlar(kayit)) if teyitli \
         else f"✅ Kapanış teyidi\n🕒 {simdi():%d.%m.%Y %H:%M}\n\nBugünkü sinyallerin hiçbiri kapanışta geçerli kalmadı."
     return m + f"\n\nGün içinde çıkıp kapanışta kaybolan: {kaybolan}"
 
@@ -406,17 +407,28 @@ def degerlendirme_yap(d, baslik):
 
 
 # ------------------------------------------------------------- mesaj
-def mesaj_yap(sinyaller, baslik, piyasa=None):
+def basarisizlar(kayit):
+    """Karnede '❌ şimdilik güvenme' alan (strateji, yön) çiftleri."""
+    tamam = [k for k in kayit if k.get("durum") == "tamam"]
+    return {(isim, yon) for isim in ind.STRATEJILER for yon in ("AL", "SAT")
+            if karar(istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == yon])).startswith("❌")}
+
+
+def mesaj_yap(sinyaller, baslik, piyasa=None, kotu=frozenset()):
     al = sorted((s for s in sinyaller if s["yon"] == "AL"), key=lambda s: s["kod"])
     sat = sorted((s for s in sinyaller if s["yon"] == "SAT"), key=lambda s: s["kod"])
     m = f"{baslik}\n🕒 {simdi():%d.%m.%Y %H:%M}\n"
+    satir = lambda s: (f"{s['kod']:7s} {s['fiyat']:>9.2f}  ({s['strateji']})"
+                       + (" ❌" if (s["strateji"], s["yon"]) in kotu else ""))
     if al:
         m += "\n🟢 AL\n"
         if piyasa == "zayif":
             m += "⚠️ Piyasa zayıf (BIST 100, 50 günlük ortalamanın altında). AL sinyallerinde dikkat.\n"
-        m += "\n".join(f"{s['kod']:7s} {s['fiyat']:>9.2f}  ({s['strateji']})" for s in al)
+        m += "\n".join(satir(s) for s in al)
     if sat:
-        m += "\n\n🔴 SAT\n" + "\n".join(f"{s['kod']:7s} {s['fiyat']:>9.2f}  ({s['strateji']})" for s in sat)
+        m += "\n\n🔴 SAT\n" + "\n".join(satir(s) for s in sat)
+    if any((s["strateji"], s["yon"]) in kotu for s in sinyaller):
+        m += "\n\n❌ Bu strateji ve yön karnede başarısız (şimdilik güvenme)."
     return m[:4000]
 
 
@@ -468,11 +480,13 @@ def normal_calis(d, token, chat_id, test):
 
     if yeni:
         ek = " · gün içi ön sinyal, kapanışta değişebilir" if seans_icinde() else ""
-        if not gonder(mesaj_yap(yeni, f"📊 {len(yeni)} yeni sinyal{ek}", piyasa), token, chat_id):
+        if not gonder(mesaj_yap(yeni, f"📊 {len(yeni)} yeni sinyal{ek}", piyasa,
+                              basarisizlar(d["kayit"])), token, chat_id):
             print("Yeni sinyaller gönderilemedi; bir sonraki çalışmada tekrar denenecek.")
             yeni = []
     elif test:
-        ozet = mesaj_yap(sinyaller, "✅ Bulut tarama çalışıyor. Yeni sinyal yok.\nBugünkü sinyaller:", piyasa) \
+        ozet = mesaj_yap(sinyaller, "✅ Bulut tarama çalışıyor. Yeni sinyal yok.\nBugünkü sinyaller:", piyasa,
+                         basarisizlar(d["kayit"])) \
             if sinyaller else "✅ Bulut tarama çalışıyor. Şu an sinyal yok."
         gonder(ozet + f"\n\n{alinan}/{len(kodlar)} hisse tarandı.", token, chat_id)
 
