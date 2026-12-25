@@ -559,6 +559,12 @@
 "2026-12-23"
 ],
 [
+"MAGEN",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
 "MAVI",
 "dip",
 "AL",
@@ -8164,6 +8170,15 @@
 "tarih": "2026-12-25",
 "fiyat": 67.35,
 "saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "MAGEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 1.66,
+"saat": "13:16",
 "piyasa": "zayif"
 }
 ],
