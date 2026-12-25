@@ -62,6 +62,12 @@
 ],
 [
 "ALFAS",
+"dip",
+"AL",
+"2026-12-25"
+],
+[
+"ALFAS",
 "karma",
 "SAT",
 "2026-12-22"
@@ -194,7 +200,25 @@
 ],
 [
 "CCOLA",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
+"CCOLA",
 "trend",
+"SAT",
+"2026-12-24"
+],
+[
+"CCOLA",
+"trend",
+"SAT",
+"2026-12-25"
+],
+[
+"CIMSA",
+"karma",
 "SAT",
 "2026-12-24"
 ],
@@ -202,7 +226,7 @@
 "CIMSA",
 "karma",
 "SAT",
-"2026-12-24"
+"2026-12-25"
 ],
 [
 "CWENE",
@@ -242,6 +266,12 @@
 ],
 [
 "ECILC",
+"dip",
+"AL",
+"2026-12-25"
+],
+[
+"ECILC",
 "karma",
 "SAT",
 "2026-12-16"
@@ -263,6 +293,12 @@
 "dip",
 "AL",
 "2026-12-24"
+],
+[
+"EGEEN",
+"dip",
+"AL",
+"2026-12-25"
 ],
 [
 "EGEEN",
@@ -311,6 +347,12 @@
 "karma",
 "AL",
 "2026-12-24"
+],
+[
+"GARAN",
+"karma",
+"AL",
+"2026-12-25"
 ],
 [
 "GENIL",
@@ -533,6 +575,12 @@
 "karma",
 "SAT",
 "2026-12-24"
+],
+[
+"OYAKC",
+"karma",
+"SAT",
+"2026-12-25"
 ],
 [
 "PASEU",
@@ -812,6 +860,12 @@
 ],
 [
 "TURSG",
+"dip",
+"AL",
+"2026-12-25"
+],
+[
+"TURSG",
 "karma",
 "SAT",
 "2026-12-15"
@@ -827,6 +881,12 @@
 "dip",
 "AL",
 "2026-12-24"
+],
+[
+"ULKER",
+"dip",
+"AL",
+"2026-12-25"
 ],
 [
 "ULKER",
@@ -7863,6 +7923,96 @@
 "tarih": "2026-12-24",
 "fiyat": 12.98,
 "saat": "18:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ALFAS",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 19.22,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CCOLA",
+"strateji": "trend",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 76.7,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CCOLA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 76.7,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CIMSA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 37.92,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 46.78,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "EGEEN",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 3900.0,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GARAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 140.8,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "OYAKC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 16.33,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TURSG",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 2.61,
+"saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ULKER",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-25",
+"fiyat": 56.55,
+"saat": "10:16",
 "piyasa": "zayif"
 }
 ],
