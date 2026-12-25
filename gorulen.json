@@ -157,6 +157,12 @@
 "2026-12-18"
 ],
 [
+"BRYAT",
+"karma",
+"SAT",
+"2026-12-25"
+],
+[
 "BTCIM",
 "karma",
 "SAT",
@@ -797,6 +803,12 @@
 "karma",
 "SAT",
 "2026-12-23"
+],
+[
+"TRENJ",
+"karma",
+"SAT",
+"2026-12-25"
 ],
 [
 "TRMET",
@@ -7030,7 +7042,16 @@
 "fiyat": 33.92,
 "saat": "10:16",
 "piyasa": "zayif",
-"teyit": true
+"teyit": true,
+"durum": "tamam",
+"kapanis": 33.12,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 32.6,
+"degisim": -1.57,
+"yonlu": 1.57,
+"dogru": true,
+"endeks": 0.59,
+"fark": 2.16
 },
 {
 "kod": "DOHOL",
@@ -7040,7 +7061,8 @@
 "fiyat": 17.86,
 "saat": "11:31",
 "piyasa": "zayif",
-"teyit": false
+"teyit": false,
+"durum": "iptal"
 },
 {
 "kod": "MAGEN",
@@ -7050,7 +7072,8 @@
 "fiyat": 2.06,
 "saat": "11:31",
 "piyasa": "zayif",
-"teyit": false
+"teyit": false,
+"durum": "iptal"
 },
 {
 "kod": "PGSUS",
@@ -7060,7 +7083,8 @@
 "fiyat": 165.3,
 "saat": "11:46",
 "piyasa": "zayif",
-"teyit": false
+"teyit": false,
+"durum": "iptal"
 },
 {
 "kod": "GUBRF",
@@ -7070,7 +7094,8 @@
 "fiyat": 262.0,
 "saat": "12:31",
 "piyasa": "zayif",
-"teyit": false
+"teyit": false,
+"durum": "iptal"
 },
 {
 "kod": "ALARK",
@@ -7080,7 +7105,16 @@
 "fiyat": 106.7,
 "saat": "14:01",
 "piyasa": "zayif",
-"teyit": true
+"teyit": true,
+"durum": "tamam",
+"kapanis": 107.2,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 105.3,
+"degisim": -1.77,
+"yonlu": -1.77,
+"dogru": false,
+"endeks": 0.59,
+"fark": -2.36
 },
 {
 "kod": "IZENR",
@@ -7090,7 +7124,16 @@
 "fiyat": 3.39,
 "saat": "17:31",
 "piyasa": "zayif",
-"teyit": true
+"teyit": true,
+"durum": "tamam",
+"kapanis": 3.35,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 3.17,
+"degisim": -5.37,
+"yonlu": 5.37,
+"dogru": true,
+"endeks": 0.59,
+"fark": 5.96
 },
 {
 "kod": "ARCLK",
@@ -7099,7 +7142,16 @@
 "tarih": "2026-12-18",
 "fiyat": 57.25,
 "saat": "18:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 57.25,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 55.4,
+"degisim": -3.23,
+"yonlu": 3.23,
+"dogru": true,
+"endeks": 0.59,
+"fark": 3.82
 },
 {
 "kod": "BRYAT",
@@ -7108,7 +7160,16 @@
 "tarih": "2026-12-18",
 "fiyat": 1184.0,
 "saat": "18:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 1184.0,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 1112.0,
+"degisim": -6.08,
+"yonlu": 6.08,
+"dogru": true,
+"endeks": 0.59,
+"fark": 6.67
 },
 {
 "kod": "CCOLA",
@@ -7117,7 +7178,16 @@
 "tarih": "2026-12-18",
 "fiyat": 80.3,
 "saat": "18:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 80.3,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 76.45,
+"degisim": -4.79,
+"yonlu": -4.79,
+"dogru": false,
+"endeks": 0.59,
+"fark": -5.38
 },
 {
 "kod": "TUPRS",
@@ -7126,7 +7196,16 @@
 "tarih": "2026-12-18",
 "fiyat": 347.5,
 "saat": "18:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 347.5,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 346.25,
+"degisim": -0.36,
+"yonlu": -0.36,
+"dogru": false,
+"endeks": 0.59,
+"fark": -0.95
 },
 {
 "kod": "ULKER",
@@ -7135,7 +7214,16 @@
 "tarih": "2026-12-18",
 "fiyat": 57.5,
 "saat": "18:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"durum": "tamam",
+"kapanis": 57.5,
+"sonuc_tarih": "2026-12-25",
+"sonuc_fiyat": 56.4,
+"degisim": -1.91,
+"yonlu": 1.91,
+"dogru": true,
+"endeks": 0.59,
+"fark": 2.5
 },
 {
 "kod": "EGEEN",
@@ -8059,6 +8147,24 @@
 "fiyat": 20.6,
 "saat": "11:16",
 "piyasa": "zayif"
+},
+{
+"kod": "BRYAT",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 1112.0,
+"saat": "11:46",
+"piyasa": "zayif"
+},
+{
+"kod": "TRENJ",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-25",
+"fiyat": 67.35,
+"saat": "11:46",
+"piyasa": "zayif"
 }
 ],
 "son_ozet": "2026-H51",
@@ -8956,7 +9062,12 @@
 "saat": "17:47",
 "kapanis": 337.75,
 "g1_tarih": "2026-12-21",
-"g1": 1.41
+"g1": 1.41,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": 0.07,
+"g5_endeks": 0.59,
+"g5_fark": -0.52
 },
 {
 "kod": "TRALT",
@@ -8969,7 +9080,12 @@
 "saat": "17:47",
 "kapanis": 33.12,
 "g1_tarih": "2026-12-21",
-"g1": -0.36
+"g1": -0.36,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": 1.57,
+"g5_endeks": 0.59,
+"g5_fark": 2.16
 },
 {
 "kod": "KONTR",
@@ -8982,7 +9098,12 @@
 "saat": "17:47",
 "kapanis": 1.79,
 "g1_tarih": "2026-12-21",
-"g1": -0.0
+"g1": -0.0,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": 6.15,
+"g5_endeks": 0.59,
+"g5_fark": 6.74
 },
 {
 "kod": "YKBNK",
@@ -8995,7 +9116,12 @@
 "saat": "17:47",
 "kapanis": 30.94,
 "g1_tarih": "2026-12-21",
-"g1": -1.29
+"g1": -1.29,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": -6.66,
+"g5_endeks": 0.59,
+"g5_fark": -6.07
 },
 {
 "kod": "TRMET",
@@ -9008,7 +9134,12 @@
 "saat": "17:47",
 "kapanis": 99.85,
 "g1_tarih": "2026-12-21",
-"g1": -1.15
+"g1": -1.15,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": 1.0,
+"g5_endeks": 0.59,
+"g5_fark": 1.59
 },
 {
 "kod": "BSOKE",
@@ -9021,7 +9152,12 @@
 "saat": "17:47",
 "kapanis": 4.92,
 "g1_tarih": "2026-12-21",
-"g1": -0.2
+"g1": -0.2,
+"durum": "tamam",
+"g5_tarih": "2026-12-25",
+"g5": 2.85,
+"g5_endeks": 0.59,
+"g5_fark": 3.44
 },
 {
 "kod": "MPARK",
@@ -9291,7 +9427,10 @@
 "puan": 4,
 "skor": 5.59,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 16.7,
+"g1_tarih": "2026-12-25",
+"g1": 1.08
 },
 {
 "kod": "ASELS",
@@ -9301,7 +9440,10 @@
 "puan": 4,
 "skor": 5.16,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 365.25,
+"g1_tarih": "2026-12-25",
+"g1": -0.07
 },
 {
 "kod": "CIMSA",
@@ -9311,7 +9453,10 @@
 "puan": -5,
 "skor": 8.14,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 37.74,
+"g1_tarih": "2026-12-25",
+"g1": 0.42
 },
 {
 "kod": "OYAKC",
@@ -9321,7 +9466,10 @@
 "puan": -5,
 "skor": 8.02,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 16.27,
+"g1_tarih": "2026-12-25",
+"g1": 0.37
 },
 {
 "kod": "CCOLA",
@@ -9331,7 +9479,10 @@
 "puan": -4,
 "skor": 7.24,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 76.4,
+"g1_tarih": "2026-12-25",
+"g1": -0.07
 },
 {
 "kod": "FROTO",
@@ -9341,7 +9492,10 @@
 "puan": -4,
 "skor": 5.36,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 61.0,
+"g1_tarih": "2026-12-25",
+"g1": 0.82
 },
 {
 "kod": "AKSA",
@@ -9351,7 +9505,10 @@
 "puan": -4,
 "skor": 5.33,
 "piyasa": "zayif",
-"saat": "17:47"
+"saat": "17:47",
+"kapanis": 9.44,
+"g1_tarih": "2026-12-25",
+"g1": 1.06
 }
 ],
 "son_teyit": "2026-12-24",
