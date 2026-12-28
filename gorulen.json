@@ -313,6 +313,12 @@
 "2026-12-24"
 ],
 [
+"EUPWR",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "GARAN",
 "karma",
 "AL",
@@ -389,6 +395,12 @@
 "karma",
 "SAT",
 "2026-12-23"
+],
+[
+"HEKTS",
+"karma",
+"SAT",
+"2026-12-28"
 ],
 [
 "ISCTR",
@@ -583,6 +595,12 @@
 "2026-12-25"
 ],
 [
+"PETKM",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "PGSUS",
 "dip",
 "SAT",
@@ -721,6 +739,12 @@
 "2026-12-24"
 ],
 [
+"TSKB",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "TTKOM",
 "karma",
 "SAT",
@@ -743,6 +767,12 @@
 "dip",
 "AL",
 "2026-12-25"
+],
+[
+"TURSG",
+"karma",
+"SAT",
+"2026-12-28"
 ],
 [
 "ULKER",
@@ -8171,7 +8201,8 @@
 "tarih": "2026-12-28",
 "fiyat": 18.63,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "EFOR",
@@ -8180,7 +8211,8 @@
 "tarih": "2026-12-28",
 "fiyat": 15.83,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TRENJ",
@@ -8189,7 +8221,8 @@
 "tarih": "2026-12-28",
 "fiyat": 66.75,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GUBRF",
@@ -8198,7 +8231,8 @@
 "tarih": "2026-12-28",
 "fiyat": 256.0,
 "saat": "10:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "KUYAS",
@@ -8207,7 +8241,8 @@
 "tarih": "2026-12-28",
 "fiyat": 7.91,
 "saat": "11:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "ALFAS",
@@ -8216,7 +8251,8 @@
 "tarih": "2026-12-28",
 "fiyat": 19.2,
 "saat": "13:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "SASA",
@@ -8225,7 +8261,8 @@
 "tarih": "2026-12-28",
 "fiyat": 1.25,
 "saat": "13:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "BRSAN",
@@ -8234,7 +8271,8 @@
 "tarih": "2026-12-28",
 "fiyat": 686.0,
 "saat": "14:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ECILC",
@@ -8243,7 +8281,8 @@
 "tarih": "2026-12-28",
 "fiyat": 45.36,
 "saat": "15:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "MAGEN",
@@ -8252,7 +8291,8 @@
 "tarih": "2026-12-28",
 "fiyat": 1.83,
 "saat": "15:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "CANTE",
@@ -8261,7 +8301,8 @@
 "tarih": "2026-12-28",
 "fiyat": 0.76,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ODAS",
@@ -8270,7 +8311,8 @@
 "tarih": "2026-12-28",
 "fiyat": 3.23,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "SISE",
@@ -8279,7 +8321,8 @@
 "tarih": "2026-12-28",
 "fiyat": 30.8,
 "saat": "17:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TKFEN",
@@ -8288,7 +8331,8 @@
 "tarih": "2026-12-28",
 "fiyat": 170.3,
 "saat": "17:31",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "KTLEV",
@@ -8297,7 +8341,8 @@
 "tarih": "2026-12-28",
 "fiyat": 10.41,
 "saat": "17:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "TAVHL",
@@ -8306,7 +8351,8 @@
 "tarih": "2026-12-28",
 "fiyat": 273.75,
 "saat": "17:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "ARCLK",
@@ -8315,7 +8361,8 @@
 "tarih": "2026-12-28",
 "fiyat": 55.4,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "OBAMS",
@@ -8324,7 +8371,58 @@
 "tarih": "2026-12-28",
 "fiyat": 3.09,
 "saat": "18:01",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "EUPWR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 26.66,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "HEKTS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 1.42,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "PETKM",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 14.7,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "TSKB",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 8.66,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
+},
+{
+"kod": "TURSG",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 2.53,
+"saat": "18:16",
+"piyasa": "zayif",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H52",
@@ -9867,6 +9965,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-25",
+"son_teyit": "2026-12-28",
 "son_kapanis": "2026-12-28"
 }
