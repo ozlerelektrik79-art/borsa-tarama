@@ -9765,8 +9765,78 @@
 "kapanis": 37.54,
 "g1_tarih": "2026-12-28",
 "g1": 0.27
+},
+{
+"kod": "EFOR",
+"yon": "AL",
+"tarih": "2026-12-28",
+"fiyat_1747": 16.43,
+"puan": 4,
+"skor": 6.83,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BRSAN",
+"yon": "AL",
+"tarih": "2026-12-28",
+"fiyat_1747": 686.5,
+"puan": 4,
+"skor": 6.15,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "CIMSA",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat_1747": 36.66,
+"puan": -5,
+"skor": 7.37,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KTLEV",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat_1747": 10.41,
+"puan": -4,
+"skor": 7.02,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "AEFES",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat_1747": 13.96,
+"puan": -5,
+"skor": 6.87,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "BTCIM",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat_1747": 1.47,
+"puan": -4,
+"skor": 6.05,
+"piyasa": "zayif",
+"saat": "17:47"
+},
+{
+"kod": "KONTR",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat_1747": 1.6,
+"puan": -4,
+"skor": 5.86,
+"piyasa": "zayif",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-25",
-"son_kapanis": "2026-12-25"
+"son_kapanis": "2026-12-28"
 }
