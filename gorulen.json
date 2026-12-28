@@ -637,6 +637,12 @@
 "2026-12-23"
 ],
 [
+"TKFEN",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "TOASO",
 "dip",
 "SAT",
@@ -8249,6 +8255,15 @@
 "tarih": "2026-12-28",
 "fiyat": 30.8,
 "saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "TKFEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 170.3,
+"saat": "17:31",
 "piyasa": "zayif"
 }
 ],
