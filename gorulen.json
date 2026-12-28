@@ -349,6 +349,12 @@
 "2026-12-23"
 ],
 [
+"GUBRF",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "HALKB",
 "karma",
 "SAT",
@@ -8099,6 +8105,15 @@
 "tarih": "2026-12-28",
 "fiyat": 66.75,
 "saat": "10:16",
+"piyasa": "zayif"
+},
+{
+"kod": "GUBRF",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 256.0,
+"saat": "10:31",
 "piyasa": "zayif"
 }
 ],
