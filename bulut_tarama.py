@@ -245,16 +245,19 @@ def kapanis_adaylari(hesap, sadece_bugun=True):
     return al[:KAPANIS_ADET], sat[:KAPANIS_ADET]
 
 
-def kapanis_mesaji(al, sat, piyasa, baslik):
+def kapanis_mesaji(al, sat, piyasa, baslik, kotu=frozenset()):
     m = [baslik, f"🕒 {simdi():%d.%m.%Y %H:%M} · fiyatlar ~15 dk gecikmeli",
          "Kapanışa kadar değişebilir. Kapanış seansında (18:00-18:10) kapanış fiyatından işlem yapılabilir."]
     if piyasa == "zayif":
         m.append("⚠️ Piyasa zayıf: BIST 100, 50 günlük ortalamasının altında. AL adaylarında dikkat.")
     satir = lambda x: (f"{x['kod']:7s} {x['fiyat']:>9.2f} · puan {x['puan']:+d} · hacim {x['hacim']:.1f}x"
                        f" · gün içi konum %{x['guc'] * 100:.0f}"
-                       + (f" · sinyal: {', '.join(x['sinyal'])}" if x["sinyal"] else ""))
+                       + (f" · sinyal: {', '.join(n + (' ❌' if (n, x['yon']) in kotu else '') for n in x['sinyal'])}"
+                          if x["sinyal"] else ""))
     m += ["", "🟢 AL adayları"] + ([satir(x) for x in al] or ["(uygun aday yok)"])
     m += ["", "🔴 SAT adayları"] + ([satir(x) for x in sat] or ["(uygun aday yok)"])
+    if any((n, x["yon"]) in kotu for x in al + sat for n in x["sinyal"]):
+        m += ["", "❌ Bu strateji ve yön karnede başarısız (şimdilik güvenme)."]
     m += ["", "Puan: karma puan (-5..+5). Gün içi konum: fiyatın günün dibine (%0) ve tepesine (%100) göre yeri.",
           "Sonuçları ertesi gün ve 5 gün sonra ölçülüp Cuma karnesinde gösterilir.",
           "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
@@ -262,7 +265,7 @@ def kapanis_mesaji(al, sat, piyasa, baslik):
 
 
 # ------------------------------------------------------------- kapanış teyidi
-def teyit_mesaji(kayit, hesap):
+def teyit_mesaji(kayit, hesap, piyasa=None):
     """Bugün gün içinde verilen sinyallerden kapanışta hâlâ geçerli olanlar."""
     bugun = str(simdi().date())
     teyitli, kaybolan = [], 0
@@ -281,7 +284,7 @@ def teyit_mesaji(kayit, hesap):
     if not teyitli and not kaybolan:
         return None
     m = mesaj_yap(teyitli, f"✅ Kapanışta teyit edilen sinyaller ({len(teyitli)})",
-                                kotu=basarisizlar(kayit)) if teyitli \
+                                piyasa, basarisizlar(kayit)) if teyitli \
         else f"✅ Kapanış teyidi\n🕒 {simdi():%d.%m.%Y %H:%M}\n\nBugünkü sinyallerin hiçbiri kapanışta geçerli kalmadı."
     return m + f"\n\nGün içinde çıkıp kapanışta kaybolan: {kaybolan}"
 
@@ -457,7 +460,7 @@ def kapanis_calis(d, token, chat_id, test):
     _, hesap, alinan = tara(ind.bist_listesi())
     al, sat = kapanis_adaylari(hesap, sadece_bugun=not test)
     baslik = "⏰ Kapanış öncesi adaylar" + (" (test)" if test else "")
-    gitti = gonder(kapanis_mesaji(al, sat, piyasa, baslik), token, chat_id)
+    gitti = gonder(kapanis_mesaji(al, sat, piyasa, baslik, basarisizlar(d["kayit"])), token, chat_id)
     if gitti and not test:
         saat = f"{simdi():%H:%M}"
         for x in al + sat:
@@ -500,7 +503,7 @@ def normal_calis(d, token, chat_id, test):
     s = simdi()
     bugun = str(s.date())
     if s.weekday() < 5 and (s.hour, s.minute) >= TEYIT_SAAT and d["son_teyit"] != bugun:
-        msj = teyit_mesaji(d["kayit"], hesap)
+        msj = teyit_mesaji(d["kayit"], hesap, piyasa)
         if not msj or gonder(msj, token, chat_id):
             d["son_teyit"] = bugun
         else:
