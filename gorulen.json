@@ -247,6 +247,12 @@
 "2026-12-22"
 ],
 [
+"ECILC",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "EFOR",
 "karma",
 "AL",
@@ -485,6 +491,12 @@
 "karma",
 "SAT",
 "2026-12-25"
+],
+[
+"MAGEN",
+"karma",
+"SAT",
+"2026-12-28"
 ],
 [
 "ODAS",
@@ -8174,6 +8186,24 @@
 "tarih": "2026-12-28",
 "fiyat": 686.0,
 "saat": "14:31",
+"piyasa": "zayif"
+},
+{
+"kod": "ECILC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 45.36,
+"saat": "15:16",
+"piyasa": "zayif"
+},
+{
+"kod": "MAGEN",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 1.83,
+"saat": "15:16",
 "piyasa": "zayif"
 }
 ],
