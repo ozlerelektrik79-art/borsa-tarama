@@ -145,6 +145,12 @@
 "2026-12-21"
 ],
 [
+"CANTE",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "CCOLA",
 "karma",
 "AL",
@@ -505,6 +511,12 @@
 "2026-12-21"
 ],
 [
+"ODAS",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "OTKAR",
 "karma",
 "SAT",
@@ -590,6 +602,12 @@
 ],
 [
 "SASA",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
+"SISE",
 "karma",
 "SAT",
 "2026-12-28"
@@ -8204,6 +8222,33 @@
 "tarih": "2026-12-28",
 "fiyat": 1.83,
 "saat": "15:16",
+"piyasa": "zayif"
+},
+{
+"kod": "CANTE",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 0.76,
+"saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "ODAS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 3.23,
+"saat": "17:16",
+"piyasa": "zayif"
+},
+{
+"kod": "SISE",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 30.8,
+"saat": "17:16",
 "piyasa": "zayif"
 }
 ],
