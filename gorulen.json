@@ -67,6 +67,12 @@
 "2026-12-18"
 ],
 [
+"ARCLK",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "ASELS",
 "karma",
 "AL",
@@ -506,6 +512,12 @@
 ],
 [
 "MAGEN",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
+"OBAMS",
 "karma",
 "SAT",
 "2026-12-28"
@@ -8294,6 +8306,24 @@
 "tarih": "2026-12-28",
 "fiyat": 273.75,
 "saat": "17:46",
+"piyasa": "zayif"
+},
+{
+"kod": "ARCLK",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 55.4,
+"saat": "18:01",
+"piyasa": "zayif"
+},
+{
+"kod": "OBAMS",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 3.09,
+"saat": "18:01",
 "piyasa": "zayif"
 }
 ],
