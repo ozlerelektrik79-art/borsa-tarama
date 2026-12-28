@@ -433,6 +433,12 @@
 "2026-12-25"
 ],
 [
+"KTLEV",
+"karma",
+"SAT",
+"2026-12-28"
+],
+[
 "KUYAS",
 "dip",
 "AL",
@@ -629,6 +635,12 @@
 "karma",
 "SAT",
 "2026-12-24"
+],
+[
+"TAVHL",
+"karma",
+"SAT",
+"2026-12-28"
 ],
 [
 "TKFEN",
@@ -8264,6 +8276,24 @@
 "tarih": "2026-12-28",
 "fiyat": 170.3,
 "saat": "17:31",
+"piyasa": "zayif"
+},
+{
+"kod": "KTLEV",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 10.41,
+"saat": "17:46",
+"piyasa": "zayif"
+},
+{
+"kod": "TAVHL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-28",
+"fiyat": 273.75,
+"saat": "17:46",
 "piyasa": "zayif"
 }
 ],
