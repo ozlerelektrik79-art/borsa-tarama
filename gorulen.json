@@ -319,6 +319,12 @@
 "2026-12-22"
 ],
 [
+"ENJSA",
+"karma",
+"AL",
+"2026-12-29"
+],
+[
 "EUPWR",
 "karma",
 "SAT",
@@ -8750,6 +8756,15 @@
 "saat": "18:01",
 "piyasa": "guclu",
 "teyit": true
+},
+{
+"kod": "ENJSA",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 109.8,
+"saat": "18:31",
+"piyasa": "guclu"
 }
 ],
 "son_ozet": "2026-H52",
