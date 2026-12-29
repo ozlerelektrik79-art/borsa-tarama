@@ -212,6 +212,12 @@
 ],
 [
 "DOHOL",
+"karma",
+"AL",
+"2026-12-29"
+],
+[
+"DOHOL",
 "trend",
 "AL",
 "2026-12-28"
@@ -8628,6 +8634,15 @@
 "fiyat": 1.82,
 "saat": "12:46",
 "piyasa": "zayif"
+},
+{
+"kod": "DOHOL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 18.96,
+"saat": "13:46",
+"piyasa": "guclu"
 }
 ],
 "son_ozet": "2026-H52",
