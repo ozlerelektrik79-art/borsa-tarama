@@ -787,6 +787,12 @@
 "2026-12-21"
 ],
 [
+"TUPRS",
+"karma",
+"AL",
+"2026-12-29"
+],
+[
 "TURSG",
 "dip",
 "AL",
@@ -8717,6 +8723,15 @@
 "tarih": "2026-12-29",
 "fiyat": 167.6,
 "saat": "17:46",
+"piyasa": "guclu"
+},
+{
+"kod": "TUPRS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 361.0,
+"saat": "18:01",
 "piyasa": "guclu"
 }
 ],
