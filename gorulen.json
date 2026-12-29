@@ -8588,7 +8588,8 @@
 "tarih": "2026-12-29",
 "fiyat": 20.7,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "BRSAN",
@@ -8597,7 +8598,8 @@
 "tarih": "2026-12-29",
 "fiyat": 690.5,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "DOHOL",
@@ -8606,7 +8608,8 @@
 "tarih": "2026-12-29",
 "fiyat": 18.7,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "EFOR",
@@ -8615,7 +8618,8 @@
 "tarih": "2026-12-29",
 "fiyat": 16.14,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "KTLEV",
@@ -8624,7 +8628,8 @@
 "tarih": "2026-12-29",
 "fiyat": 10.35,
 "saat": "10:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "EFOR",
@@ -8633,7 +8638,8 @@
 "tarih": "2026-12-29",
 "fiyat": 16.26,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "GARAN",
@@ -8642,7 +8648,8 @@
 "tarih": "2026-12-29",
 "fiyat": 143.4,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "KRDMD",
@@ -8651,7 +8658,8 @@
 "tarih": "2026-12-29",
 "fiyat": 32.12,
 "saat": "11:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": true
 },
 {
 "kod": "GSRAY",
@@ -8660,7 +8668,8 @@
 "tarih": "2026-12-29",
 "fiyat": 0.66,
 "saat": "12:16",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "REEDR",
@@ -8669,7 +8678,8 @@
 "tarih": "2026-12-29",
 "fiyat": 1.82,
 "saat": "12:46",
-"piyasa": "zayif"
+"piyasa": "zayif",
+"teyit": false
 },
 {
 "kod": "DOHOL",
@@ -8678,7 +8688,8 @@
 "tarih": "2026-12-29",
 "fiyat": 18.96,
 "saat": "13:46",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 },
 {
 "kod": "ISCTR",
@@ -8687,7 +8698,8 @@
 "tarih": "2026-12-29",
 "fiyat": 13.82,
 "saat": "14:01",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 },
 {
 "kod": "KUYAS",
@@ -8696,7 +8708,8 @@
 "tarih": "2026-12-29",
 "fiyat": 7.85,
 "saat": "16:46",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": false
 },
 {
 "kod": "DOAS",
@@ -8705,7 +8718,8 @@
 "tarih": "2026-12-29",
 "fiyat": 95.8,
 "saat": "17:16",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 },
 {
 "kod": "GENIL",
@@ -8714,7 +8728,8 @@
 "tarih": "2026-12-29",
 "fiyat": 4.33,
 "saat": "17:31",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 },
 {
 "kod": "PGSUS",
@@ -8723,7 +8738,8 @@
 "tarih": "2026-12-29",
 "fiyat": 167.6,
 "saat": "17:46",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 },
 {
 "kod": "TUPRS",
@@ -8732,7 +8748,8 @@
 "tarih": "2026-12-29",
 "fiyat": 361.0,
 "saat": "18:01",
-"piyasa": "guclu"
+"piyasa": "guclu",
+"teyit": true
 }
 ],
 "son_ozet": "2026-H52",
@@ -10401,6 +10418,6 @@
 "saat": "17:47"
 }
 ],
-"son_teyit": "2026-12-28",
+"son_teyit": "2026-12-29",
 "son_kapanis": "2026-12-29"
 }
