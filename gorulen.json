@@ -206,6 +206,12 @@
 ],
 [
 "DOAS",
+"dip",
+"AL",
+"2026-12-29"
+],
+[
+"DOAS",
 "karma",
 "SAT",
 "2026-12-21"
@@ -8672,6 +8678,15 @@
 "tarih": "2026-12-29",
 "fiyat": 7.85,
 "saat": "16:46",
+"piyasa": "guclu"
+},
+{
+"kod": "DOAS",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 95.8,
+"saat": "17:16",
 "piyasa": "guclu"
 }
 ],
