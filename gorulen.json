@@ -649,6 +649,12 @@
 "2026-12-23"
 ],
 [
+"PGSUS",
+"karma",
+"AL",
+"2026-12-29"
+],
+[
 "RALYH",
 "karma",
 "SAT",
@@ -8702,6 +8708,15 @@
 "tarih": "2026-12-29",
 "fiyat": 4.33,
 "saat": "17:31",
+"piyasa": "guclu"
+},
+{
+"kod": "PGSUS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 167.6,
+"saat": "17:46",
 "piyasa": "guclu"
 }
 ],
