@@ -373,6 +373,12 @@
 "2026-12-23"
 ],
 [
+"GENIL",
+"karma",
+"SAT",
+"2026-12-29"
+],
+[
 "GESAN",
 "dip",
 "AL",
@@ -8687,6 +8693,15 @@
 "tarih": "2026-12-29",
 "fiyat": 95.8,
 "saat": "17:16",
+"piyasa": "guclu"
+},
+{
+"kod": "GENIL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-29",
+"fiyat": 4.33,
+"saat": "17:31",
 "piyasa": "guclu"
 }
 ],
