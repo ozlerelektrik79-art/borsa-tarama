@@ -421,6 +421,12 @@
 "2026-12-24"
 ],
 [
+"ISCTR",
+"karma",
+"AL",
+"2026-12-29"
+],
+[
 "IZENR",
 "karma",
 "SAT",
@@ -8642,6 +8648,15 @@
 "tarih": "2026-12-29",
 "fiyat": 18.96,
 "saat": "13:46",
+"piyasa": "guclu"
+},
+{
+"kod": "ISCTR",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-29",
+"fiyat": 13.82,
+"saat": "14:01",
 "piyasa": "guclu"
 }
 ],
