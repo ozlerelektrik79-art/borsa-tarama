@@ -284,6 +284,12 @@
 ],
 [
 "EFOR",
+"dip",
+"SAT",
+"2026-12-30"
+],
+[
+"EFOR",
 "karma",
 "AL",
 "2026-12-28"
@@ -8869,6 +8875,15 @@
 "tarih": "2026-12-30",
 "fiyat": 342.75,
 "saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "EFOR",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat": 16.33,
+"saat": "10:46",
 "piyasa": "guclu"
 }
 ],
