@@ -459,6 +459,12 @@
 [
 "HALKB",
 "karma",
+"AL",
+"2026-12-30"
+],
+[
+"HALKB",
+"karma",
 "SAT",
 "2026-12-23"
 ],
@@ -9053,6 +9059,15 @@
 "tarih": "2026-12-30",
 "fiyat": 7.83,
 "saat": "13:01",
+"piyasa": "guclu"
+},
+{
+"kod": "HALKB",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 41.56,
+"saat": "15:01",
 "piyasa": "guclu"
 }
 ],
