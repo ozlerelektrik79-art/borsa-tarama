@@ -10786,8 +10786,48 @@
 "kapanis": 10.3,
 "g1_tarih": "2026-12-30",
 "g1": -4.85
+},
+{
+"kod": "KRDMD",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat_1747": 32.46,
+"puan": -5,
+"skor": 7.01,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "PATEK",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat_1747": 7.01,
+"puan": -5,
+"skor": 6.76,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "OTKAR",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat_1747": 289.25,
+"puan": -4,
+"skor": 5.07,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "ASTOR",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat_1747": 142.7,
+"puan": -4,
+"skor": 4.8,
+"piyasa": "guclu",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-29",
-"son_kapanis": "2026-12-29"
+"son_kapanis": "2026-12-30"
 }
