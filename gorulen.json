@@ -212,6 +212,12 @@
 ],
 [
 "DOAS",
+"dip",
+"AL",
+"2026-12-30"
+],
+[
+"DOAS",
 "karma",
 "SAT",
 "2026-12-21"
@@ -221,6 +227,12 @@
 "karma",
 "AL",
 "2026-12-29"
+],
+[
+"DOHOL",
+"karma",
+"AL",
+"2026-12-30"
 ],
 [
 "DOHOL",
@@ -367,6 +379,12 @@
 "2026-12-29"
 ],
 [
+"GARAN",
+"karma",
+"AL",
+"2026-12-30"
+],
+[
 "GENIL",
 "karma",
 "SAT",
@@ -461,6 +479,12 @@
 "dip",
 "AL",
 "2026-12-29"
+],
+[
+"KRDMD",
+"dip",
+"AL",
+"2026-12-30"
 ],
 [
 "KRDMD",
@@ -661,6 +685,12 @@
 "2026-12-29"
 ],
 [
+"PGSUS",
+"karma",
+"AL",
+"2026-12-30"
+],
+[
 "RALYH",
 "karma",
 "SAT",
@@ -671,6 +701,12 @@
 "dip",
 "AL",
 "2026-12-29"
+],
+[
+"REEDR",
+"dip",
+"AL",
+"2026-12-30"
 ],
 [
 "REEDR",
@@ -719,6 +755,12 @@
 "karma",
 "SAT",
 "2026-12-28"
+],
+[
+"THYAO",
+"karma",
+"AL",
+"2026-12-30"
 ],
 [
 "TKFEN",
@@ -8764,6 +8806,69 @@
 "tarih": "2026-12-29",
 "fiyat": 109.8,
 "saat": "18:31",
+"piyasa": "guclu"
+},
+{
+"kod": "DOAS",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 97.3,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "DOHOL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 19.1,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "GARAN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 143.5,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "KRDMD",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 33.02,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "PGSUS",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 170.5,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "REEDR",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 1.83,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "THYAO",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 342.75,
+"saat": "10:16",
 "piyasa": "guclu"
 }
 ],
