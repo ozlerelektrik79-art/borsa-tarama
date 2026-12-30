@@ -67,6 +67,12 @@
 "2026-12-23"
 ],
 [
+"ALTNY",
+"karma",
+"AL",
+"2026-12-30"
+],
+[
 "ARCLK",
 "karma",
 "SAT",
@@ -9023,6 +9029,15 @@
 "tarih": "2026-12-30",
 "fiyat": 13.88,
 "saat": "11:46",
+"piyasa": "guclu"
+},
+{
+"kod": "ALTNY",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-30",
+"fiyat": 13.67,
+"saat": "12:31",
 "piyasa": "guclu"
 }
 ],
