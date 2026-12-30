@@ -787,6 +787,12 @@
 "2026-12-24"
 ],
 [
+"TABGD",
+"karma",
+"SAT",
+"2026-12-30"
+],
+[
 "TAVHL",
 "karma",
 "SAT",
@@ -9082,6 +9088,15 @@
 "saat": "15:01",
 "piyasa": "guclu",
 "teyit": true
+},
+{
+"kod": "TABGD",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-30",
+"fiyat": 173.6,
+"saat": "18:31",
+"piyasa": "guclu"
 }
 ],
 "son_ozet": "2026-H52",
