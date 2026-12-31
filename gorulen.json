@@ -313,6 +313,12 @@
 "2026-12-28"
 ],
 [
+"ECILC",
+"karma",
+"SAT",
+"2026-12-31"
+],
+[
 "EFOR",
 "dip",
 "SAT",
@@ -467,6 +473,12 @@
 "dip",
 "AL",
 "2026-12-22"
+],
+[
+"GRSEL",
+"karma",
+"AL",
+"2026-12-31"
 ],
 [
 "GSRAY",
@@ -9493,6 +9505,24 @@
 "saat": "18:16",
 "piyasa": "guclu",
 "teyit": true
+},
+{
+"kod": "ECILC",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 45.28,
+"saat": "18:31",
+"piyasa": "guclu"
+},
+{
+"kod": "GRSEL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 281.75,
+"saat": "18:31",
+"piyasa": "guclu"
 }
 ],
 "son_ozet": "2026-H52",
