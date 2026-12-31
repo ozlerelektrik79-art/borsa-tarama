@@ -529,6 +529,12 @@
 "2026-12-31"
 ],
 [
+"ISMEN",
+"karma",
+"AL",
+"2026-12-31"
+],
+[
 "IZENR",
 "karma",
 "SAT",
@@ -851,6 +857,12 @@
 "karma",
 "SAT",
 "2026-12-30"
+],
+[
+"TAVHL",
+"karma",
+"AL",
+"2026-12-31"
 ],
 [
 "TAVHL",
@@ -9430,6 +9442,24 @@
 "tarih": "2026-12-31",
 "fiyat": 1.95,
 "saat": "17:16",
+"piyasa": "guclu"
+},
+{
+"kod": "ISMEN",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 32.2,
+"saat": "18:01",
+"piyasa": "guclu"
+},
+{
+"kod": "TAVHL",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 288.0,
+"saat": "18:01",
 "piyasa": "guclu"
 }
 ],
