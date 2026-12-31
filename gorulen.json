@@ -302,6 +302,12 @@
 ],
 [
 "EFOR",
+"dip",
+"SAT",
+"2026-12-31"
+],
+[
+"EFOR",
 "karma",
 "AL",
 "2026-12-28"
@@ -493,6 +499,12 @@
 "2026-12-30"
 ],
 [
+"ISCTR",
+"trend",
+"AL",
+"2026-12-31"
+],
+[
 "IZENR",
 "karma",
 "SAT",
@@ -581,6 +593,12 @@
 "dip",
 "AL",
 "2026-12-30"
+],
+[
+"KUYAS",
+"dip",
+"AL",
+"2026-12-31"
 ],
 [
 "KUYAS",
@@ -746,6 +764,12 @@
 ],
 [
 "REEDR",
+"dip",
+"AL",
+"2026-12-31"
+],
+[
+"REEDR",
 "karma",
 "SAT",
 "2026-12-23"
@@ -797,6 +821,18 @@
 "karma",
 "SAT",
 "2026-12-28"
+],
+[
+"TAVHL",
+"karma",
+"SAT",
+"2026-12-31"
+],
+[
+"TAVHL",
+"trend",
+"SAT",
+"2026-12-31"
 ],
 [
 "THYAO",
@@ -9096,6 +9132,60 @@
 "tarih": "2026-12-30",
 "fiyat": 173.6,
 "saat": "18:31",
+"piyasa": "guclu"
+},
+{
+"kod": "EFOR",
+"strateji": "dip",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 16.33,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "ISCTR",
+"strateji": "trend",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 13.82,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "KUYAS",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 8.05,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "REEDR",
+"strateji": "dip",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 1.94,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "TAVHL",
+"strateji": "trend",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 277.75,
+"saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "TAVHL",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 277.75,
+"saat": "10:16",
 "piyasa": "guclu"
 }
 ],
