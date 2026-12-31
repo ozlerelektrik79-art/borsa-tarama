@@ -31,6 +31,12 @@
 "2026-12-30"
 ],
 [
+"ALARK",
+"karma",
+"AL",
+"2026-12-31"
+],
+[
 "ALFAS",
 "dip",
 "AL",
@@ -9186,6 +9192,15 @@
 "tarih": "2026-12-31",
 "fiyat": 277.75,
 "saat": "10:16",
+"piyasa": "guclu"
+},
+{
+"kod": "ALARK",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 107.1,
+"saat": "11:01",
 "piyasa": "guclu"
 }
 ],
