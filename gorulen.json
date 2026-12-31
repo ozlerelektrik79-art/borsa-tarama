@@ -223,6 +223,12 @@
 "2026-12-25"
 ],
 [
+"CIMSA",
+"karma",
+"SAT",
+"2026-12-31"
+],
+[
 "CWENE",
 "dip",
 "AL",
@@ -9385,6 +9391,15 @@
 "tarih": "2026-12-31",
 "fiyat": 372.5,
 "saat": "11:46",
+"piyasa": "guclu"
+},
+{
+"kod": "CIMSA",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 39.12,
+"saat": "12:01",
 "piyasa": "guclu"
 }
 ],
