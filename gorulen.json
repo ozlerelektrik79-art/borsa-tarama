@@ -805,6 +805,12 @@
 "2026-12-23"
 ],
 [
+"REEDR",
+"karma",
+"SAT",
+"2026-12-31"
+],
+[
 "SASA",
 "karma",
 "SAT",
@@ -9415,6 +9421,15 @@
 "tarih": "2026-12-31",
 "fiyat": 343.5,
 "saat": "14:31",
+"piyasa": "guclu"
+},
+{
+"kod": "REEDR",
+"strateji": "karma",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat": 1.95,
+"saat": "17:16",
 "piyasa": "guclu"
 }
 ],
