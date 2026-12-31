@@ -11235,8 +11235,68 @@
 "kapanis": 142.6,
 "g1_tarih": "2026-12-31",
 "g1": -0.35
+},
+{
+"kod": "TUPRS",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat_1747": 372.25,
+"puan": 5,
+"skor": 7.45,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "ALARK",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat_1747": 109.4,
+"puan": 5,
+"skor": 7.11,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "THYAO",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat_1747": 343.5,
+"puan": 4,
+"skor": 6.48,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "BIMAS",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat_1747": 418.75,
+"puan": 4,
+"skor": 5.9,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "PGSUS",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat_1747": 169.8,
+"puan": 4,
+"skor": 5.9,
+"piyasa": "guclu",
+"saat": "17:47"
+},
+{
+"kod": "CIMSA",
+"yon": "SAT",
+"tarih": "2026-12-31",
+"fiyat_1747": 38.56,
+"puan": -5,
+"skor": 7.61,
+"piyasa": "guclu",
+"saat": "17:47"
 }
 ],
 "son_teyit": "2026-12-30",
-"son_kapanis": "2026-12-30"
+"son_kapanis": "2026-12-31"
 }
