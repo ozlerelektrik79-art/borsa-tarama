@@ -871,6 +871,12 @@
 "2026-12-30"
 ],
 [
+"THYAO",
+"karma",
+"AL",
+"2026-12-31"
+],
+[
 "TKFEN",
 "karma",
 "SAT",
@@ -9400,6 +9406,15 @@
 "tarih": "2026-12-31",
 "fiyat": 39.12,
 "saat": "12:01",
+"piyasa": "guclu"
+},
+{
+"kod": "THYAO",
+"strateji": "karma",
+"yon": "AL",
+"tarih": "2026-12-31",
+"fiyat": 343.5,
+"saat": "14:31",
 "piyasa": "guclu"
 }
 ],
