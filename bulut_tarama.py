@@ -332,6 +332,41 @@ def stat_satiri(s, etiket=""):
     return m
 
 
+def hazir_mi(s):
+    """AL için gerçek parayla başlama şartları: (hazır mı, eksik şartlar)."""
+    if not s:
+        return False, ["henüz sonuç yok"]
+    fmed, yenen = s["fmed"], s["yenen"]
+    sartlar = [
+        (s["n"] >= MIN_ORNEK, f"sonuç {s['n']}/{MIN_ORNEK}"),
+        (s["isabet"] >= 55, f"isabet %{s['isabet']:.1f} (≥55)"),
+        (s["med"] > 0, f"ortanca {s['med']:+.1f}% (>0)"),
+        (fmed is not None and fmed > 0, "piyasaya göre ortanca " + (f"{fmed:+.1f}%" if fmed is not None else "yok") + " (>0)"),
+        (yenen is not None and yenen >= 55, "piyasayı yenen " + (f"%{yenen:.1f}" if yenen is not None else "yok") + " (≥55)"),
+        (s["yuk_gun"] >= MIN_REJIM and (s["yuk_med"] or 0) > 0,
+         f"yükselen piyasa: {s['yuk_gun']}/{MIN_REJIM} gün" + (f", ortanca {s['yuk_med']:+.1f}%" if s["yuk_med"] is not None else "")),
+        (s["dus_gun"] >= MIN_REJIM and (s["dus_med"] or 0) > 0,
+         f"düşen piyasa: {s['dus_gun']}/{MIN_REJIM} gün" + (f", ortanca {s['dus_med']:+.1f}%" if s["dus_med"] is not None else "")),
+    ]
+    eksik = [ad for tamam_mi, ad in sartlar if not tamam_mi]
+    return not eksik, eksik
+
+
+def hazirlik_bolumu(tamam, kp):
+    adaylar = [("⏰ kapanış AL (5 gün)", istatistik([k for k in kp if k["yon"] == "AL"], "g5", "g5_fark", "g5_endeks"))]
+    adaylar += [(f"{isim} AL", istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == "AL"]))
+                for isim in ind.STRATEJILER]
+    m = ["🚦 AL için hazır mı? (gerçek parayla küçük tutarla başlamak için)"]
+    for ad, s in adaylar:
+        hazir, eksik = hazir_mi(s)
+        if hazir:
+            m.append(f"✅ {ad}: HAZIR — küçük tutar, stop ve işlem başına en fazla %1-2 risk")
+        else:
+            m.append(f"❌ {ad}: hazır değil")
+            m.append("   eksik: " + " · ".join(eksik[:3]) + (" …" if len(eksik) > 3 else ""))
+    return m
+
+
 def degerlendirme_yap(d, baslik):
     kayit = d["kayit"]
     hafta_bas = str(simdi().date() - timedelta(days=simdi().weekday()))
@@ -346,6 +381,7 @@ def degerlendirme_yap(d, baslik):
          f"Bu hafta {len(bu_hafta_yeni)} yeni sinyal, {len(bu_hafta_biten)} sinyalin sonucu belli oldu.",
          f"Sonuç bekleyen: {bekleyen}",
          f"Baştan beri: {len(tamam)} sonuç · gün içinde çıkıp kapanışta kaybolan {iptal} (%{oran:.0f})", "",
+         *hazirlik_bolumu(tamam, d.get("kapanis", [])), "",
          f"📊 Strateji karnesi (sinyalden {SONUC_BAR} işlem günü sonra, kapanışta teyitli olanlar)"]
     for isim in ind.STRATEJILER:
         m.append(f"• {isim}")
