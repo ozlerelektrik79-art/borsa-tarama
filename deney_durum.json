@@ -1,0 +1,21 @@
+{
+ "izlenen": [],
+ "elenen": [],
+ "kullanilabilir": [],
+ "gecmis": [
+  {
+   "tarih": "2027-01-02",
+   "denenen": 288,
+   "egitimde_iyi": 0,
+   "testte_gecen": 0,
+   "izlenen": 0,
+   "kullanilabilir": 0,
+   "veri": "2024-10-22T00:00:00 – 2026-12-31T00:00:00"
+  }
+ ],
+ "son": {
+  "tarih": "2027-01-02",
+  "kesim": "2026-02-13",
+  "ilk10": []
+ }
+}
