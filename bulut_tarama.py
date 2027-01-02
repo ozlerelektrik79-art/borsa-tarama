@@ -39,6 +39,11 @@ KAPANIS_HEDEF = (17, 47)  # kapanış adaylarının gönderileceği saat
 KAPANIS_SON = (17, 57)    # bundan sonra kapanış mesajı gönderilmez (geç kalındı)
 TEYIT_SAAT = (18, 15)     # kapanış teyidi bu saatten sonra
 KAPANIS_ADET = 5          # yön başına en fazla aday
+SIM_SENARYO = 10000       # simülasyon senaryo sayısı
+SIM_ISLEM = 50            # bir senaryodaki işlem sayısı
+SIM_PAY = 10              # işlem başına sermayenin yüzde kaçı
+SIM_KOMISYON = 0.2        # alış+satış toplam komisyon/masraf (%)
+SIM_MIN = 10              # simülasyon için en az gerçek sonuç
 
 
 def simdi():
@@ -299,7 +304,7 @@ def istatistik(grup, getiri="yonlu", fark="fark", endeks="endeks"):
     yuk = [k for k in t if k.get(endeks, 0) > 0]
     dus = [k for k in t if k.get(endeks, 0) < 0]
     return {"n": len(t), "isabet": 100 * sum(v > 0 for v in y) / len(y), "ort": st.mean(y), "med": st.median(y),
-            "fmed": st.median(f) if f else None, "yenen": 100 * sum(v > 0 for v in f) / len(f) if f else None,
+            "fmed": st.median(f) if f else None, "fort": st.mean(f) if f else None, "yenen": 100 * sum(v > 0 for v in f) / len(f) if f else None,
             "yuk_gun": len({k["tarih"] for k in yuk}), "dus_gun": len({k["tarih"] for k in dus}),
             "yuk_med": st.median(k[getiri] for k in yuk) if yuk else None,
             "dus_med": st.median(k[getiri] for k in dus) if dus else None}
@@ -332,6 +337,52 @@ def stat_satiri(s, etiket=""):
     return m
 
 
+# ------------------------------------------------------------- simülasyon
+def simulasyon(getiriler, islem=SIM_ISLEM, pay=SIM_PAY, komisyon=SIM_KOMISYON, n_sim=SIM_SENARYO, tohum=7):
+    """Gerçek sinyal sonuçlarından rastgele seçerek (bootstrap) n_sim farklı işlem sırası dener.
+    Her işlemde sermayenin %pay'ı kullanılır, komisyon her işlemden düşülür, kâr/zarar sermayeye eklenir."""
+    r = np.asarray([g for g in getiriler if g is not None], dtype=float) / 100 - komisyon / 100
+    if len(r) == 0:
+        return None
+    rng = np.random.default_rng(tohum)
+    ornek = rng.choice(r, size=(n_sim, islem), replace=True)
+    yol = np.cumprod(1 + pay / 100 * ornek, axis=1)
+    tepe = np.maximum.accumulate(np.hstack([np.ones((n_sim, 1)), yol]), axis=1)[:, 1:]
+    dusus = 100 * (yol / tepe - 1).min(axis=1)
+    seri = np.zeros(n_sim, dtype=int)
+    simdiki = np.zeros(n_sim, dtype=int)
+    for j in range(islem):
+        simdiki = np.where(ornek[:, j] < 0, simdiki + 1, 0)
+        seri = np.maximum(seri, simdiki)
+    son = 100 * (yol[:, -1] - 1)
+    return {"n": len(r), "islem": islem, "pay": pay, "komisyon": komisyon, "senaryo": n_sim,
+            "kar_olasilik": 100 * float((son > 0).mean()), "med": float(np.median(son)),
+            "kotu": float(np.percentile(son, 5)), "iyi": float(np.percentile(son, 95)),
+            "dusus_med": float(np.median(dusus)), "dusus_kotu": float(np.percentile(dusus, 5)),
+            "seri_med": int(np.median(seri)), "seri_kotu": int(np.percentile(seri, 95)),
+            "yol": 100 * (np.percentile(yol, [5, 50, 95], axis=0) - 1), "son": son}
+
+
+def simulasyon_bolumu(kp):
+    al = [k for k in kp if k["yon"] == "AL" and "g5" in k]
+    g = [k["g5"] for k in al]
+    if len(g) < SIM_MIN:
+        return []
+    s = simulasyon(g)
+    e = [k["g5_endeks"] for k in al if "g5_endeks" in k]
+    sk = simulasyon(e) if len(e) >= SIM_MIN else None
+    m = [f"🎲 Simülasyon — kapanış AL ({s['n']} gerçek sonuçtan {s['senaryo']:,} senaryo)".replace(",", "."),
+         f"   {s['islem']} işlem · işlem başına sermayenin %{s['pay']}'u · komisyon dahil",
+         f"   kârla bitme olasılığı %{s['kar_olasilik']:.0f} · ortanca sonuç {s['med']:+.1f}%",
+         f"   kötü senaryo (en kötü %5): {s['kotu']:+.1f}% · iyi senaryo: {s['iyi']:+.1f}%",
+         *([f"   aynı günlerde BIST 100'e koysaydın ortanca: {sk['med']:+.1f}%"] if sk else []),
+         f"   sermayede en büyük düşüş: genelde {s['dusus_med']:.1f}%, kötü senaryoda {s['dusus_kotu']:.1f}%",
+         f"   arka arkaya kayıp: genelde {s['seri_med']}, kötü senaryoda {s['seri_kotu']} işlem"]
+    if s["n"] < MIN_ORNEK:
+        m.append(f"   ⚠️ {s['n']} sonuç az; simülasyon olduğundan iyi ya da kötü görünebilir")
+    return m
+
+
 def hazir_mi(s):
     """AL için gerçek parayla başlama şartları: (hazır mı, eksik şartlar)."""
     if not s:
@@ -342,6 +393,8 @@ def hazir_mi(s):
         (s["isabet"] >= 55, f"isabet %{s['isabet']:.1f} (≥55)"),
         (s["med"] > 0, f"ortanca {s['med']:+.1f}% (>0)"),
         (fmed is not None and fmed > 0, "piyasaya göre ortanca " + (f"{fmed:+.1f}%" if fmed is not None else "yok") + " (>0)"),
+        (s["fort"] is not None and s["fort"] > 0,
+         "piyasaya göre ortalama " + (f"{s['fort']:+.1f}%" if s["fort"] is not None else "yok") + " (>0)"),
         (yenen is not None and yenen >= 55, "piyasayı yenen " + (f"%{yenen:.1f}" if yenen is not None else "yok") + " (≥55)"),
         (s["yuk_gun"] >= MIN_REJIM and (s["yuk_med"] or 0) > 0,
          f"yükselen piyasa: {s['yuk_gun']}/{MIN_REJIM} gün" + (f", ortanca {s['yuk_med']:+.1f}%" if s["yuk_med"] is not None else "")),
@@ -430,19 +483,27 @@ def degerlendirme_yap(d, baslik):
             if s5:
                 m.append(stat_satiri(s5, "5 gün: "))
 
+    sim = simulasyon_bolumu(kp or [])
+    if sim:
+        m += [""] + sim
+
+    enler = []
     if bu_hafta_biten:
         s = sorted(bu_hafta_biten, key=lambda k: k["yonlu"], reverse=True)
-        m += ["", "🏆 Bu haftanın en iyileri"]
-        m += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[:3]]
+        enler += ["", "🏆 Bu haftanın en iyileri"]
+        enler += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[:3]]
         if len(s) > 3:
-            m += ["", "⚠️ En kötüleri"]
-            m += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[-3:][::-1]]
+            enler += ["", "⚠️ En kötüleri"]
+            enler += [f"  {k['kod']} {k['yon']} ({k['strateji']}) {k['yonlu']:+.1f}%" for k in s[-3:][::-1]]
 
-    m += ["", f"Karar için en az {MIN_ORNEK} sonuç ve hem yükselen hem düşen piyasadan en az {MIN_REJIM}'er farklı sinyal günü gerekir.",
+    son = ["", f"Karar için en az {MIN_ORNEK} sonuç ve hem yükselen hem düşen piyasadan en az {MIN_REJIM}'er farklı sinyal günü gerekir.",
           "✅ için ortanca iki piyasada da pozitif olmalı.",
           "Ortanca: tipik sinyalin sonucu (uç örneklerden etkilenmez). Piyasaya göre: sinyal getirisi eksi aynı dönemde BIST 100.",
           "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
-    return "\n".join(m)[:4000]
+    metin = "\n".join(m + enler + son)
+    if len(metin) > 4000:  # Telegram sınırı: önce en iyi/kötüleri çıkar
+        metin = "\n".join(m + son)
+    return metin[:4000]
 
 
 # ------------------------------------------------------------- mesaj

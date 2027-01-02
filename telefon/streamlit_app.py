@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker  # noqa: F401
 import numpy as np
 import pandas as pd
 import json
@@ -149,7 +150,7 @@ def renkle_sayi(v):
 
 # ------------------------------------------------------------- sayfa
 st.title("📈 Al/Sat İndikatörü")
-sekme_bugun, sekme_analiz, sekme_tara = st.tabs(["📡 Bugün", "Analiz", "BIST Tarama"])
+sekme_bugun, sekme_sim, sekme_analiz, sekme_tara = st.tabs(["📡 Bugün", "🎲 Simülasyon", "Analiz", "BIST Tarama"])
 
 # --- Bugün
 with sekme_bugun:
@@ -256,6 +257,83 @@ with sekme_bugun:
     if st.button("🔄 Fiyatları yenile", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
+
+# --- Simülasyon
+with sekme_sim:
+    st.caption("Sistemin GERÇEK sinyal sonuçlarından rastgele seçerek binlerce farklı işlem sırası dener. "
+               "\"Bu sinyallerle işlem yapsaydım ne olurdu, kötü bir dönemde ne kadar kaybederdim?\" sorusunu "
+               "para yatırmadan cevaplar. Geleceği bilmez; sadece geçmiş sonuçlara göre ihtimalleri gösterir.")
+    try:
+        import bulut_tarama as bt
+        dsim = kayit_oku()
+        kp_sim = dsim.get("kapanis", [])
+        tamam_sim = [k for k in dsim.get("kayit", []) if k.get("durum") == "tamam"]
+        kp_al = [k for k in kp_sim if k["yon"] == "AL" and "g5" in k]
+        kaynaklar = {"⏰ Kapanış AL (kapanışta al, 5 gün tut)": [k["g5"] for k in kp_al]}
+        kiyas = {"⏰ Kapanış AL (kapanışta al, 5 gün tut)": [k["g5_endeks"] for k in kp_al if "g5_endeks" in k]}
+        for isim in ind.STRATEJILER:
+            grp = [k for k in tamam_sim if k["strateji"] == isim and k["yon"] == "AL"]
+            kaynaklar[f"{isim} AL (5 gün)"] = [k["yonlu"] for k in grp]
+            kiyas[f"{isim} AL (5 gün)"] = [k["endeks"] for k in grp if "endeks" in k]
+        kaynaklar["⏰ Kapanış SAT (açığa satış, 5 gün)"] = [k["g5"] for k in kp_sim if k["yon"] == "SAT" and "g5" in k]
+        for isim in ind.STRATEJILER:
+            kaynaklar[f"{isim} SAT (açığa satış, 5 gün)"] = [k["yonlu"] for k in tamam_sim
+                                                              if k["strateji"] == isim and k["yon"] == "SAT"]
+        kaynak = st.selectbox("Hangi sinyaller?", list(kaynaklar),
+                              format_func=lambda a: f"{a} · {len(kaynaklar[a])} sonuç")
+        c1, c2 = st.columns(2)
+        sermaye = c1.number_input("Başlangıç sermayesi (TL)", 1000, 100_000_000, 100_000, step=10_000)
+        pay = c2.slider("İşlem başına sermayenin %'si", 1, 100, bt.SIM_PAY)
+        c3, c4 = st.columns(2)
+        islem = c3.slider("İşlem sayısı", 10, 200, bt.SIM_ISLEM, step=5,
+                          help="Günde ~1 işlemle 50 işlem ≈ 2,5 ay")
+        kom = c4.number_input("Alış+satış komisyon/masraf (%)", 0.0, 2.0, bt.SIM_KOMISYON, step=0.05)
+        g = kaynaklar[kaynak]
+        if len(g) < bt.SIM_MIN:
+            st.info(f"Bu seçim için {len(g)} sonuç var; simülasyon için en az {bt.SIM_MIN} gerekir.")
+        else:
+            r = bt.simulasyon(g, islem=islem, pay=pay, komisyon=kom)
+            tl = lambda y: f"{sermaye * (1 + y / 100):,.0f} TL".replace(",", ".")
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Kârla bitme olasılığı", f"%{r['kar_olasilik']:.0f}")
+            m2.metric("Ortanca sonuç", tl(r["med"]), f"{r['med']:+.1f}%")
+            m3.metric("Kötü senaryo (en kötü %5)", tl(r["kotu"]), f"{r['kotu']:+.1f}%")
+            m4, m5, m6 = st.columns(3)
+            m4.metric("İyi senaryo (en iyi %5)", tl(r["iyi"]), f"{r['iyi']:+.1f}%")
+            m5.metric("En büyük düşüş", f"{r['dusus_med']:.1f}%", f"kötü senaryoda {r['dusus_kotu']:.1f}%",
+                      delta_color="off")
+            m6.metric("Arka arkaya kayıp", f"{r['seri_med']} işlem", f"kötü senaryoda {r['seri_kotu']}",
+                      delta_color="off")
+            kg = kiyas.get(kaynak, [])
+            rk = bt.simulasyon(kg, islem=islem, pay=pay, komisyon=kom) if len(kg) >= bt.SIM_MIN else None
+            if rk:
+                fark = r["med"] - rk["med"]
+                st.metric("Aynı paraları aynı günlerde BIST 100'e koysaydın (ortanca)", tl(rk["med"]),
+                          f"sinyaller {fark:+.1f} puan {'önde' if fark > 0 else 'geride'}",
+                          delta_color="normal" if fark > 0 else "inverse")
+            fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6))
+            x = np.arange(1, islem + 1)
+            a1.fill_between(x, sermaye * (1 + r["yol"][0] / 100), sermaye * (1 + r["yol"][2] / 100),
+                            color="tab:blue", alpha=.2, label="senaryoların %90'ı")
+            a1.plot(x, sermaye * (1 + r["yol"][1] / 100), color="tab:blue", label="ortanca")
+            if rk:
+                a1.plot(x, sermaye * (1 + rk["yol"][1] / 100), color="gray", ls=":", label="BIST 100 (ortanca)")
+            a1.axhline(sermaye, color="gray", lw=.8, ls="--")
+            a1.set_title("Sermaye işlem işlem"); a1.set_xlabel("işlem"); a1.legend(fontsize=8)
+            a1.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f}b"))
+            a2.hist(r["son"], bins=60, color="tab:green", alpha=.7)
+            a2.axvline(0, color="red", lw=1)
+            a2.set_title(f"{r['senaryo']:,} senaryonun sonucu".replace(",", ".")); a2.set_xlabel("toplam getiri %")
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            if len(g) < bt.MIN_ORNEK:
+                st.warning(f"Sadece {len(g)} gerçek sonuç var. Az veriyle simülasyon olduğundan iyi ya da kötü "
+                           "görünebilir; sonuç sayısı arttıkça güvenilir olur.")
+            st.caption("Varsayımlar: her işlemde sermayenin seçilen yüzdesi kullanılır, 5 gün sonra kapanışta çıkılır, "
+                       "kâr/zarar sermayeye eklenir. Stop, kayma ve vergi hesaba katılmaz. SAT seçenekleri açığa satış "
+                       "varsayar. Eğitim amaçlıdır, yatırım tavsiyesi değildir.")
+    except Exception as e:
+        st.caption(f"Simülasyon hesaplanamadı: {e}")
 
 # --- Analiz
 with sekme_analiz:
