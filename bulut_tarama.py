@@ -405,6 +405,22 @@ def hazir_mi(s):
     return not eksik, eksik
 
 
+def deney_satiri():
+    """Haftalık deneyin (deney.py) durumu, tek satır."""
+    try:
+        with open(os.path.join(KLASOR, "deney_durum.json"), encoding="utf-8") as f:
+            dd = json.load(f)
+    except Exception:
+        return []
+    iz, ok = dd.get("izlenen", []), dd.get("kullanilabilir", [])
+    if ok:
+        return [f"🧪 Deney: 🟢 {len(ok)} kural KULLANILABİLİR (ayrıntı Cumartesi deney mesajında)"]
+    if iz:
+        en = max((k.get("ileri") or {}).get("n", 0) for k in iz)
+        return [f"🧪 Deney: {len(iz)} kural izlemede · ileri test en fazla {en}/30 işlem"]
+    return ["🧪 Deney: izlemede kural yok (geçmişte tutarlı biçimde piyasayı yenen kural bulunamadı)"]
+
+
 def hazirlik_bolumu(tamam, kp):
     adaylar = [("⏰ kapanış AL (5 gün)", istatistik([k for k in kp if k["yon"] == "AL"], "g5", "g5_fark", "g5_endeks"))]
     adaylar += [(f"{isim} AL", istatistik([k for k in tamam if k["strateji"] == isim and k["yon"] == "AL"]))
@@ -417,7 +433,7 @@ def hazirlik_bolumu(tamam, kp):
         else:
             m.append(f"❌ {ad}: hazır değil")
             m.append("   eksik: " + " · ".join(eksik[:3]) + (" …" if len(eksik) > 3 else ""))
-    return m
+    return m + deney_satiri()
 
 
 def degerlendirme_yap(d, baslik):

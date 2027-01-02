@@ -1,0 +1,52 @@
+name: Haftalık Deney
+
+# Her Cumartesi yüzlerce AL kuralını geçmiş veride dener, iyi olanları izlemeye alır ve
+# izlemedeki kuralları seçildikleri günden sonraki gerçek piyasa verisiyle (ileri test) ölçer.
+# Bir kural şartları sağlarsa Telegram'a "KULLANILABİLİR" mesajı gider.
+# Hafta sonu çalışır ki gün içi taramayla çakışmasın. Saat UTC: 07:17 = TR 10:17
+
+on:
+  schedule:
+    - cron: "17 7 * * 6"
+  workflow_dispatch:
+    inputs:
+      sessiz:
+        description: "Telegram'a gönderme"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deney
+  cancel-in-progress: false
+
+jobs:
+  deney:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Deney
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SESSIZ: ${{ github.event.inputs.sessiz || 'false' }}
+        run: python deney.py
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add deney_durum.json deney_rapor.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Deney sonuçları güncellendi"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          exit 1
