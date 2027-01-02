@@ -62,8 +62,26 @@ def simdi():
 # ------------------------------------------------------------- veri
 def veri_al():
     kodlar = [k + ".IS" if not k.endswith(".IS") else k for k in ind.bist_listesi()]
+    import time
+    import yfinance as yf
     hisseler = ind.toplu_veri_yukle(kodlar, "3y", "1d")
-    endeks = ind.toplu_veri_yukle(["XU100.IS"], "3y", "1d").get("XU100.IS")
+    eksik = [k for k in kodlar if k not in hisseler]
+    if eksik:  # ara sıra "database is locked" gibi hatalar olur: bir kez daha dene
+        time.sleep(5)
+        hisseler.update(ind.toplu_veri_yukle(eksik, "3y", "1d"))
+    endeks = None
+    for _ in range(3):
+        try:
+            e = yf.download("XU100.IS", period="3y", interval="1d", auto_adjust=True, progress=False)
+            if isinstance(e.columns, pd.MultiIndex):
+                e.columns = e.columns.get_level_values(0)
+            e = e.dropna(subset=["Close"])
+            if len(e) > 300:
+                endeks = e
+                break
+        except Exception as ex:
+            print(f"Endeks alınamadı: {ex}")
+        time.sleep(5)
     return hisseler, endeks
 
 
