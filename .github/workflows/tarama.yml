@@ -54,6 +54,7 @@ jobs:
       - name: Tara ve Telegram'a gönder
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          PORTFOY: ${{ secrets.PORTFOY }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_MODU: ${{ github.event.inputs.test }}
           MOD: ${{ github.event.inputs.mod || 'dongu' }}

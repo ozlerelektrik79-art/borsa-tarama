@@ -13,7 +13,7 @@ Kapanış çalışması (MOD=kapanis, hafta içi ~17:47):
 - Bunların ertesi gün ve 5 gün sonraki sonuçları ayrıca ölçülür.
 
 Kayıtlar gorulen.json dosyasında tutulur.
-Gerekli GitHub Secrets: TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+Gerekli GitHub Secrets: TELEGRAM_TOKEN, TELEGRAM_CHAT_ID (isteğe bağlı: PORTFOY)
 Bu bir eğitim aracıdır, yatırım tavsiyesi değildir.
 """
 import json
@@ -574,6 +574,14 @@ def kapanis_calis(d, token, chat_id, test):
     al, sat = kapanis_adaylari(hesap, sadece_bugun=not test)
     baslik = "⏰ Kapanış öncesi adaylar" + (" (test)" if test else "")
     gitti = gonder(kapanis_mesaji(al, sat, piyasa, baslik, basarisizlar(d["kayit"])), token, chat_id)
+    portfoy = portfoy_oku()
+    elde = [x for x in sat if x["kod"] in portfoy]
+    if elde:
+        gonder("🚨 ELİNDEKİ HİSSE kapanış SAT adayları arasında:\n" +
+               "\n".join(f"🔴 {x['kod']} ({portfoy[x['kod']]['adet']:g} adet) · {x['fiyat']:.2f} · puan {x['puan']}"
+                         for x in elde) +
+               "\n\nKapanış SAT adayları 5 günde piyasanın gerisinde kalma eğiliminde (karne: piyasayı yenen %68)."
+               "\nEğitim amaçlıdır, yatırım tavsiyesi değildir.", token, chat_id)
     if gitti and not test:
         saat = f"{simdi():%H:%M}"
         for x in al + sat:
@@ -581,6 +589,116 @@ def kapanis_calis(d, token, chat_id, test):
                                  "puan": x["puan"], "skor": x["skor"], "piyasa": piyasa, "saat": saat})
         d["son_kapanis"] = bugun
     print(f"Kapanış: {alinan} hisse, {len(al)} AL ve {len(sat)} SAT adayı.")
+
+
+# ------------------------------------------------------------- portföy (gizli)
+# Portföy GitHub Secret "PORTFOY" içinde durur, repoya ve loglara YAZILMAZ (repo herkese açık).
+# Biçim: her satıra (ya da ; ile ayrılmış) "KOD ADET [MALİYET]", örn: "THYAO 100 285,50; ASELS 40"
+def _sayi(x):
+    """'285,50' / '1.250,75' / '285.50' -> float"""
+    if "," in x:
+        x = x.replace(".", "").replace(",", ".")
+    return float(x)
+
+
+def portfoy_oku(metin=None):
+    metin = os.environ.get("PORTFOY", "") if metin is None else metin
+    sonuc = {}
+    for parca in metin.replace("\n", ";").split(";"):
+        alan = parca.replace("\t", " ").split()
+        if len(alan) < 2:
+            continue
+        try:
+            kod = alan[0].upper().replace(".IS", "")
+            adet = float(alan[1].replace(".", "").replace(",", ""))  # BIST'te adet tam sayı
+            maliyet = _sayi(alan[2]) if len(alan) > 2 else None
+            if adet > 0:
+                sonuc[kod] = {"adet": adet, "maliyet": maliyet}
+        except ValueError:
+            continue
+    return sonuc
+
+
+def portfoy_hesap(portfoy, hesap):
+    """Portföydeki ama BIST 100 taramasında olmayan hisseleri ayrıca indirip hesaplar."""
+    eksik = [k for k in portfoy if k not in hesap]
+    if eksik:
+        try:
+            _, ek, _ = tara(eksik)
+            hesap = {**hesap, **ek}
+        except Exception:
+            pass
+    return hesap
+
+
+def portfoy_uyarisi(yeni, portfoy, piyasa):
+    """Elindeki hisselerde yeni SAT sinyali çıktıysa ayrı, öne çıkan bir uyarı."""
+    sat = [s for s in yeni if s["yon"] == "SAT" and s["kod"] in portfoy]
+    if not sat:
+        return None
+    m = ["🚨 ELİNDEKİ HİSSEDE SAT SİNYALİ", f"🕒 {simdi():%d.%m.%Y %H:%M}", ""]
+    for s in sat:
+        m.append(f"🔴 {s['kod']} ({portfoy[s['kod']]['adet']:g} adet) · {s['fiyat']:.2f} · {s['strateji']}")
+    m.append("")
+    if piyasa == "zayif":
+        m.append("Piyasa zayıf (BIST 100 50 günlük ortalamanın altında): karnede SAT sinyalleri böyle dönemlerde "
+                 "en güçlü halinde. Çıkış ya da stop sıkılaştırmayı değerlendir.")
+    else:
+        m.append("Piyasa güçlü: SAT sinyali bu dönemlerde daha zayıf (hisse çoğu zaman yine yükseliyor ama piyasanın "
+                 "gerisinde kalıyor). Stop seviyeni kontrol et.")
+    if seans_icinde():
+        m.append("Gün içi ön sinyal; kapanışta değişebilir.")
+    m.append("Eğitim amaçlıdır, yatırım tavsiyesi değildir.")
+    return "\n".join(m)
+
+
+def portfoy_ozeti(portfoy, hesap, piyasa, bugun_sat=frozenset()):
+    m = ["💼 Portföy özeti (kapanış)", f"🕒 {simdi():%d.%m.%Y %H:%M}",
+         f"Piyasa: {'güçlü 🟢' if piyasa == 'guclu' else 'zayıf ⚠️' if piyasa == 'zayif' else 'bilinmiyor'}", ""]
+    toplam = onceki_toplam = maliyet_toplam = maliyetli_deger = 0.0
+    dikkat = []
+    for kod, p in sorted(portfoy.items()):
+        if kod not in hesap:
+            m.append(f"• {kod}: veri alınamadı")
+            continue
+        df, diziler = hesap[kod]
+        r = df.iloc[-1]
+        c, c0 = float(r["Close"]), float(df["Close"].iloc[-2])
+        deger = c * p["adet"]
+        toplam += deger
+        onceki_toplam += c0 * p["adet"]
+        puan = int(r["Karma_puan"]) if "Karma_puan" in df else 0
+        stop = c - 2 * float(r["ATR"])
+        satir = f"• {kod} {p['adet']:g} adet · {c:.2f} ({100 * (c / c0 - 1):+.1f}%) · {deger:,.0f} TL".replace(",", ".")
+        if p["maliyet"]:
+            kz = (c - p["maliyet"]) * p["adet"]
+            maliyet_toplam += p["maliyet"] * p["adet"]
+            maliyetli_deger += deger
+            satir += f"\n   maliyete göre {100 * (c / p['maliyet'] - 1):+.1f}% ({kz:+,.0f} TL)".replace(",", ".")
+        durum = []
+        durum.append(f"karma puan {puan:+d}")
+        durum.append("trend üstü" if c > float(r["EMA_uzun"]) else "50 günlük ortalamanın ALTINDA")
+        durum.append(f"2 ATR stop ≈ {stop:.2f}")
+        satir += "\n   " + " · ".join(durum)
+        uyari = kod in bugun_sat or any(d[-1] == -1 for d in diziler.values())
+        if uyari:
+            satir += "\n   🔴 bugün SAT sinyali var"
+            dikkat.append(kod)
+        elif puan <= -3:
+            dikkat.append(kod)
+        m.append(satir)
+    if toplam:
+        m += ["", f"Toplam değer: {toplam:,.0f} TL · bugün {toplam - onceki_toplam:+,.0f} TL "
+                  f"({100 * (toplam / onceki_toplam - 1):+.1f}%)".replace(",", ".")]
+        if maliyet_toplam:
+            m.append(f"Maliyeti girilenlerde toplam: {maliyetli_deger - maliyet_toplam:+,.0f} TL "
+                     f"({100 * (maliyetli_deger / maliyet_toplam - 1):+.1f}%)".replace(",", "."))
+    if dikkat:
+        m += ["", "⚠️ Dikkat: " + ", ".join(dikkat) + " (SAT sinyali ya da karma puan çok düşük)"]
+    m += ["", "Fiyatlar ~15 dk gecikmeli kapanış verisidir; işlemden önce eTrader'da kontrol et.",
+          "Hisse alıp sattıysan GitHub'daki PORTFOY ayarını güncelle.",
+          "Eğitim amaçlıdır, yatırım tavsiyesi değildir."]
+    return "\n".join(m)[:4000]
 
 
 def normal_calis(d, token, chat_id, test):
@@ -606,6 +724,15 @@ def normal_calis(d, token, chat_id, test):
             if sinyaller else "✅ Bulut tarama çalışıyor. Şu an sinyal yok."
         gonder(ozet + f"\n\n{alinan}/{len(kodlar)} hisse tarandı.", token, chat_id)
 
+    portfoy = portfoy_oku()
+    if portfoy:
+        try:
+            msj = portfoy_uyarisi(yeni, portfoy, piyasa)
+            if msj:
+                gonder(msj, token, chat_id)
+        except Exception:
+            print("Portföy uyarısı hazırlanamadı.")  # ayrıntı yazma: loglar herkese açık
+
     d["gorulen"] += [[s["kod"], s["strateji"], s["yon"], s["tarih"]] for s in yeni]
     kayitli = {(k["kod"], k["strateji"], k["yon"], k["tarih"]) for k in d["kayit"]}
     for s in yeni:
@@ -619,6 +746,13 @@ def normal_calis(d, token, chat_id, test):
         msj = teyit_mesaji(d["kayit"], hesap, piyasa)
         if not msj or gonder(msj, token, chat_id):
             d["son_teyit"] = bugun
+            if portfoy:
+                try:
+                    bugun_sat = {k["kod"] for k in d["kayit"] if k["tarih"] == bugun and k["yon"] == "SAT"
+                                 and k.get("teyit")}
+                    gonder(portfoy_ozeti(portfoy, portfoy_hesap(portfoy, hesap), piyasa, bugun_sat), token, chat_id)
+                except Exception:
+                    print("Portföy özeti hazırlanamadı.")
         else:
             for k in d["kayit"]:  # bir sonraki çalışmada yeniden değerlendirilsin
                 if k["tarih"] == bugun:
